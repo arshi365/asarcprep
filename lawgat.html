@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Law-GAT Prep 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+--bg:#F4F4F1; --rule:#E6E6E0; --surface:#FFFFFF; --fg:#1B1D22; --muted:#5E626B; --line:#DCDCD5;
+--accent:#2F4BA8; --accent-soft:#E4E9F8;
+--verbal:#8A3FA0; --analytical:#B5650D; --quant:#137266; --subj:#2D6FA3;
+--ok:#1C7C4A; --ok-soft:#E0F2E7; --mid:#A86A00; --mid-soft:#FBEFD6; --bad:#B53343; --bad-soft:#FAE4E7;
+--display:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+--bg:#121318; --rule:#1A1C22; --surface:#1A1C23; --fg:#E7E8EC; --muted:#9A9EA8; --line:#2C2F38;
+--accent:#8EA6F2; --accent-soft:#232C49; --verbal:#D08BE3; --analytical:#EBA352; --quant:#4FC6B4; --subj:#6FB1E6;
+--ok:#5CCB8C; --ok-soft:#173326; --mid:#EDB04F; --mid-soft:#382B14; --bad:#F07C8A; --bad-soft:#3A1C22; color-scheme:dark}}
+:root[data-theme="dark"]{
+--bg:#121318; --rule:#1A1C22; --surface:#1A1C23; --fg:#E7E8EC; --muted:#9A9EA8; --line:#2C2F38;
+--accent:#8EA6F2; --accent-soft:#232C49; --verbal:#D08BE3; --analytical:#EBA352; --quant:#4FC6B4; --subj:#6FB1E6;
+--ok:#5CCB8C; --ok-soft:#173326; --mid:#EDB04F; --mid-soft:#382B14; --bad:#F07C8A; --bad-soft:#3A1C22; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);
+background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 28px}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 80px;
+padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.08;letter-spacing:-.01em;margin-top:6px}
+.eyebrow{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.lead{max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 6px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stat b{display:block;font:600 26px var(--mono);color:var(--accent)}
+.stat span{font-size:12.5px;color:var(--muted)}
+.sec{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:28px 0 10px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px}
+.bar-row{display:grid;grid-template-columns:minmax(0,170px) 1fr 52px;gap:10px;align-items:center;font-size:13.5px}
+.bar{height:9px;border-radius:99px;background:var(--rule);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.tag{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.v{--c:var(--verbal)} .a{--c:var(--analytical)} .q{--c:var(--quant)} .m{--c:var(--accent)}
+.session{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:14px 16px;margin-bottom:10px;display:grid;gap:10px}
+.session.today{box-shadow:0 0 0 2px var(--accent)}
+.s-top{display:flex;gap:12px;align-items:flex-start}
+.s-date{flex:none;width:56px;text-align:center}
+.s-date small{display:block;font:600 10.5px var(--mono);letter-spacing:.08em;color:var(--muted)}
+.s-date b{font:700 22px var(--display);color:var(--c)}
+.s-main{flex:1;min-width:0}
+.s-kind{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.s-main h3{font-size:17px;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font:500 11.5px var(--mono);padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.chip.ok{color:var(--ok);background:var(--ok-soft);border-color:transparent}
+.chip.mid{color:var(--mid);background:var(--mid-soft);border-color:transparent}
+.chip.bad{color:var(--bad);background:var(--bad-soft);border-color:transparent}
+.chip.now{color:var(--accent);background:var(--accent-soft);border-color:transparent}
+details summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.tips{margin:8px 0 0;padding:10px 14px 10px 30px;background:var(--bg);border:1px dashed var(--line);border-radius:8px;font-size:13.5px;display:grid;gap:3px}
+.s-actions{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 14px var(--body);border-radius:9px;padding:10px 16px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button:focus-visible,.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rules{font-size:13.5px;display:grid;gap:4px;margin:0;padding-left:20px}
+.tbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0}
+.tbar .title{font-weight:600;font-size:14px;min-width:0}
+.timer{font:600 17px var(--mono)}
+.timer.low{color:var(--bad)}
+.passage{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c,var(--accent));border-radius:10px;padding:14px 16px;margin:18px 0 12px;font-size:14.5px}
+.passage b{font-family:var(--display)}
+.qc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.q-head{display:flex;justify-content:space-between;gap:8px;font:500 12px var(--mono);color:var(--muted);margin-bottom:6px}
+.q-text{font-weight:500;margin-bottom:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:9px;margin-top:8px;cursor:pointer}
+.opt .k{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:600 11px var(--mono);color:var(--muted)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .k{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .k{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:var(--bg)}
+.exp{margin-top:10px;font-size:13.5px;color:var(--muted);border-left:3px solid var(--accent);padding:6px 10px;background:var(--bg);border-radius:0 6px 6px 0}
+.result{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin:14px 0;display:grid;gap:10px;text-align:center}
+.result .big{font:700 44px var(--mono)}
+.result .panel{text-align:left}
+@media (max-width:520px){.stat b{font-size:20px}.bar-row{grid-template-columns:110px 1fr 46px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.s{--c:var(--subj)}
+.catrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:16px 0 4px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.catrow label{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.catrow select{font:500 14px var(--body);padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);max-width:100%;min-width:0;flex:1}
+.essay-box{width:100%;min-height:320px;font:15px/1.6 var(--body);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:12px;resize:vertical}
+.essay-box:focus-visible,.catrow select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body style="margin:0">
+<a href="index.html" style="display:flex;align-items:center;gap:8px;padding:10px max(16px,env(safe-area-inset-left,0px));background:#1B264F;color:#E8EBF5;font:600 14px/1.2 Inter,system-ui,sans-serif;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.12)"><span aria-hidden="true">&larr;</span> HEC Prep 2026 home</a>
+
+<div class="wrap" id="app"></div>
+<script>
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const sample=(a,n)=>shuffle(a).slice(0,n);
+const fm=n=>{const s=Number.isInteger(n)?String(n):String(+n.toFixed(2));return s.replace("-","−")};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const sg=n=>n<0?"− "+Math.abs(n):"+ "+n;
+function nums(c,ds,step,neg){
+const out=[c],ok=d=>Number.isFinite(d)&&(neg||d>0)&&!out.some(x=>Math.abs(x-d)<1e-6);
+ds.forEach(d=>{if(out.length<4&&ok(d))out.push(d)});
+for(let k=1;out.length<4;k++)[c+step*k,c-step*k].forEach(d=>{if(out.length<4&&ok(d))out.push(d)});
+return out;
+}
+function mk(t,q,c,ds,step,exp,unit,neg){return {t,q,o:nums(c,ds,step||1,neg).map(x=>fm(x)+(unit||"")),exp}}
+const BANK={},PS={},G={},SUBJ={};
+const SECT={Analogies:"Verbal",Vocabulary:"Verbal","Sentence completion":"Verbal",Reading:"Verbal",Grammar:"Verbal",
+"Ordering puzzles":"Analytical","Grouping puzzles":"Analytical",Deduction:"Analytical","Critical reasoning":"Analytical",Series:"Analytical","Coding & relations":"Analytical","Directions & ranking":"Analytical",
+Arithmetic:"Quantitative",Algebra:"Quantitative","Word problems":"Quantitative",Geometry:"Quantitative",Data:"Quantitative"};
+["Physics","Chemistry","Mathematics","Biology","Computer Science","Statistics","Economics","Accounting","Commerce","Islamiat & Ethics","Pakistan Studies","General Knowledge"].forEach(t=>SECT[t]="Subject");
+["Constitution","Jurisprudence","Civil Procedure","Criminal Law","Evidence","Professional Ethics"].forEach(t=>SECT[t]=t);
+function genQuant(pool,n){let order=[];while(order.length<n)order=order.concat(shuffle(pool));return order.slice(0,n).map(k=>G[k]())}
+const sb=(t,list)=>{SUBJ[t]=list.map(x=>[t,...x])};
+const D=(iso,o)=>{const d=new Date(iso+"T00:00:00");return Object.assign({iso,day:["SUN","MON","TUE","WED","THU","FRI","SAT"][d.getDay()],mon:["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][d.getMonth()],num:String(d.getDate())},o)};
+sb("Constitution",[
+["The Constitution of Pakistan, 1973 came into force on",["14 August 1973","10 April 1973","23 March 1956","8 June 1962"],"It was passed by the National Assembly on 10 April 1973 and enforced on 14 August 1973."],
+["Which Article of the Constitution deals with high treason?",["Article 6","Article 9","Article 25","Article 199"],"Article 6 makes abrogating or subverting the Constitution high treason."],
+["Fundamental rights are set out in",["Articles 8 to 28","Articles 1 to 7","Articles 29 to 40","Articles 175 to 212"],"Chapter 1 of Part II. Articles 29 to 40 are the Principles of Policy."],
+["The right to a fair trial and due process is in",["Article 10A","Article 10","Article 19A","Article 25A"],"Article 10A was inserted by the 18th Amendment (2010)."],
+["Free and compulsory education for children aged 5 to 16 is guaranteed by",["Article 25A","Article 25","Article 22","Article 37"],"Article 25A was also added by the 18th Amendment."],
+["The writ jurisdiction of the High Courts is conferred by",["Article 199","Article 184","Article 185","Article 212"],"High Courts may issue orders in the nature of habeas corpus, mandamus, certiorari, prohibition and quo warranto."],
+["The Objectives Resolution was made a substantive part of the Constitution through",["Article 2A","Article 2","Article 227","Article 31"],"Article 2A was inserted by the 8th Amendment (1985)."],
+["Under Article 239, a constitutional amendment bill must be passed by",["a two-thirds majority of the total membership of each House","a simple majority of members present","a referendum","the Senate alone"],"Both the National Assembly and the Senate need a two-thirds majority of total membership."],
+["Under Article 8, any law inconsistent with fundamental rights is",["void to the extent of the inconsistency","valid until repealed","referred to the President","suspended for one year"],"Article 8 protects fundamental rights against inconsistent laws."],
+["The right to information was added to the Constitution as",["Article 19A","Article 19","Article 10A","Article 18"],"Article 19 covers freedom of speech; 19A gives access to information of public importance."],
+["The Charter of the United Nations was signed at San Francisco on",["26 June 1945","24 October 1945","10 December 1948","1 January 1942"],"It entered into force on 24 October 1945, now UN Day."],
+["Where does the International Court of Justice sit?",["The Hague","Geneva","New York","Vienna"],"The ICJ is the principal judicial organ of the UN, based at the Peace Palace."],
+["How many judges sit on the International Court of Justice?",["15, elected for nine-year terms","9, elected for five-year terms","15, appointed for life","21, elected for six-year terms"],"Judges are elected by the General Assembly and the Security Council."],
+["Which Article of the UN Charter recognizes the inherent right of self-defence?",["Article 51","Article 2(4)","Article 33","Article 99"],"Article 2(4) prohibits the threat or use of force."],
+["Article 2(4) of the UN Charter",["prohibits the threat or use of force against another state","establishes the ICJ","creates the Security Council","deals with trusteeship"],"Self-defence under Article 51 is the main exception."],
+["In State v. Dosso (1958), the Supreme Court validated martial law by relying on",["Kelsen's theory of revolutionary legality","the doctrine of necessity","the basic structure doctrine","the Objectives Resolution"],"A successful revolution was treated as a law-creating fact."],
+["Which case overruled Dosso and declared Yahya Khan's rule a usurpation?",["Asma Jilani v. Government of the Punjab (1972)","Begum Nusrat Bhutto v. Chief of Army Staff (1977)","Federation v. Maulvi Tamizuddin Khan (1955)","Benazir Bhutto v. Federation (1988)"],"Asma Jilani rejected Kelsen's theory as applied in Dosso."],
+["Begum Nusrat Bhutto v. Chief of Army Staff (1977) validated martial law on the basis of",["the doctrine of necessity","Kelsen's grundnorm alone","the 1956 Constitution","a referendum"],"The Court upheld the 1977 takeover as an extra-constitutional step required by necessity."],
+["Federation of Pakistan v. Maulvi Tamizuddin Khan (1955) concerned",["the dissolution of the first Constituent Assembly","the appointment of judges","the right to education","the 18th Amendment"],"The Federal Court upheld the Governor-General's dissolution of the Assembly."],
+["Al-Jehad Trust v. Federation of Pakistan (1996) is best known for its ruling on",["the appointment of superior court judges","high treason","the right to information","provincial autonomy"],"It required meaningful consultation with the Chief Justice in judicial appointments."]]);
+sb("Jurisprudence",[
+["Who defined law as the command of a sovereign backed by a sanction?",["John Austin","Hans Kelsen","H.L.A. Hart","Savigny"],"This is the core of Austin's analytical positivism."],
+["The concept of the 'Grundnorm' (basic norm) belongs to",["Hans Kelsen","John Austin","Jeremy Bentham","Roscoe Pound"],"Kelsen's Pure Theory of Law places every legal norm under a basic norm."],
+["The 'rule of recognition' is a concept of",["H.L.A. Hart","Savigny","Austin","Aquinas"],"Hart described it in The Concept of Law (1961)."],
+["The idea that law grows from the spirit of the people (Volksgeist) belongs to the",["historical school (Savigny)","analytical school (Austin)","realist school","sociological school (Pound)"],"Savigny argued that law, like language, develops from a nation's common consciousness."],
+["The view that an unjust law is not true law is associated with",["natural law theory","legal positivism","legal realism","the historical school"],"Natural law ties the validity of law to morality and reason."],
+["The primary sources of Islamic law are",["the Quran and the Sunnah","Ijma and Qiyas","custom and legislation","judicial precedent"],"Ijma and Qiyas are secondary sources derived from them."],
+["In Islamic jurisprudence, Ijma means",["consensus of qualified jurists","analogical reasoning","public interest","custom"],"Consensus is an accepted source after the Quran and Sunnah."],
+["In Islamic jurisprudence, Qiyas means",["analogical reasoning","consensus","independent opinion of a ruler","custom"],"A ruling is extended to a new case sharing the same effective cause (illah)."],
+["Who is regarded as the founder of usul al-fiqh through his work Al-Risala?",["Imam Shafi'i","Imam Abu Hanifa","Imam Malik","Imam Ahmad bin Hanbal"],"Al-Risala set out the methodology for deriving rulings."],
+["The maqasid al-shariah protect five essentials: religion, life, intellect, lineage and",["property","nationality","language","trade"],"These are the higher objectives of Islamic law as described by scholars such as al-Ghazali and al-Shatibi."]]);
+sb("Civil Procedure",[
+["Under the Code of Civil Procedure 1908, the stay of a suit because the same matter is pending in an earlier suit (res sub judice) is in",["Section 10","Section 11","Section 9","Section 151"],"Section 11 covers res judicata."],
+["The doctrine of res judicata is contained in",["Section 11","Section 10","Section 47","Section 96"],"A matter finally decided between the same parties cannot be tried again."],
+["The inherent powers of the court are saved by",["Section 151","Section 115","Section 80","Section 9"],"Section 151 lets the court make orders needed for the ends of justice or to prevent abuse of process."],
+["Temporary injunctions are granted under",["Order 39, Rules 1 and 2","Order 7, Rule 11","Order 9, Rule 13","Order 37"],"The court considers a prima facie case, balance of convenience and irreparable loss."],
+["Rejection of a plaint is provided for in",["Order 7, Rule 11","Order 6, Rule 17","Order 39, Rule 1","Order 9, Rule 9"],"For example, where it discloses no cause of action or the suit is barred by law."],
+["Notice before filing a suit against the government or a public officer is required by",["Section 80","Section 79","Section 151","Section 12(2)"],"Section 79 deals with how the government is named in suits."],
+["The revisional jurisdiction of the High Court is in",["Section 115","Section 96","Section 100","Section 114"],"Section 114 is review; Section 96 is the first appeal."],
+["An appeal from an original decree lies under",["Section 96","Section 100","Section 104","Section 115"],"Section 100 covers second appeals."],
+["Summary procedure for suits on negotiable instruments is in",["Order 37","Order 39","Order 21","Order 26"],"The defendant must obtain leave to defend."],
+["Where is 'decree' defined in the CPC?",["Section 2(2)","Section 2(9)","Section 2(14)","Section 3"],"Section 2(9) defines judgment and Section 2(14) defines order."],
+["Questions between the parties relating to execution of a decree are decided by the executing court under",["Section 47","Section 38","Section 51","Section 60"],"A separate suit on such questions is barred."],
+["Under Section 9, civil courts can try",["all suits of a civil nature unless expressly or impliedly barred","only suits about land","only suits above a fixed value","criminal cases as well"],"This is the general jurisdiction of civil courts."],
+["In Pakistan, a decree obtained by fraud, misrepresentation or lack of jurisdiction can be challenged by an application under",["Section 12(2)","Section 11","Section 115","Order 9, Rule 13"],"The application is made to the court that passed the final judgment."],
+["An application to set aside an ex parte decree against a defendant is made under",["Order 9, Rule 13","Order 7, Rule 11","Order 39, Rule 2","Order 41, Rule 1"],"The defendant must show sufficient cause for not appearing."],
+["Commissions to examine witnesses or make local investigations are issued under",["Order 26","Order 21","Order 18","Order 33"],"Order 21 covers execution of decrees."],
+["Suits concerning immovable property are generally instituted where the property is situated, under",["Section 16","Section 20","Section 9","Section 15"],"Section 20 covers other suits, such as where the defendant resides or the cause of action arises."]]);
+sb("Criminal Law",[
+["Acts done by several persons in furtherance of a common intention are covered by Section ___ of the Pakistan Penal Code",["34","149","120-B","107"],"Section 149 deals with common object of an unlawful assembly."],
+["The punishment for qatl-i-amd is provided in PPC Section",["302","300","304","299"],"Section 300 defines qatl-i-amd; Section 302 prescribes the punishment."],
+["Theft is defined in PPC Section",["378","379","390","420"],"Section 379 prescribes the punishment for theft."],
+["Robbery is defined in PPC Section",["390","378","391","395"],"Section 391 defines dacoity."],
+["Robbery committed by five or more persons together is",["dacoity (Section 391)","theft","extortion","criminal breach of trust"],"Dacoity is defined in PPC Section 391."],
+["Cheating and dishonestly inducing delivery of property is punishable under PPC Section",["420","415","406","489-F"],"Section 415 defines cheating; Section 406 covers criminal breach of trust."],
+["Dishonestly issuing a cheque that is dishonoured is an offence under PPC Section",["489-F","420","471","506"],"It was added specifically for dishonoured cheques."],
+["The right of private defence is set out in PPC Sections",["96 to 106","76 to 95","299 to 338","34 to 38"],"Sections 76 to 95 cover the other general exceptions."],
+["A First Information Report (FIR) for a cognizable offence is recorded under Code of Criminal Procedure Section",["154","161","164","173"],"Section 161 is examination of witnesses by police; Section 173 is the final police report."],
+["Confessions and statements are recorded by a Magistrate under CrPC Section",["164","161","342","154"],"A confession to a magistrate must be voluntary, with the required warnings given."],
+["Bail in non-bailable offences is dealt with in CrPC Section",["497","496","498","426"],"Section 496 covers bailable offences."],
+["Pre-arrest (protective) bail is granted under CrPC Section",["498","497","496","491"],"Section 491 relates to habeas corpus-type directions."],
+["Remand of an accused to police custody is governed by CrPC Section",["167","61","173","344"],"Police remand cannot exceed 15 days in total."],
+["A person arrested without a warrant must not be detained by police beyond",["24 hours without a Magistrate's order (Section 61)","48 hours","7 days","15 days"],"Time for the journey to the Magistrate is excluded."],
+["The examination of the accused by the court is under CrPC Section",["342","164","265-K","540"],"It allows the accused to explain circumstances appearing against him."],
+["The powers of a Justice of Peace are provided in CrPC Section",["22-A","22-B","25","154"],"Section 22-B lists the duties of a Justice of Peace."]]);
+sb("Evidence",[
+["The Qanun-e-Shahadat Order, 1984 replaced the",["Evidence Act, 1872","Code of Criminal Procedure, 1898","Pakistan Penal Code, 1860","Contract Act, 1872"],"It came into force in 1984."],
+["Under Article 17 of the Qanun-e-Shahadat Order, in matters of financial obligations reduced to writing, the instrument is attested by",["two men, or one man and two women","one man only","four men","two women only"],"Article 17 deals with the competence and number of witnesses."],
+["Who may testify (competence of witnesses) is dealt with in",["Article 3","Article 17","Article 46","Article 129"],"All persons are competent unless the court considers they cannot understand questions or give rational answers."],
+["A confession made to a police officer cannot be proved against an accused under",["Article 38","Article 37","Article 39","Article 40"],"Article 37 covers confessions caused by inducement, threat or promise."],
+["A confession made while in police custody, unless made before a Magistrate, is excluded by",["Article 39","Article 38","Article 43","Article 30"],"This protects against coerced custodial confessions."],
+["Information from an accused in custody that leads to the discovery of a fact may be proved under",["Article 40","Article 38","Article 46","Article 59"],"Only the part of the statement that distinctly relates to the discovered fact is admissible."],
+["Statements of a person who has died, such as a dying declaration, are relevant under",["Article 46","Article 40","Article 71","Article 129"],"It covers statements about the cause of death and certain other cases."],
+["Primary evidence is defined in",["Article 73","Article 74","Article 71","Article 72"],"Article 74 defines secondary evidence."],
+["The general rule on burden of proof (whoever asserts must prove) is in",["Article 117","Article 129","Article 114","Article 30"],"Whoever wants judgment on a legal right depending on facts must prove those facts."],
+["The court's power to presume the existence of certain facts is in",["Article 129","Article 117","Article 114","Article 46"],"For example, that judicial and official acts were regularly performed."],
+["Communications between a client and a legal adviser are protected as privileged under",["Article 9","Article 3","Article 38","Article 59"],"An advocate may not disclose them without the client's consent, subject to exceptions."],
+["Examination-in-chief, cross-examination and re-examination are described in",["Article 132","Article 117","Article 3","Article 71"],"The order is examination-in-chief, then cross-examination, then re-examination if needed."],
+["The rule that oral evidence must be direct is in",["Article 71","Article 73","Article 46","Article 132"],"Hearsay is generally excluded by this rule."],
+["The doctrine of estoppel is contained in",["Article 114","Article 117","Article 129","Article 9"],"A person who has led another to act on a belief cannot later deny it."],
+["Admission is defined in",["Article 30","Article 37","Article 40","Article 59"],"An admission is a statement suggesting an inference about a fact in issue or a relevant fact."],
+["The opinion of experts is relevant under",["Article 59","Article 46","Article 30","Article 114"],"For example, handwriting, fingerprint or medical experts."]]);
+sb("Professional Ethics",[
+["Advocates and Bar Councils in Pakistan are regulated by the",["Legal Practitioners and Bar Councils Act, 1973","Companies Act, 2017","Civil Servants Act, 1973","Advocates Welfare Act, 1990"],"Rules on professional conduct are made under this Act."],
+["The apex regulatory body of advocates in Pakistan is the",["Pakistan Bar Council","Supreme Court Bar Association","Law and Justice Commission","Ministry of Law"],"Provincial Bar Councils work alongside it."],
+["Who is the ex officio Chairman of the Pakistan Bar Council?",["The Attorney-General for Pakistan","The Chief Justice of Pakistan","The Federal Law Minister","The President of the Supreme Court Bar Association"],"The Vice-Chairman is elected by the Council's members."],
+["Under the canons of professional conduct, an advocate advertising or soliciting work is",["not permitted","permitted in newspapers","permitted with a judge's approval","required for new advocates"],"Advocates must not solicit clients or advertise their services."],
+["An advocate's foremost duty to the court is to",["never knowingly mislead the court","win at any cost","agree with the judge","shorten proceedings"],"Advocates are officers of the court."],
+["Should an advocate represent both opposing parties in the same matter?",["No, this is a conflict of interest","Yes, if both pay","Yes, in civil cases only","Yes, if the judge allows it"],"Loyalty to one client prevents acting for the other side."],
+["An advocate must keep a client's communications",["confidential, unless the client consents or an exception applies","available to the opposing side","public after the case ends","with the police"],"Confidentiality is also protected by Article 9 of the Qanun-e-Shahadat Order."],
+["An advocate buying an interest in the subject matter of a client's litigation is",["improper and not permitted","allowed if disclosed","required for contingency cases","a normal fee arrangement"],"It creates a personal stake that conflicts with professional duty."],
+["Complaints of professional misconduct against an advocate are decided by",["tribunals of the Bar Councils","the police","the opposing advocate","any civil judge alone"],"Bar Council tribunals can reprimand, suspend or remove an advocate."],
+["If a client insists that the advocate present evidence the advocate knows is false, the advocate should",["refuse, and withdraw from the case if necessary","present it anyway","inform the media","ask the opposing side for advice"],"Presenting false evidence would deceive the court."]]);
+const LW=[["Constitution",20,10,"var(--verbal)"],["Jurisprudence",10,5,"var(--analytical)"],["Civil Procedure",20,10,"var(--quant)"],["Criminal Law",20,10,"var(--subj)"],["Evidence",20,10,"var(--accent)"],["Professional Ethics",10,5,"var(--mid)"]];
+const lawMock=()=>LW.flatMap(([t,,k])=>sample(SUBJ[t],k));
+const topic=(t,d,id,tips)=>D(d,{id,cls:"s",kind:"Topic",title:t,n:SUBJ[t].length,mins:Math.round(SUBJ[t].length*1.2),src:()=>SUBJ[t],tips});
+const CFG={key:"lawgat-prep-dec20",exam:"2026-12-20",h1:"Law-GAT practice plan",
+eyebrow:()=>"Law-GAT · Sunday 20 December 2026",
+lead:()=>"Ten sessions before the test: one for each subject, two timed mocks and two reviews. The real paper has 100 MCQs and the pass mark is 50%. Every answer comes with the relevant article or section.",
+sections:()=>LW.map(([t,w,,col])=>({name:t,w:w+" of 100 MCQs",color:col})),
+rules:()=>["100 MCQs: Constitution 20, Jurisprudence 10, Civil Procedure 20, Criminal Law 20, Evidence 20, Professional Ethics 10.","Pass mark: 50%.","Mocks here are 50 questions in 60 minutes. Check your roll number slip (issued from 11 December) for the official time and centre.","Laws are amended over time: confirm article and section numbers against current bare acts."],
+sessions:()=>[
+topic("Constitution","2026-11-27","l1",["Fundamental rights: Articles 8–28; Principles of Policy: 29–40","Learn the added articles: 10A fair trial, 19A information, 25A education","Leading cases: Tamizuddin (1955), Dosso (1958), Asma Jilani (1972), Nusrat Bhutto (1977), Al-Jehad Trust (1996)","UN Charter: Art. 2(4) no use of force, Art. 51 self-defence; ICJ has 15 judges at The Hague"]),
+topic("Jurisprudence","2026-11-29","l2",["Austin: command + sanction; Kelsen: grundnorm; Hart: rule of recognition; Savigny: Volksgeist","Islamic sources: Quran, Sunnah, Ijma, Qiyas","Maqasid: religion, life, intellect, lineage, property"]),
+topic("Civil Procedure","2026-12-01","l3",["Sections 9, 10, 11: jurisdiction, res sub judice, res judicata","Sections 96, 100, 114, 115: appeal, second appeal, review, revision","Orders: 7 R11 rejection of plaint, 9 R13 ex parte decree, 37 summary suits, 39 injunctions"]),
+topic("Criminal Law","2026-12-03","l4",["PPC: 34 common intention, 300/302 qatl-i-amd, 378 theft, 390 robbery, 391 dacoity, 420 cheating, 489-F cheque","CrPC: 154 FIR, 161 police statements, 164 confession, 167 remand, 342 examination of accused","Bail: 496 bailable, 497 non-bailable, 498 pre-arrest"]),
+topic("Evidence","2026-12-05","l5",["Confessions: Articles 37, 38, 39; discovery: Article 40","Dying declaration: Article 46; experts: Article 59","Primary and secondary evidence: Articles 73 and 74; burden of proof: Article 117"]),
+topic("Professional Ethics","2026-12-07","l6",["Legal Practitioners and Bar Councils Act, 1973","No soliciting or advertising; no conflicting interests","Duty to the court comes before winning the case"]),
+D("2026-12-09",{id:"lm1",cls:"m",kind:"Full mock",title:"Timed mock 1: 50 questions",n:50,mins:60,mock:true,src:lawMock,tips:["Weighted like the real paper: 10 Constitution, 5 Jurisprudence, 10 CPC, 10 Criminal, 10 Evidence, 5 Ethics","About 70 seconds per question","Auto-submits when time runs out"]}),
+D("2026-12-12",{id:"lr1",cls:"s",kind:"Review",title:"Mixed review: 20 questions",n:20,mins:24,src:()=>sample(Object.keys(SUBJ).flatMap(t=>SUBJ[t]),20),tips:["Questions drawn from every subject","Check your weakest subject in the panel on the main page first"]}),
+D("2026-12-15",{id:"lm2",cls:"m",kind:"Full mock",title:"Timed mock 2: 50 questions",n:50,mins:60,mock:true,src:lawMock,tips:["A fresh random draw from every subject","Aim to beat your first mock score","Auto-submits when time runs out"]}),
+D("2026-12-18",{id:"lr2",cls:"m",kind:"Warm-up",title:"Light review: 15 questions",n:15,mins:18,src:()=>sample(Object.keys(SUBJ).flatMap(t=>SUBJ[t]),15),tips:["A short review only, then rest","Reread the leading cases and key section numbers","Pack your roll number slip, original CNIC and a blue or black pen"]})]};
+let P={};try{P=JSON.parse(localStorage.getItem(CFG.key)||"{}")}catch(e){P={}}
+const save=()=>{try{localStorage.setItem(CFG.key,JSON.stringify(P))}catch(e){}};
+let CAT=CFG.cats?((CFG.cats.find(c=>c.id===P._cat)||CFG.cats[0]).id):null;
+const pk=id=>CAT?CAT+":"+id:id;
+const app=document.getElementById("app"),L="ABCD";let cur=null,timer=null;
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const todayISO=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const daysLeft=()=>Math.max(0,Math.round((new Date(CFG.exam+"T00:00:00")-new Date(todayISO()+"T00:00:00"))/864e5));
+const grade=p=>p>=80?"ok":p>=60?"mid":"bad";
+const gcol=p=>p>=80?"var(--ok)":p>=60?"var(--mid)":"var(--bad)";
+const sessions=()=>CFG.sessions(CAT);
+function build(s){
+return s.src(CAT).map(x=>{
+const it=Array.isArray(x)?{t:x[0],q:x[1],o:x[2],exp:x[3],p:x[4]}:x;
+const order=shuffle([0,1,2,3]);
+return {t:it.t,q:it.q,o:order.map(i=>it.o[i]),a:order.indexOf(0),exp:it.exp,p:it.p||null};
+});
+}
+function stats(){
+const t={},sec={};CFG.sections(CAT).forEach(x=>sec[x.name]={c:0,n:0});
+sessions().forEach(s=>{const r=P[pk(s.id)];if(!r||!r.qs)return;r.qs.forEach((q,i)=>{const ok=r.ans[i]===q.a?1:0;
+t[q.t]=t[q.t]||{c:0,n:0};t[q.t].c+=ok;t[q.t].n++;const sc=sec[SECT[q.t]];if(sc){sc.c+=ok;sc.n++}})});
+return {topics:Object.entries(t).map(([k,v])=>({k,p:Math.round(v.c/v.n*100)})).sort((a,b)=>a.p-b.p),sec};
+}
+function bar(label,p,col){return `<div class="bar-row"><span>${label}</span><div class="bar"><i style="width:${p??0}%;background:${col}"></i></div><span class="mono">${p==null?"—":p+"%"}</span></div>`}
+function home(){
+clearInterval(timer);
+const SS=sessions(),done=SS.filter(s=>P[pk(s.id)]).length,sc=SS.map(s=>P[pk(s.id)]).filter(r=>r&&r.best!=null).map(r=>r.best);
+const avg=sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length)+"%":"—",td=todayISO(),st=stats();
+let h=`<div class="eyebrow">${esc(CFG.eyebrow(CAT))}</div><h1>${esc(CFG.h1)}</h1><p class="muted lead">${esc(CFG.lead(CAT))}</p>`;
+if(CFG.cats)h+=`<div class="catrow"><label for="cat">${esc(CFG.catLabel)}</label><select id="cat">${CFG.cats.map(c=>`<option value="${c.id}"${c.id===CAT?" selected":""}>${esc(c.label)}</option>`).join("")}</select></div>`;
+h+=`<div class="stats"><div class="stat"><b>${daysLeft()}</b><span>days to the test</span></div><div class="stat"><b>${done}/${SS.length}</b><span>sessions done</span></div><div class="stat"><b>${avg}</b><span>average best score</span></div></div>
+<div class="sec">Section accuracy</div><div class="panel">`;
+CFG.sections(CAT).forEach(x=>{const v=st.sec[x.name];h+=bar(`<span class="tag" style="background:${x.color}"></span>${esc(x.name)} <span class="muted">· ${esc(x.w)}</span>`,v&&v.n?Math.round(v.c/v.n*100):null,x.color)});
+h+=`</div><div class="sec">Schedule</div>`;
+SS.forEach(s=>{const r=P[pk(s.id)],now=s.iso===td;
+const chip=r?(r.best!=null?`<span class="chip ${grade(r.best)}">best ${r.best}% · ${r.tries} attempt${r.tries>1?"s":""}</span>`:`<span class="chip ok">done · ${r.tries} time${r.tries>1?"s":""}</span>`):`<span class="chip">not started</span>`;
+h+=`<div class="session ${s.cls} ${now?"today":""}"><div class="s-top"><div class="s-date"><small>${s.day} ${s.mon}</small><b>${s.num}</b></div>
+<div class="s-main"><div class="s-kind">${esc(s.kind)}</div><h3>${esc(s.title)}</h3><div class="chips"><span class="chip">${s.essay?"2 essays":s.n+" questions"}</span><span class="chip">${s.mins} min</span>${now?'<span class="chip now">today</span>':""}${chip}</div></div></div>
+<details><summary>${s.mock?"Mock rules":"Read before you start"}</summary><ul class="tips">${s.tips.map(t=>"<li>"+esc(t)+"</li>").join("")}</ul></details>
+<div class="s-actions"><button class="primary" data-start="${s.id}">${s.essay?(r?"Write again":"Start writing"):(r?"Retake":"Start")}</button>${r&&r.qs?`<button data-review="${s.id}">Review last attempt</button>`:""}</div></div>`});
+h+=`<div class="sec">Topics, weakest first</div><div class="panel">`;
+if(!st.topics.length)h+=`<div class="muted" style="font-size:13.5px">Accuracy for each topic appears here after your first session. Retake anything under 60% before the mocks.</div>`;
+st.topics.forEach(x=>h+=bar(esc(x.k),x.p,gcol(x.p)));
+h+=`</div><div class="sec">Test-day rules</div><div class="panel"><ul class="rules">${CFG.rules(CAT).map(t=>"<li>"+esc(t)+"</li>").join("")}</ul></div>
+<p class="muted" style="font-size:12.5px;margin-top:20px">Scores are saved in this browser only.${CFG.cats?" Each category keeps its own progress.":""}</p>`;
+app.innerHTML=h;window.scrollTo(0,0);
+const sel=document.getElementById("cat");if(sel)sel.onchange=()=>{CAT=sel.value;P._cat=CAT;save();home()};
+app.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>start(b.dataset.start));
+app.querySelectorAll("[data-review]").forEach(b=>b.onclick=()=>{const s=SS.find(x=>x.id===b.dataset.review),r=P[pk(s.id)];review(s,r.qs,r.ans)});
+}
+function qHTML(s,qs,i,reviewAns){
+const q=qs[i];let h="";
+if(q.p&&(i===0||qs[i-1].p!==q.p))h+=`<div class="passage ${s.cls}"><b>${q.t==="Reading"?"Read the passage":"Use this information"}</b><p style="margin:6px 0 0">${esc(PS[q.p])}</p></div>`;
+h+=`<div class="qc"><div class="q-head"><span>Q${i+1} of ${qs.length}</span><span>${esc(SECT[q.t]===q.t?q.t:SECT[q.t]+" · "+q.t)}</span></div><div class="q-text">${esc(q.q)}</div>`;
+q.o.forEach((o,j)=>{let c="";if(reviewAns!==undefined){c=j===q.a?"right":j===reviewAns?"wrong":""}
+h+=`<div class="opt ${c}" ${reviewAns===undefined?`tabindex="0" data-q="${i}" data-o="${j}"`:'style="cursor:default"'}><span class="k">${L[j]}</span><span>${esc(o)}</span></div>`});
+if(reviewAns!==undefined)h+=`<div class="exp"><b>Answer ${L[q.a]}.</b> ${esc(q.exp)}</div>`;
+return h+`</div>`;
+}
+function tbar(s,btn){return `<button id="back">← Schedule</button><div class="tbar"><div class="title">${esc(s.title)}<div class="muted mono" id="cnt" style="font-size:12px"></div></div>
+<div style="display:flex;gap:10px;align-items:center"><span class="timer" id="tm"></span><button class="primary" id="sub">${btn}</button></div></div>`}
+function start(id){
+const s=sessions().find(x=>x.id===id);
+if(s.essay)return essay(s);
+const qs=build(s);
+cur={s,qs,ans:new Array(qs.length).fill(null),end:Date.now()+s.mins*60000};
+let h=tbar(s,"Submit");
+qs.forEach((_,i)=>h+=qHTML(s,qs,i));
+app.innerHTML=h;window.scrollTo(0,0);
+document.getElementById("back").onclick=home;document.getElementById("sub").onclick=submit;
+app.querySelectorAll(".opt").forEach(o=>{const pick1=()=>{cur.ans[+o.dataset.q]=+o.dataset.o;
+o.parentElement.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));o.classList.add("sel");count()};
+o.onclick=pick1;o.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick1()}}});
+count();tick();timer=setInterval(tick,1000);
+}
+function essay(s){
+const r=P[pk(s.id)]||{};
+cur={s,end:Date.now()+s.mins*60000,essay:true};
+let h=tbar(s,"Finish");
+h+=`<div class="qc"><div class="q-text">Choose one topic from each list. Plan for 3–4 minutes before you write.</div>`;
+s.prompts.forEach(g=>{h+=`<p class="muted" style="margin:12px 0 4px">${esc(g.h)}</p><ul class="tips">${g.items.map(t=>"<li>"+esc(t)+"</li>").join("")}</ul>`});
+h+=`</div><div class="qc"><label for="essay" class="q-text" style="display:block;margin-bottom:8px">Write both essays here. The text is kept only in this browser.</label><textarea id="essay" class="essay-box">${esc(r.text||"")}</textarea></div>`;
+app.innerHTML=h;window.scrollTo(0,0);
+const ta=document.getElementById("essay");
+const wc=()=>{const n=(ta.value.trim().match(/\S+/g)||[]).length;document.getElementById("cnt").textContent=n+" words"};
+ta.oninput=()=>{wc();P[pk(s.id)+"_draft"]=ta.value;save()};
+if(!r.text&&P[pk(s.id)+"_draft"])ta.value=P[pk(s.id)+"_draft"];
+wc();
+document.getElementById("back").onclick=home;
+document.getElementById("sub").onclick=()=>{clearInterval(timer);const old=P[pk(s.id)]||{tries:0};P[pk(s.id)]={best:null,tries:(old.tries||0)+1,text:ta.value};delete P[pk(s.id)+"_draft"];save();home()};
+tick();timer=setInterval(tick,1000);
+}
+function count(){const n=cur.ans.filter(a=>a!==null).length;document.getElementById("cnt").textContent=n+" / "+cur.ans.length+" answered"}
+function tick(){
+const el=document.getElementById("tm");if(!el){clearInterval(timer);return}
+const left=Math.max(0,cur.end-Date.now());
+el.textContent=String(Math.floor(left/60000)).padStart(2,"0")+":"+String(Math.floor(left%60000/1000)).padStart(2,"0");
+el.classList.toggle("low",left<120000);
+if(left<=0){clearInterval(timer);if(cur.s.mock)submit()}
+}
+function submit(){
+clearInterval(timer);const s=cur.s;let c=0;cur.qs.forEach((q,i)=>{if(cur.ans[i]===q.a)c++});
+const pct=Math.round(c/cur.qs.length*100),r=P[pk(s.id)]||{best:0,tries:0};
+P[pk(s.id)]={best:Math.max(r.best||0,pct),tries:(r.tries||0)+1,last:pct,qs:cur.qs,ans:cur.ans};save();
+review(s,cur.qs,cur.ans);
+}
+function review(s,qs,ans){
+let c=0;const sec={};
+qs.forEach((q,i)=>{const k=SECT[q.t];sec[k]=sec[k]||{c:0,n:0};sec[k].n++;if(ans[i]===q.a){c++;sec[k].c++}});
+const pct=Math.round(c/qs.length*100);
+const msg=pct>=80?"Strong. Keep this level.":pct>=60?"Above the pass mark. Study the misses below.":pct>=50?"Just at the pass mark. Review every explanation, then retake.":"Below 50%. Reread the tips for this session and retake it.";
+let h=`<button id="back">← Schedule</button><div class="result"><div class="muted">${esc(s.title)}</div><div class="big" style="color:${gcol(pct)}">${c}/${qs.length}</div><div class="mono muted">${pct}%</div><p style="margin:0">${msg}</p>`;
+if(Object.keys(sec).length>1){h+=`<div class="panel">`;Object.entries(sec).forEach(([k,v])=>{const p=Math.round(v.c/v.n*100);h+=bar(`${esc(k)} <span class="muted mono">${v.c}/${v.n}</span>`,p,gcol(p))});h+=`</div>`}
+h+=`<div style="display:flex;gap:8px;justify-content:center"><button id="again">Retake</button><button class="primary" id="home2">Back to schedule</button></div></div>`;
+qs.forEach((_,i)=>h+=qHTML(s,qs,i,ans[i]));
+app.innerHTML=h;window.scrollTo(0,0);
+document.getElementById("back").onclick=home;document.getElementById("home2").onclick=home;document.getElementById("again").onclick=()=>start(s.id);
+}
+home();
+</script>
+</body>
+</html>

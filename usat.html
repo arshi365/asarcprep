@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USAT Prep 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+--bg:#F4F4F1; --rule:#E6E6E0; --surface:#FFFFFF; --fg:#1B1D22; --muted:#5E626B; --line:#DCDCD5;
+--accent:#2F4BA8; --accent-soft:#E4E9F8;
+--verbal:#8A3FA0; --analytical:#B5650D; --quant:#137266; --subj:#2D6FA3;
+--ok:#1C7C4A; --ok-soft:#E0F2E7; --mid:#A86A00; --mid-soft:#FBEFD6; --bad:#B53343; --bad-soft:#FAE4E7;
+--display:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+--bg:#121318; --rule:#1A1C22; --surface:#1A1C23; --fg:#E7E8EC; --muted:#9A9EA8; --line:#2C2F38;
+--accent:#8EA6F2; --accent-soft:#232C49; --verbal:#D08BE3; --analytical:#EBA352; --quant:#4FC6B4; --subj:#6FB1E6;
+--ok:#5CCB8C; --ok-soft:#173326; --mid:#EDB04F; --mid-soft:#382B14; --bad:#F07C8A; --bad-soft:#3A1C22; color-scheme:dark}}
+:root[data-theme="dark"]{
+--bg:#121318; --rule:#1A1C22; --surface:#1A1C23; --fg:#E7E8EC; --muted:#9A9EA8; --line:#2C2F38;
+--accent:#8EA6F2; --accent-soft:#232C49; --verbal:#D08BE3; --analytical:#EBA352; --quant:#4FC6B4; --subj:#6FB1E6;
+--ok:#5CCB8C; --ok-soft:#173326; --mid:#EDB04F; --mid-soft:#382B14; --bad:#F07C8A; --bad-soft:#3A1C22; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);
+background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 28px}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 80px;
+padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.08;letter-spacing:-.01em;margin-top:6px}
+.eyebrow{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.lead{max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 6px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stat b{display:block;font:600 26px var(--mono);color:var(--accent)}
+.stat span{font-size:12.5px;color:var(--muted)}
+.sec{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:28px 0 10px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px}
+.bar-row{display:grid;grid-template-columns:minmax(0,170px) 1fr 52px;gap:10px;align-items:center;font-size:13.5px}
+.bar{height:9px;border-radius:99px;background:var(--rule);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.tag{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.v{--c:var(--verbal)} .a{--c:var(--analytical)} .q{--c:var(--quant)} .m{--c:var(--accent)}
+.session{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:14px 16px;margin-bottom:10px;display:grid;gap:10px}
+.session.today{box-shadow:0 0 0 2px var(--accent)}
+.s-top{display:flex;gap:12px;align-items:flex-start}
+.s-date{flex:none;width:56px;text-align:center}
+.s-date small{display:block;font:600 10.5px var(--mono);letter-spacing:.08em;color:var(--muted)}
+.s-date b{font:700 22px var(--display);color:var(--c)}
+.s-main{flex:1;min-width:0}
+.s-kind{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.s-main h3{font-size:17px;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font:500 11.5px var(--mono);padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.chip.ok{color:var(--ok);background:var(--ok-soft);border-color:transparent}
+.chip.mid{color:var(--mid);background:var(--mid-soft);border-color:transparent}
+.chip.bad{color:var(--bad);background:var(--bad-soft);border-color:transparent}
+.chip.now{color:var(--accent);background:var(--accent-soft);border-color:transparent}
+details summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.tips{margin:8px 0 0;padding:10px 14px 10px 30px;background:var(--bg);border:1px dashed var(--line);border-radius:8px;font-size:13.5px;display:grid;gap:3px}
+.s-actions{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 14px var(--body);border-radius:9px;padding:10px 16px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button:focus-visible,.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rules{font-size:13.5px;display:grid;gap:4px;margin:0;padding-left:20px}
+.tbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0}
+.tbar .title{font-weight:600;font-size:14px;min-width:0}
+.timer{font:600 17px var(--mono)}
+.timer.low{color:var(--bad)}
+.passage{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c,var(--accent));border-radius:10px;padding:14px 16px;margin:18px 0 12px;font-size:14.5px}
+.passage b{font-family:var(--display)}
+.qc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.q-head{display:flex;justify-content:space-between;gap:8px;font:500 12px var(--mono);color:var(--muted);margin-bottom:6px}
+.q-text{font-weight:500;margin-bottom:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:9px;margin-top:8px;cursor:pointer}
+.opt .k{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:600 11px var(--mono);color:var(--muted)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .k{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .k{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:var(--bg)}
+.exp{margin-top:10px;font-size:13.5px;color:var(--muted);border-left:3px solid var(--accent);padding:6px 10px;background:var(--bg);border-radius:0 6px 6px 0}
+.result{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin:14px 0;display:grid;gap:10px;text-align:center}
+.result .big{font:700 44px var(--mono)}
+.result .panel{text-align:left}
+@media (max-width:520px){.stat b{font-size:20px}.bar-row{grid-template-columns:110px 1fr 46px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.s{--c:var(--subj)}
+.catrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:16px 0 4px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.catrow label{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.catrow select{font:500 14px var(--body);padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);max-width:100%;min-width:0;flex:1}
+.essay-box{width:100%;min-height:320px;font:15px/1.6 var(--body);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:12px;resize:vertical}
+.essay-box:focus-visible,.catrow select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body style="margin:0">
+<a href="index.html" style="display:flex;align-items:center;gap:8px;padding:10px max(16px,env(safe-area-inset-left,0px));background:#1B264F;color:#E8EBF5;font:600 14px/1.2 Inter,system-ui,sans-serif;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.12)"><span aria-hidden="true">&larr;</span> HEC Prep 2026 home</a>
+
+<div class="wrap" id="app"></div>
+<script>
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const sample=(a,n)=>shuffle(a).slice(0,n);
+const fm=n=>{const s=Number.isInteger(n)?String(n):String(+n.toFixed(2));return s.replace("-","−")};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const sg=n=>n<0?"− "+Math.abs(n):"+ "+n;
+function nums(c,ds,step,neg){
+const out=[c],ok=d=>Number.isFinite(d)&&(neg||d>0)&&!out.some(x=>Math.abs(x-d)<1e-6);
+ds.forEach(d=>{if(out.length<4&&ok(d))out.push(d)});
+for(let k=1;out.length<4;k++)[c+step*k,c-step*k].forEach(d=>{if(out.length<4&&ok(d))out.push(d)});
+return out;
+}
+function mk(t,q,c,ds,step,exp,unit,neg){return {t,q,o:nums(c,ds,step||1,neg).map(x=>fm(x)+(unit||"")),exp}}
+const BANK={},PS={},G={},SUBJ={};
+const SECT={Analogies:"Verbal",Vocabulary:"Verbal","Sentence completion":"Verbal",Reading:"Verbal",Grammar:"Verbal",
+"Ordering puzzles":"Analytical","Grouping puzzles":"Analytical",Deduction:"Analytical","Critical reasoning":"Analytical",Series:"Analytical","Coding & relations":"Analytical","Directions & ranking":"Analytical",
+Arithmetic:"Quantitative",Algebra:"Quantitative","Word problems":"Quantitative",Geometry:"Quantitative",Data:"Quantitative"};
+["Physics","Chemistry","Mathematics","Biology","Computer Science","Statistics","Economics","Accounting","Commerce","Islamiat & Ethics","Pakistan Studies","General Knowledge"].forEach(t=>SECT[t]="Subject");
+["Constitution","Jurisprudence","Civil Procedure","Criminal Law","Evidence","Professional Ethics"].forEach(t=>SECT[t]=t);
+function genQuant(pool,n){let order=[];while(order.length<n)order=order.concat(shuffle(pool));return order.slice(0,n).map(k=>G[k]())}
+const sb=(t,list)=>{SUBJ[t]=list.map(x=>[t,...x])};
+const D=(iso,o)=>{const d=new Date(iso+"T00:00:00");return Object.assign({iso,day:["SUN","MON","TUE","WED","THU","FRI","SAT"][d.getDay()],mon:["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][d.getMonth()],num:String(d.getDate())},o)};
+Object.assign(G,{
+pct(){const p=pick([5,10,15,20,25,30,35,40,45,60,75]),N=20*R(2,40),c=p*N/100;
+return mk("Arithmetic",`What is ${p}% of ${N}?`,c,[c*2,c/2,c+N/20],Math.max(1,Math.round(c/10)),`${p}/100 × ${N} = ${fm(c)}.`)},
+change(){const A=20*R(2,25),p=pick([10,15,20,25,30,40,50,60]),B=A*(100+p)/100,w=Math.round((B-A)/B*1000)/10;
+return mk("Arithmetic",`The price of an item rises from Rs ${A} to Rs ${fm(B)}. What is the percentage increase?`,p,[w,p+5,p-5],5,`Increase = ${fm(B-A)}. Divide by the original price: ${fm(B-A)} ÷ ${A} × 100 = ${p}%.`,"%")},
+discount(){const d1=pick([10,20,25,30,40,50]),d2=pick([10,20,25,50]),left=(100-d1)*(100-d2)/100,net=100-left;
+return mk("Arithmetic",`A shop gives two successive discounts of ${d1}% and ${d2}%. What single discount is equivalent?`,net,[d1+d2,net+5,net-5],5,`After both discounts you pay ${100-d1}% × ${100-d2}% = ${fm(left)}% of the price, so the total discount is ${fm(net)}%. Successive discounts never simply add.`,"%")},
+ratio(){const [a,b]=pick([[2,3],[3,5],[4,5],[2,5],[3,4],[5,7],[3,7],[4,7]]),k=R(5,40),N=(a+b)*k;
+return mk("Arithmetic",`Rs ${N} is divided between Hina and Omar in the ratio ${a} : ${b}. What is Omar's share in rupees?`,b*k,[a*k,N/2,b*k+k],k,`Total parts = ${a+b}. One part = ${N} ÷ ${a+b} = ${k}. Omar gets ${b} × ${k} = ${b*k}.`)},
+avg(){const n=R(4,9),A=R(10,60),d=R(1,5),x=A+d*(n+1);
+return mk("Arithmetic",`The average of ${n} numbers is ${A}. When one more number is added, the average becomes ${A+d}. What number was added?`,x,[A+d,A+d*n,x+d],d,`New total = ${n+1} × ${A+d} = ${(n+1)*(A+d)}. Old total = ${n} × ${A} = ${n*A}. Added number = ${x}.`)},
+profit(){const C=20*R(5,50),p=pick([10,15,20,25,30,40]),S=C*(100+p)/100;
+return mk("Arithmetic",`An article costs Rs ${C}. At what price (in rupees) must it be sold to make a ${p}% profit?`,S,[C+p,C*(100-p)/100,S+C/10],C/20,`Selling price = ${C} × ${100+p}/100 = ${fm(S)}.`)},
+si(){const P=1000*R(1,20),r=R(3,12),t=R(2,5),I=P*r*t/100;
+return mk("Arithmetic",`What is the simple interest (in rupees) on Rs ${P} at ${r}% per year for ${t} years?`,I,[P*r/100,I+P*r/100,P+I],P*r/100,`SI = P × R × T ÷ 100 = ${P} × ${r} × ${t} ÷ 100 = ${fm(I)}.`)},
+lcm(){let a=R(4,24),b=R(4,24);while(b===a)b=R(4,24);const g=gcd(a,b),L=a*b/g;
+return mk("Arithmetic",`What is the least common multiple (LCM) of ${a} and ${b}?`,L,[a*b!==L?a*b:L*3,g,L*2],g,`HCF = ${g}. LCM = ${a} × ${b} ÷ ${g} = ${L}.`)},
+lin(){const a=R(2,9),x=R(-9,12),b=pick([1,-1])*R(1,20),c=a*x+b;
+return mk("Algebra",`If ${a}x ${sg(b)} = ${fm(c)}, what is x?`,x,[x+1,x-1,-x],2,`${a}x = ${fm(c)} ${b<0?"+":"−"} ${Math.abs(b)} = ${fm(c-b)}, so x = ${fm(c-b)} ÷ ${a} = ${fm(x)}.`,"",true)},
+sys(){const x=R(1,15),y=R(1,15),s=x+y,d=x-y;
+return mk("Algebra",`If x + y = ${s} and x − y = ${fm(d)}, what is x?`,x,[y,s,x+1],1,`Add the two equations: 2x = ${s} + (${fm(d)}) = ${s+d}, so x = ${x} (and y = ${y}).`)},
+quad(){const r1=R(1,9);let r2=R(1,9);while(r2===r1)r2=R(1,9);const lo=Math.min(r1,r2),hi=Math.max(r1,r2),S=r1+r2,P=r1*r2;
+return {t:"Algebra",q:`What are the roots of x² − ${S}x + ${P} = 0?`,o:[`${lo} and ${hi}`,`−${lo} and −${hi}`,`${lo+1} and ${hi+1}`,`${S} and ${P}`],exp:`Find two numbers that add to ${S} and multiply to ${P}: ${lo} and ${hi}. So (x − ${lo})(x − ${hi}) = 0.`}},
+pow(){const b=pick([2,3,5]),a=R(2,9),c=R(2,9),d=R(1,6),n=a+c-d;
+return mk("Algebra",`If ${b}^x = ${b}^${a} × ${b}^${c} ÷ ${b}^${d}, what is x?`,n,[a*c-d,a+c+d,a-c+d],1,`Multiplying adds powers, dividing subtracts them: x = ${a} + ${c} − ${d} = ${fm(n)}.`,"",true)},
+age(){const B=R(10,40),d=R(2,30),A=B+d,S=A+B;
+return mk("Algebra",`The ages of Ahmed and Bilal add up to ${S} years. Ahmed is ${d} years older than Bilal. How old is Ahmed?`,A,[B,S/2,A+d],2,`Ahmed = (${S} + ${d}) ÷ 2 = ${A}; Bilal = ${B}.`)},
+func(){const a=R(1,5),b=pick([1,-1])*R(1,6),c=pick([1,-1])*R(1,9),k=pick([-3,-2,-1,2,3,4,5]),f=a*k*k+b*k+c;
+return mk("Algebra",`If f(x) = ${a}x² ${sg(b)}x ${sg(c)}, what is f(${fm(k)})?`,f,[a*k*k-b*k+c,a*k*k+b*k-c,a*a*k*k+b*k+c],3,`Substitute x = ${fm(k)}: ${a}(${k*k}) + (${fm(b)})(${fm(k)}) + (${fm(c)}) = ${fm(f)}. Use brackets for negative values.`,"",true)},
+speed(){const [v1,v2,c]=pick([[30,60,40],[40,60,48],[20,30,24],[60,90,72],[12,24,16],[45,90,60],[40,120,60],[30,70,42],[36,45,40],[50,75,60]]);
+return mk("Word problems",`A car goes from A to B at ${v1} km/h and returns at ${v2} km/h. What is its average speed (km/h) for the whole trip?`,c,[(v1+v2)/2,c+4,c-4],2,`For equal distances, average speed = 2v₁v₂ ÷ (v₁ + v₂) = 2 × ${v1} × ${v2} ÷ ${v1+v2} = ${c}. It is not the simple mean ${fm((v1+v2)/2)}.`)},
+train(){const v=pick([36,54,72,90,108]),ms=v*5/18,t=R(6,20),L=ms*t;
+return mk("Word problems",`A train ${L} m long passes a pole in ${t} seconds. What is its speed in km/h?`,v,[ms,v+18,v-18],9,`Speed = ${L} ÷ ${t} = ${ms} m/s. Multiply by 18/5: ${v} km/h.`)},
+work(){const [a,b]=pick([[12,24],[10,15],[6,12],[20,30],[4,12],[15,30],[8,24],[18,36],[20,5],[10,40],[21,42]]),c=a*b/(a+b);
+return mk("Word problems",`Saima can finish a job in ${a} days and Rabia in ${b} days. Working together, how many days will they take?`,c,[(a+b)/2,Math.abs(a-b),c+2],1,`Work per day together = 1/${a} + 1/${b} = ${a+b}/${a*b}. Time = ${a*b} ÷ ${a+b} = ${fm(c)} days.`)},
+pipe(){const [a,b]=pick([[4,6],[3,6],[6,10],[4,12],[6,12],[10,15],[3,4],[8,24],[5,10]]),c=a*b/(b-a);
+return mk("Word problems",`Pipe A fills a tank in ${a} hours; pipe B empties it in ${b} hours. If both are opened on an empty tank, how many hours will it take to fill?`,c,[a*b/(a+b),b-a,c+3],2,`Net filling per hour = 1/${a} − 1/${b} = ${b-a}/${a*b}. Time = ${a*b} ÷ ${b-a} = ${fm(c)} hours.`)},
+ci(){const P=1000*R(1,20),r=pick([10,20]),CI=P*((100+r)*(100+r)-10000)/10000,SI=2*P*r/100;
+return mk("Word problems",`What is the compound interest (in rupees) on Rs ${P} for 2 years at ${r}% per year, compounded yearly?`,CI,[SI,CI+P*r/100,P+CI],P/100,`Amount = ${P} × (1 + ${r}/100)² = ${fm(P+CI)}. CI = ${fm(CI)}. Simple interest would be only ${fm(SI)}.`)},
+mix(){const L=20*R(1,10),c=pick([30,40,50,60]),c2=pick([10,20,25].filter(x=>x<c)),T=L*c/c2,W=T-L;
+return mk("Word problems",`A ${L}-litre solution contains ${c}% acid. How many litres of water must be added to bring the acid down to ${c2}%?`,W,[W/2,T,W+L],5,`Acid = ${fm(L*c/100)} L and stays the same. For ${c2}%, total = ${fm(L*c/100)} ÷ ${c2/100} = ${fm(T)} L, so add ${fm(W)} L of water.`)},
+rect(){const l=R(6,25),w=R(3,l-1),P=2*(l+w),A=l*w;
+return mk("Geometry",`A rectangle has perimeter ${P} cm and length ${l} cm. What is its area in cm²?`,A,[P,A+w,A-w],l,`Width = ${P} ÷ 2 − ${l} = ${w}. Area = ${l} × ${w} = ${A} cm².`)},
+circle(){const r=R(3,15);
+return {t:"Geometry",q:`A circle has circumference ${2*r}π cm. What is its area?`,o:[`${r*r}π cm²`,`${2*r}π cm²`,`${4*r*r}π cm²`,`${2*r*r}π cm²`],exp:`2πr = ${2*r}π gives r = ${r}. Area = πr² = ${r*r}π cm².`}},
+pyth(){const [a,b,c]=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25],[6,8,10],[9,12,15]]),k=R(1,3),A=a*k,B=b*k,C=c*k;
+return mk("Geometry",`A right-angled triangle has legs of ${A} cm and ${B} cm. How long is the hypotenuse in cm?`,C,[A+B,C+1,C-1],2,`√(${A}² + ${B}²) = √${A*A+B*B} = ${C} cm.`)},
+poly(){if(Math.random()<.5){const n=R(5,12),s=(n-2)*180;
+return mk("Geometry",`What is the sum of the interior angles of a polygon with ${n} sides, in degrees?`,s,[n*180,(n-1)*180,(n-3)*180],180,`(n − 2) × 180 = ${n-2} × 180 = ${s}°.`,"°")}
+const n=pick([5,6,8,9,10,12]),ang=(n-2)*180/n;
+return mk("Geometry",`What is each interior angle of a regular polygon with ${n} sides?`,ang,[360/n,ang+10,ang-10],5,`Exterior angle = 360 ÷ ${n} = ${fm(360/n)}°, so interior = 180 − ${fm(360/n)} = ${fm(ang)}°.`,"°")},
+cube(){const a=R(2,12),S=6*a*a;
+return mk("Geometry",`What is the total surface area (cm²) of a cube with edge ${a} cm?`,S,[a*a*a,4*a*a,6*a],a,`Surface area = 6a² = 6 × ${a*a} = ${S} cm². (Volume would be a³ = ${a*a*a} cm³.)`)},
+dAvg(){const v=[0,0,0,0].map(()=>10*R(10,40));let s=v.reduce((x,y)=>x+y,0);if(s%20)v[3]+=10;s=v.reduce((x,y)=>x+y,0);const c=s/4;
+return mk("Data",`A factory's output in tonnes: 2021 = ${v[0]}, 2022 = ${v[1]}, 2023 = ${v[2]}, 2024 = ${v[3]}. What was the average yearly output?`,c,[(v[0]+v[3])/2,c+10,c-10],5,`Sum = ${s}. Average = ${s} ÷ 4 = ${fm(c)} tonnes.`)},
+dPct(){const A=20*R(3,25),p=pick([10,15,20,25,30,40,50]),B=A*(100+p)/100,share=Math.round(B/(A+B)*1000)/10;
+if(Math.random()<.5)return mk("Data",`A college enrolled ${A} students in 2023 and ${fm(B)} in 2024. By what percentage did enrolment rise?`,p,[Math.round((B-A)/B*1000)/10,p+10,p-5],5,`Rise = ${fm(B-A)}. ${fm(B-A)} ÷ ${A} × 100 = ${p}%.`,"%");
+return mk("Data",`A college enrolled ${A} students in 2023 and ${fm(B)} in 2024. What percentage of the two-year total enrolled in 2024?`,share,[50,share+5,p],5,`Total = ${fm(A+B)}. ${fm(B)} ÷ ${fm(A+B)} × 100 ≈ ${fm(share)}%.`,"%")}
+});
+Object.assign(G,{
+stat(){const n=pick([5,7]),kind=pick(["mean","median","range","mode"]);let a=[...Array(n)].map(()=>R(2,40));
+if(kind==="mean"){let s=a.reduce((x,y)=>x+y,0);a[n-1]+=(n-s%n)%n;s=a.reduce((x,y)=>x+y,0);const m=s/n,med=[...a].sort((x,y)=>x-y)[(n-1)/2];
+return mk("Data",`What is the mean of ${a.join(", ")}?`,m,[med,m+1,Math.round(s/(n-1))],1,`Sum = ${s}. There are ${n} values, so the mean = ${s} ÷ ${n} = ${m}.`)}
+if(kind==="median"){const so=[...a].sort((x,y)=>x-y),med=so[(n-1)/2],mean=Math.round(a.reduce((x,y)=>x+y,0)/n);
+return mk("Data",`What is the median of ${a.join(", ")}?`,med,[a[(n-1)/2],mean,so[(n+1)/2]],1,`Put the values in order: ${so.join(", ")}. The middle value is ${med}.`)}
+if(kind==="range"){const mx=Math.max(...a),mn=Math.min(...a);
+return mk("Data",`What is the range of ${a.join(", ")}?`,mx-mn,[mx,mx+mn,mx-mn+2],1,`Range = largest − smallest = ${mx} − ${mn} = ${mx-mn}.`)}
+const v=R(5,30);let b=[];while(b.length<n-2){const x=R(2,40);if(x!==v&&!b.includes(x))b.push(x)}b.splice(1,0,v);b.splice(3,0,v);
+return mk("Data",`What is the mode of ${b.join(", ")}?`,v,[b[0],Math.max(...b),Math.min(...b)],1,`${v} appears twice and every other value once, so the mode is ${v}.`)},
+mental(){const t=R(0,3);
+if(t===0){const b=4*R(3,30);return mk("Arithmetic",`Work out 25 × ${b} mentally.`,25*b,[25*b+25,25*b-25,24*b],25,`25 × ${b} = (${b} ÷ 4) × 100 = ${25*b}.`)}
+if(t===1){const b=R(12,89);return mk("Arithmetic",`What is 99 × ${b}?`,99*b,[100*b,99*b+b,99*b-10],b,`99 × ${b} = 100 × ${b} − ${b} = ${100*b} − ${b} = ${99*b}.`)}
+if(t===2){const d=R(1,9),n=d*10+5;return mk("Arithmetic",`What is ${n}²?`,n*n,[n*n+10,n*n-100,d*(d+1)*100],10,`For a number ending in 5: ${d} × ${d+1} = ${d*(d+1)}, then write 25 after it: ${n*n}.`)}
+const p=R(12,45),k=R(2,6),N=p*k<500?500:1000;
+return mk("Arithmetic",`Pens cost Rs ${p} each. Ali buys ${k} pens and pays with a Rs ${N} note. How much change (in rupees) does he get?`,N-p*k,[p*k,N-p*k+10,N-p*k-10],p,`Cost = ${p} × ${k} = ${p*k}. Change = ${N} − ${p*k} = ${N-p*k}.`)}
+});
+Object.assign(PS,{
+shelf:"Five books, P, Q, R, S and T, stand on a shelf in positions 1 (left) to 5 (right). R is in position 3. P is somewhere to the left of R. Q is immediately to the right of R. T is not in position 1.",
+race:"Six runners, Ali, Bilal, Danish, Fahad, Hamza and Kamran, finish a race with no ties. Hamza finished 1st and Kamran finished 6th. Bilal finished immediately after Ali. Danish finished before Fahad.",
+height:"Amna is taller than Bushra. Bushra is taller than Hina. Sana is taller than Amna. Zara is shorter than Hina.",
+maps:"For most of human history, maps showed what explorers believed rather than what they had measured. Medieval European maps often placed Jerusalem at the centre and filled unknown regions with legends and imaginary creatures. The change came gradually. Navigators in the fifteenth and sixteenth centuries needed charts they could trust, because an error of a few degrees could wreck a ship. Mapmakers therefore began to rely on measured latitudes, recorded coastlines and reports compared from many voyages. Yet accuracy brought its own problem: a round Earth cannot be drawn on flat paper without distortion. Mercator's projection of 1569 kept compass directions true, which made it ideal for sailors, but it greatly enlarged regions near the poles. Greenland appears roughly as large as Africa on such maps, although Africa is about fourteen times bigger. Every flat map, in the end, is a compromise chosen for a purpose.",
+sleep:"Sleep was once seen as a passive state in which the brain simply rested. Research over the past few decades has overturned that view. During deep sleep, the brain replays patterns of activity recorded during the day, strengthening some connections and weakening others. In experiments, students who slept after learning a list of words recalled more of them the next morning than students who stayed awake for the same period. Sleep also appears to help the brain clear waste products that build up during waking hours. These findings have practical consequences. Students who sacrifice sleep to study late may be undermining the very memories they are trying to build.",
+committee:"A committee of exactly three is chosen from six people: Faisal, Ghazala, Imran, Javeria, Laila and Moiz. Laila must be chosen. Faisal and Ghazala cannot both be chosen. If Imran is chosen, Javeria must also be chosen.",
+teachers:"Asad, Beenish, Daud and Erum each teach a different subject: Physics, Chemistry, Maths or Biology. Beenish teaches Chemistry. Asad teaches neither Physics nor Maths. Daud does not teach Physics.",
+seminars:"Five seminars, Optics, Nuclear, Quantum, Solids and Thermo, are held Monday to Friday, one per day. Quantum is on Wednesday. Optics is the day immediately before Nuclear. Solids is on a later day than Nuclear. Thermo is not on Monday.",
+boxes:"Six boxes, U, V, W, X, Y and Z, are stacked one per level, from level 1 (bottom) to level 6 (top). Z is at level 1. W is immediately above X. U is somewhere above W. V is not at level 2."
+});
+Object.assign(BANK,{
+v1:[
+["Analogies","MAP : ATLAS :: ?",["word : dictionary","letter : envelope","ink : pen","river : ocean"],"An atlas is a collection of maps; a dictionary is a collection of words."],
+["Analogies","SURGEON : SCALPEL :: ?",["carpenter : saw","painter : canvas","writer : book","farmer : field"],"A scalpel is the tool a surgeon uses; a saw is the tool a carpenter uses. A canvas is a surface, not a tool."],
+["Analogies","ARID : RAIN :: ?",["famished : food","wet : water","bright : light","noisy : sound"],"Arid means lacking rain; famished means lacking food. The other pairs describe having something, not lacking it."],
+["Analogies","COWARD : BRAVERY :: ?",["miser : generosity","judge : fairness","athlete : strength","poet : verse"],"A coward lacks bravery; a miser lacks generosity."],
+["Analogies","PRELUDE : CONCERT :: ?",["preface : book","epilogue : novel","finale : show","chapter : story"],"A prelude comes at the start of a concert, as a preface comes at the start of a book. An epilogue comes at the end."],
+["Vocabulary","Choose the word closest in meaning to TACITURN.",["reserved","talkative","angry","clever"],"Taciturn means saying very little; reserved is closest."],
+["Vocabulary","Choose the word closest in meaning to AMELIORATE.",["improve","worsen","measure","delay"],"To ameliorate is to make something better."],
+["Vocabulary","Choose the word most nearly OPPOSITE to EPHEMERAL.",["permanent","brief","fragile","invisible"],"Ephemeral means lasting a very short time; its opposite is permanent."],
+["Vocabulary","Choose the word most nearly OPPOSITE to CANDID.",["evasive","frank","sweet","honest"],"Candid means open and frank; evasive means avoiding direct answers."],
+["Vocabulary","Choose the word closest in meaning to UBIQUITOUS.",["omnipresent","rare","ancient","unique"],"Ubiquitous means found everywhere."],
+["Vocabulary","Choose the word most nearly OPPOSITE to FRUGAL.",["extravagant","thrifty","careful","poor"],"Frugal means sparing with money; extravagant means spending too freely."],
+["Vocabulary","Choose the word closest in meaning to METICULOUS.",["painstaking","careless","quick","bold"],"Meticulous means showing great attention to detail."]],
+v2:[
+["Sentence completion","Despite the team's ___ preparation, the experiment failed because of an unexpected power cut.",["meticulous","careless","hasty","partial"],"'Despite' signals contrast: careful preparation, yet failure."],
+["Sentence completion","The professor's lecture was so ___ that even beginners followed every step.",["lucid","obscure","tedious","brief"],"Beginners could follow it, so it was clear (lucid)."],
+["Sentence completion","Because the data were ___, the researchers could not draw any firm conclusion.",["ambiguous","conclusive","abundant","accurate"],"No firm conclusion follows from data that are unclear (ambiguous)."],
+["Sentence completion","Far from being ___, the new policy was welcomed by almost every teacher.",["controversial","popular","helpful","simple"],"'Far from being X, it was welcomed' needs X to be the opposite of welcomed."],
+["Sentence completion","Her ___ remarks offended several guests at the dinner.",["tactless","tactful","gracious","humble"],"Remarks that offend are tactless."],
+["Sentence completion","The scientist remained ___ about the results until an independent lab confirmed them.",["skeptical","certain","ecstatic","careless"],"Waiting for confirmation shows doubt, so skeptical fits."],
+["Sentence completion","Water is ___ to all known forms of life; without it, no organism can survive.",["essential","harmful","irrelevant","optional"],"The second half explains the first: nothing survives without it, so it is essential."],
+["Sentence completion","Although the novel was ___ by critics, it became a ___ success with readers.",["panned … huge","praised … modest","ignored … minor","admired … complete"],"'Although' needs contrast: critics disliked it (panned), yet readers loved it (huge success)."],
+["Sentence completion","The committee's decision was ___: it could not be changed or appealed.",["irrevocable","tentative","temporary","flexible"],"Irrevocable means unable to be reversed."],
+["Sentence completion","Being ___ by nature, he saved most of his salary every month.",["thrifty","prodigal","generous","lavish"],"Saving most of one's income shows a thrifty nature."],
+["Sentence completion","The bridge was closed because years of flooding had ___ its foundations.",["undermined","strengthened","rebuilt","decorated"],"Flooding weakens foundations; undermined means weakened from below."],
+["Sentence completion","Her argument was ___; every point followed logically from the one before.",["cogent","incoherent","irrelevant","vague"],"Cogent means clear, logical and convincing."]],
+v3:[
+["Reading","What is the main idea of the passage?",["Maps became more accurate over time, but every flat map involves trade-offs","Medieval maps were more useful than modern maps","Mercator's projection is the most accurate map ever made","Sailors invented modern mapmaking on their own"],"The passage traces the move to measured maps and ends by saying every flat map is a compromise.","maps"],
+["Reading","According to the passage, why was Mercator's projection useful to sailors?",["It kept compass directions true","It showed the correct sizes of regions","It placed Jerusalem at the centre","It removed all distortion"],"The passage says it kept compass directions true, which made it ideal for sailors.","maps"],
+["Reading","The author mentions Greenland and Africa mainly to",["illustrate how Mercator's projection distorts area","prove that Greenland is larger than Africa","criticise medieval mapmakers","show that sailors preferred Africa"],"It is an example of polar regions being enlarged on Mercator maps.","maps"],
+["Reading","As used in the last sentence, 'compromise' most nearly means",["a choice that gives up one quality to gain another","a mistake","an agreement between two countries","a perfect solution"],"Each projection keeps some properties true by sacrificing others.","maps"],
+["Reading","Which statement can be inferred from the passage?",["Many early maps were based partly on belief rather than measurement","Medieval mapmakers measured latitude accurately","Africa looks larger than Greenland on Mercator maps","Navigators did not care about accuracy"],"The first sentence says maps showed what explorers believed rather than measured.","maps"],
+["Reading","The primary purpose of the passage is to",["explain that sleep plays an active role in memory","argue that students should study less","describe the history of sleep medicine","prove that waste products cause forgetting"],"Every point supports the idea that sleep is active and helps memory.","sleep"],
+["Reading","According to the passage, how was sleep viewed in the past?",["As a passive state of rest","As the main time for learning","As harmful to memory","As the cause of waste build-up"],"The first sentence says sleep was once seen as a passive state.","sleep"],
+["Reading","The word-list experiment suggests that",["sleeping after learning improves later recall","staying awake improves memory","word lists are hard to learn","sleep has no effect on memory"],"Students who slept recalled more words the next morning.","sleep"],
+["Reading","In the last sentence, 'undermining' most nearly means",["weakening","supporting","measuring","repeating"],"Losing sleep weakens the memories students are trying to build.","sleep"],
+["Reading","The author would most likely advise a student the night before an exam to",["get enough sleep rather than study all night","stay awake and revise","avoid studying word lists","sleep only during the day"],"The conclusion warns that sacrificing sleep undermines memory.","sleep"],
+["Grammar","Choose the correct sentence.",["Neither the teacher nor the students were aware of the change.","Neither the teacher nor the students was aware of the change.","Neither the teacher or the students were aware of the change.","Neither the teacher nor the students is aware of the change."],"With neither … nor, the verb agrees with the nearer subject (students → were), and 'neither' pairs with 'nor'."],
+["Grammar","Choose the correct sentence.",["If I were you, I would accept the offer.","If I was you, I will accept the offer.","If I am you, I would accept the offer.","If I were you, I will accept the offer."],"Imaginary conditions use 'were' in the if-clause and 'would' in the result clause."]],
+v4:[
+["Analogies","BOOK : LIBRARY :: PAINTING : ?",["gallery","frame","artist","colour"],"Books are kept and displayed in a library; paintings in a gallery."],
+["Analogies","THERMOMETER : TEMPERATURE :: BAROMETER : ?",["air pressure","rainfall","wind speed","heat"],"Each instrument measures the named quantity; a barometer measures air pressure."],
+["Vocabulary","Choose the word closest in meaning to BENEVOLENT.",["kind","cruel","lazy","wealthy"],"Benevolent means well-meaning and kind."],
+["Vocabulary","Choose the word most nearly OPPOSITE to OBSOLETE.",["current","outdated","broken","ancient"],"Obsolete means no longer in use; current is the opposite."],
+["Vocabulary","Choose the word closest in meaning to PRAGMATIC.",["practical","idealistic","emotional","careless"],"Pragmatic means dealing with things in a practical way."],
+["Vocabulary","Choose the word most nearly OPPOSITE to VERBOSE.",["concise","wordy","loud","talkative"],"Verbose means using too many words; concise means brief."],
+["Sentence completion","The evidence against him was ___, so the court acquitted him.",["flimsy","overwhelming","conclusive","solid"],"A court acquits when evidence is weak (flimsy)."],
+["Sentence completion","Good scientists remain ___, changing their views when new evidence appears.",["open-minded","dogmatic","stubborn","indifferent"],"Changing views with new evidence means being open-minded."],
+["Grammar","Choose the correct sentence.",["She has been working here since 2019.","She is working here since 2019.","She has been working here for 2019.","She works here since 2019."],"An action continuing from a past point to now takes the present perfect continuous with 'since'."],
+["Grammar","Choose the correct sentence.",["Between you and me, the plan will not work.","Between you and I, the plan will not work.","Among you and me, the plan will not work.","Between you and myself, the plan will not work."],"Prepositions take object pronouns: between you and me."],
+["Vocabulary","Which word is the odd one out?",["Moon","Mercury","Venus","Mars"],"Mercury, Venus and Mars are planets; the Moon is a satellite."],
+["Grammar","Which word is spelled correctly?",["Accommodation","Acommodation","Accomodation","Acomodation"],"Accommodation has a double c and a double m."]],
+vm1:[
+["Analogies","PEN : WRITER :: BRUSH : ?",["painter","canvas","colour","wall"],"A pen is the writer's tool; a brush is the painter's tool."],
+["Analogies","FATIGUE : REST :: ILLNESS : ?",["medicine","doctor","hospital","fever"],"Rest relieves fatigue; medicine relieves illness."],
+["Vocabulary","Choose the word closest in meaning to LUCID.",["clear","confused","dark","lengthy"],"Lucid means easy to understand."],
+["Vocabulary","Choose the word most nearly OPPOSITE to SCARCE.",["abundant","rare","expensive","small"],"Scarce means in short supply; abundant means plentiful."],
+["Vocabulary","Choose the word closest in meaning to DILIGENT.",["hardworking","lazy","intelligent","polite"],"Diligent means showing steady effort."],
+["Vocabulary","Choose the word most nearly OPPOSITE to HOSTILE.",["friendly","aggressive","distant","cold"],"Hostile means unfriendly or aggressive."],
+["Sentence completion","The new medicine proved so ___ that doctors prescribed it widely.",["effective","harmful","useless","expensive"],"Doctors prescribe widely what works well."],
+["Sentence completion","Although he was highly ___, he never boasted about his achievements.",["accomplished","humble","ordinary","untalented"],"'Although' needs contrast with not boasting: he had a lot to boast about."],
+["Sentence completion","Her explanation only ___ the confusion; nobody understood the topic afterwards.",["compounded","resolved","cleared","removed"],"Nobody understood afterwards, so the confusion grew (compounded)."],
+["Grammar","Choose the correct sentence.",["The number of students has increased.","The number of students have increased.","The number of student has increased.","The numbers of students has increased."],"'The number of' is singular and takes 'has'."],
+["Grammar","Choose the correct sentence.",["I look forward to meeting you.","I look forward to meet you.","I am looking forward to meet you.","I look forward for meeting you."],"In 'look forward to', 'to' is a preposition, so it is followed by the -ing form."],
+["Vocabulary","Which word is the odd one out?",["Plastic","Copper","Iron","Silver"],"Copper, iron and silver are metals; plastic is not."]],
+vm2:[
+["Analogies","DOCTOR : HOSPITAL :: TEACHER : ?",["school","student","book","lesson"],"Each is the person's place of work."],
+["Analogies","CHAPTER : BOOK :: SCENE : ?",["play","actor","stage","curtain"],"A chapter is part of a book; a scene is part of a play."],
+["Vocabulary","Choose the word closest in meaning to ADVERSITY.",["hardship","luck","opponent","advice"],"Adversity means difficulty or misfortune."],
+["Vocabulary","Choose the word most nearly OPPOSITE to ABUNDANT.",["sparse","plentiful","large","rich"],"Abundant means plentiful; sparse means thinly spread."],
+["Vocabulary","Choose the word closest in meaning to CONCISE.",["brief","detailed","vague","accurate"],"Concise means expressed in few words."],
+["Vocabulary","Choose the word most nearly OPPOSITE to INDIGENOUS.",["foreign","native","ancient","local"],"Indigenous means native to a place; foreign is the opposite."],
+["Sentence completion","The witness's account was ___ with the physical evidence, so investigators trusted it.",["consistent","inconsistent","unrelated","contrary"],"Investigators trust an account that agrees with the evidence."],
+["Sentence completion","The athlete's ___ training paid off when she broke the national record.",["rigorous","casual","occasional","careless"],"Breaking a record follows demanding (rigorous) training."],
+["Sentence completion","The plan was ___ in theory but ___ in practice.",["sound … unworkable","sound … successful","weak … useless","flawed … unworkable"],"'But' needs contrast: good in theory, bad in practice."],
+["Grammar","Choose the correct sentence.",["Neither of the answers is correct.","Neither of the answers are correct.","Neither of the answer is correct.","Neither of answers is correct."],"'Neither of' takes a singular verb in formal English, followed by 'the' and a plural noun."],
+["Grammar","Choose the correct sentence.",["He has lived in Lahore for ten years.","He lives in Lahore since ten years.","He is living in Lahore for ten years.","He has lived in Lahore since ten years."],"Use the present perfect with 'for' plus a length of time."],
+["Grammar","Which word is spelled correctly?",["Necessary","Neccessary","Necesary","Neccesary"],"Necessary: one c, double s."]],
+a1:[
+["Ordering puzzles","Which of the following must be true?",["Q is in position 4","P is in position 1","T is in position 5","S is in position 1"],"R is fixed at 3 and Q is immediately right of it, so Q is always 4. The valid orders are P T R Q S, P S R Q T and S P R Q T.","shelf"],
+["Ordering puzzles","If S is in position 1, which book is in position 2?",["P","T","Q","R"],"P must be left of R, so with S in 1, P takes 2 (order S P R Q T).","shelf"],
+["Ordering puzzles","If T is in position 2, which book is in position 5?",["S","P","Q","R"],"T in 2 forces P into 1 and S into 5 (order P T R Q S).","shelf"],
+["Ordering puzzles","How many different arrangements satisfy all the conditions?",["3","2","4","6"],"Only P T R Q S, P S R Q T and S P R Q T work.","shelf"],
+["Ordering puzzles","Who could have finished 2nd?",["Danish","Bilal","Fahad","Kamran"],"Positions 2 to 5 can be Ali Bilal Danish Fahad, Danish Ali Bilal Fahad, or Danish Fahad Ali Bilal. Danish can be 2nd; Bilal and Fahad cannot.","race"],
+["Ordering puzzles","If Fahad finished 3rd, who finished 5th?",["Bilal","Ali","Danish","Kamran"],"Fahad 3rd means Danish 2nd, Ali 4th, Bilal 5th.","race"],
+["Ordering puzzles","Which of the following must be false?",["Fahad finished 2nd","Ali finished 2nd","Danish finished 4th","Bilal finished 5th"],"Danish always finishes before Fahad, and Hamza is 1st, so Fahad can never be 2nd.","race"],
+["Ordering puzzles","If Ali finished 4th, who finished 3rd?",["Fahad","Danish","Bilal","Hamza"],"Ali 4th forces Bilal 5th, so Danish and Fahad take 2nd and 3rd in that order.","race"],
+["Directions & ranking","Sara is 7th from the top and 14th from the bottom of her class. How many students are in the class?",["20","21","19","22"],"Total = 7 + 14 − 1 = 20 (Sara is counted twice)."],
+["Directions & ranking","Who is the tallest?",["Sana","Amna","Bushra","Zara"],"Order: Sana > Amna > Bushra > Hina > Zara.","height"],
+["Directions & ranking","Who is in the middle by height?",["Bushra","Amna","Hina","Sana"],"Sana > Amna > Bushra > Hina > Zara, so Bushra is 3rd of 5.","height"],
+["Directions & ranking","Usman faces north, turns 90° to his right, then turns 180°. Which way is he facing now?",["West","East","South","North"],"Right from north is east; turning 180° from east gives west."]],
+a2:[
+["Deduction","All physicists are scientists. Some scientists are teachers. Which statement must be true?",["None of the other statements must be true","Some physicists are teachers","All teachers are scientists","No physicist is a teacher"],"The teachers who are scientists may or may not include physicists, so nothing about physicists and teachers follows."],
+["Deduction","All squares are rectangles. All rectangles are quadrilaterals. Which conclusion follows?",["All squares are quadrilaterals","All quadrilaterals are squares","Some rectangles are not squares","No rectangle is a square"],"If A ⊂ B and B ⊂ C, then A ⊂ C. The third option is true in reality but does not follow from these premises."],
+["Deduction","No fish is a mammal. All whales are mammals. Which conclusion follows?",["No whale is a fish","Some whales are fish","All mammals are whales","Some fish are whales"],"Whales are inside the mammal circle, which does not overlap with fish."],
+["Deduction","If it rains, the match is cancelled. The match was not cancelled. What follows?",["It did not rain","It rained","The match was played indoors","Nothing can be concluded"],"If P then Q; not Q, therefore not P."],
+["Deduction","If it rains, the match is cancelled. The match was cancelled. What follows?",["Nothing certain can be concluded about the rain","It rained","It did not rain","The match will be replayed"],"The match could have been cancelled for another reason. Assuming rain is the classic error of affirming the consequent."],
+["Critical reasoning","A city installed brighter street lights, and the next year night-time crime fell by 20%. The mayor concluded the lights caused the drop. Which, if true, most weakens this conclusion?",["Crime fell by a similar amount in nearby cities that did not change their lights","The new lights use less electricity","Residents said they felt safer at night","Most crimes in the city happen at night"],"If crime fell equally without new lights, something else probably caused the drop."],
+["Critical reasoning","Students who eat breakfast score higher on tests, so schools should provide breakfast to raise scores. The argument assumes that",["eating breakfast itself causes higher scores, not some other factor linked with it","all students like breakfast","schools can afford any programme","test scores are the only measure of learning"],"The argument jumps from correlation to cause; it needs breakfast to be the actual cause."],
+["Deduction","Only students with a valid ID may enter the library. Ahmed entered the library, and the rule was followed. What follows?",["Ahmed had a valid ID","Ahmed is a teacher","Ahmed borrowed a book","The library was empty"],"'Only those with ID may enter' means anyone who entered had ID."],
+["Coding & relations","In a code, CAT is written DBU. How is DOG written?",["EPH","EPG","CNF","DPH"],"Each letter moves one place forward: D→E, O→P, G→H."],
+["Coding & relations","If MANGO is written OCPIQ, how is APPLE written?",["CRRNG","CQQMF","BQQMF","CRRMG"],"Each letter moves two places forward: A→C, P→R, P→R, L→N, E→G."],
+["Coding & relations","Pointing to a man, Nida says, 'He is the son of my mother's only brother.' How is he related to Nida?",["Cousin","Brother","Uncle","Nephew"],"Her mother's brother is her uncle; the uncle's son is her cousin."],
+["Coding & relations","A is B's sister. B is C's father. How is A related to C?",["Aunt","Mother","Sister","Grandmother"],"A is the sister of C's father, so she is C's aunt."]],
+a3:[
+["Grouping puzzles","Which of the following could be the committee?",["Laila, Imran, Javeria","Laila, Faisal, Ghazala","Laila, Imran, Moiz","Faisal, Javeria, Moiz"],"The second breaks the Faisal/Ghazala rule, the third has Imran without Javeria, and the fourth leaves out Laila.","committee"],
+["Grouping puzzles","If Imran is chosen, who are the other two members?",["Laila and Javeria","Laila and Moiz","Javeria and Moiz","Laila and Faisal"],"Laila is always in, and Imran needs Javeria, which fills all three places.","committee"],
+["Grouping puzzles","If Faisal is chosen, which person cannot be chosen?",["Imran","Javeria","Moiz","Laila"],"Laila and Faisal fill two places. Imran would also need Javeria, making four, so Imran is out (Ghazala is out too).","committee"],
+["Grouping puzzles","How many different committees are possible?",["6","5","4","8"],"With Laila fixed, valid pairs are FJ, FM, GJ, GM, IJ and JM: six committees.","committee"],
+["Series","2, 6, 12, 20, 30, ?",["42","40","36","44"],"Differences 4, 6, 8, 10, 12. Also n(n+1): 6 × 7 = 42."],
+["Series","3, 9, 27, 81, ?",["243","162","324","216"],"Each term is multiplied by 3."],
+["Series","1, 4, 9, 16, 25, ?",["36","30","35","49"],"Squares: 6² = 36."],
+["Series","5, 11, 23, 47, ?",["95","94","96","71"],"Each term is doubled plus 1: 47 × 2 + 1 = 95."],
+["Series","A, C, F, J, O, ?",["U","T","V","S"],"Gaps grow by one: +2, +3, +4, +5, +6. O (15) + 6 = U (21)."],
+["Series","2, 3, 5, 7, 11, 13, ?",["17","15","19","16"],"Prime numbers: the next prime after 13 is 17."],
+["Series","100, 96, 88, 76, 60, ?",["40","44","36","50"],"Subtract 4, 8, 12, 16, then 20."],
+["Series","Z, X, U, Q, ?",["L","M","K","N"],"Go back 2, 3, 4, then 5: Q (17) − 5 = L (12)."]],
+a4:[
+["Grouping puzzles","Who teaches Physics?",["Erum","Asad","Daud","Beenish"],"Beenish has Chemistry, Asad must take Biology, Daud cannot take Physics so takes Maths, leaving Physics for Erum.","teachers"],
+["Grouping puzzles","What does Daud teach?",["Maths","Physics","Biology","Chemistry"],"Asad takes Biology and Beenish Chemistry; Daud cannot take Physics, so Maths.","teachers"],
+["Coding & relations","A's mother is B's daughter. How is B related to A?",["Grandparent (mother's parent)","Mother","Aunt","Sister"],"B is the parent of A's mother."],
+["Directions & ranking","If 1 March is a Monday, what day is 29 March?",["Monday","Sunday","Tuesday","Friday"],"29 March is 28 days later, exactly 4 weeks, so it is also a Monday."],
+["Critical reasoning","Umbrella sales rose in the month a shop moved next to a bus stop. The owner says the new location caused the rise. Which, if true, most weakens this?",["That month had the heaviest rainfall of the year","The shop also sells raincoats","Bus stops attract many people","Rent at the new location is higher"],"Heavy rain is another likely cause of more umbrella sales."],
+["Deduction","Some pens are blue. All blue things are bright. Which conclusion follows?",["Some pens are bright","All pens are bright","No pen is bright","All bright things are pens"],"The blue pens are bright, so at least some pens are bright."],
+["Deduction","All engineers are graduates. Hamid is not a graduate. Which conclusion follows?",["Hamid is not an engineer","Hamid is an engineer","Hamid is a student","Some graduates are not engineers"],"Every engineer is a graduate, so a non-graduate cannot be an engineer."],
+["Coding & relations","If TEACH is coded HCAET, how is LEARN coded?",["NRAEL","NRALE","LRAEN","NREAL"],"The code writes the word backwards."],
+["Directions & ranking","Rida walks 4 km north, then 3 km east. How far is she from her starting point?",["5 km","7 km","1 km","6 km"],"Right triangle with legs 3 and 4: the distance is 5 km."],
+["Series","Which number is the odd one out: 8, 27, 64, 100, 125?",["100","27","64","125"],"All the others are cubes (2³, 3³, 4³, 5³); 100 is not."],
+["Directions & ranking","In a row of 30 students, Kashif is 12th from the left. What is his position from the right?",["19th","18th","20th","17th"],"30 − 12 + 1 = 19."],
+["Directions & ranking","What is the angle between the clock hands at 3:30?",["75°","90°","60°","105°"],"The hour hand is at 105° (3.5 × 30) and the minute hand at 180°: the difference is 75°."]],
+am1:[
+["Ordering puzzles","Which seminar is on Monday?",["Optics","Thermo","Solids","Nuclear"],"Optics–Nuclear must be Mon–Tue or Thu–Fri. Solids comes after Nuclear, so Thu–Fri fails; Optics is Monday.","seminars"],
+["Ordering puzzles","Which of the following must be true?",["Nuclear is on Tuesday","Solids is on Thursday","Thermo is on Friday","Quantum is on Thursday"],"Optics Monday forces Nuclear Tuesday. Solids and Thermo can swap Thursday and Friday.","seminars"],
+["Ordering puzzles","If Thermo is on Thursday, when is Solids?",["Friday","Monday","Tuesday","Wednesday"],"Only Thursday and Friday remain for Solids and Thermo.","seminars"],
+["Ordering puzzles","How many schedules are possible?",["2","1","3","4"],"Optics Mon, Nuclear Tue, Quantum Wed are fixed; Solids and Thermo fill Thu and Fri either way.","seminars"],
+["Series","7, 14, 28, 56, ?",["112","84","70","102"],"Each term doubles."],
+["Series","1, 1, 2, 3, 5, 8, ?",["13","11","12","16"],"Each term is the sum of the previous two (Fibonacci)."],
+["Deduction","No doctors are lazy. Some teachers are lazy. Which conclusion follows?",["Some teachers are not doctors","No teacher is a doctor","All doctors are teachers","Some doctors are teachers"],"The lazy teachers cannot be doctors, so at least some teachers are not doctors."],
+["Critical reasoning","Online orders doubled after a company launched a new website. The manager concludes the new design caused the rise. Which, if true, most weakens this?",["A nationwide sale began the same week the website launched","The website uses new colours","Customers prefer fast websites","Online orders are cheaper to process"],"A sale starting at the same time is an alternative cause."],
+["Coding & relations","If 2 → 5, 3 → 10 and 4 → 17, then 6 → ?",["37","36","26","38"],"The rule is n² + 1: 6² + 1 = 37."],
+["Coding & relations","X is Y's brother. Y is Z's mother. How is X related to Z?",["Uncle","Father","Brother","Grandfather"],"X is the brother of Z's mother: Z's maternal uncle."],
+["Directions & ranking","A man walks 10 m south, turns left and walks 5 m, then turns left again and walks 10 m. Where is he now relative to his start?",["5 m east","5 m west","10 m north","At the start"],"Facing south, left is east (5 m). Turning left again faces north; 10 m brings him level with the start, 5 m to the east."],
+["Directions & ranking","If today is Thursday, what day will it be 100 days from now?",["Saturday","Friday","Sunday","Monday"],"100 = 14 × 7 + 2, so two days after Thursday: Saturday."]],
+am2:[
+["Ordering puzzles","If X is at level 4, which box is at level 6?",["U","V","Y","W"],"X at 4 puts W at 5. U must be above W, so U is at 6.","boxes"],
+["Ordering puzzles","Which box could be at level 2?",["Y","V","U","W"],"V is barred from level 2; U and W both need a box beneath them above level 1. Y (or X) can be at level 2.","boxes"],
+["Ordering puzzles","Which of the following must be true?",["U is above X","V is above W","Y is at level 2","X is at level 2"],"U is above W, and W is above X, so U is always above X.","boxes"],
+["Ordering puzzles","If V is at level 3, at which level is X?",["4","2","5","6"],"With V at 3, X–W must be 4–5 (U needs a level above W), so X is at 4, W at 5 and U at 6.","boxes"],
+["Series","3, 7, 15, 31, ?",["63","62","47","64"],"Each term doubled plus 1."],
+["Series","2, 5, 10, 17, 26, ?",["37","35","36","39"],"n² + 1: 6² + 1 = 37."],
+["Series","B, E, H, K, ?",["N","M","O","L"],"Add 3 letters each time: K (11) + 3 = N (14)."],
+["Deduction","All metals conduct electricity. Copper is a metal. Which conclusion follows?",["Copper conducts electricity","All conductors are metals","Copper is the best conductor","Some metals do not conduct electricity"],"Copper belongs to the metals, and all metals conduct."],
+["Critical reasoning","Dog owners have lower blood pressure on average, so a doctor says buying a dog lowers blood pressure. Which, if true, most weakens this?",["Healthier, more active people are more likely to choose to own dogs","Dogs need daily walks","Some dog owners also own cats","Blood pressure varies during the day"],"If healthy people choose dogs, the dog may not be the cause (reverse causation)."],
+["Series","Which is the odd one out: square, triangle, circle, cube?",["Cube","Square","Triangle","Circle"],"The cube is three-dimensional; the others are flat shapes."],
+["Directions & ranking","Out of 45 candidates, Saad ranked 15th from the top. How many candidates ranked below him?",["30","31","29","15"],"45 − 15 = 30."],
+["Directions & ranking","How many times do the hands of a clock overlap in 12 hours?",["11","12","10","24"],"They overlap 11 times in 12 hours; the overlap near 12 o'clock is counted once."]]
+});
+sb("Physics",[
+["What is the SI unit of force?",["newton","joule","watt","pascal"],"1 newton = 1 kg·m/s²."],
+["What are the dimensions of work?",["[ML²T⁻²]","[MLT⁻²]","[ML²T⁻¹]","[MLT⁻¹]"],"Work = force × distance = [MLT⁻²][L] = [ML²T⁻²]."],
+["At what launch angle does a projectile reach its maximum range (ignoring air resistance)?",["45°","30°","60°","90°"],"Range = v²sin2θ/g is largest when sin2θ = 1, so θ = 45°."],
+["A body moves in a circle at constant speed. Which statement is true?",["Its speed is constant but its velocity keeps changing","Its velocity is constant","It has no acceleration","Its acceleration points along its motion"],"The direction keeps changing, so velocity changes; the acceleration points to the centre."],
+["The escape velocity from Earth's surface is about",["11.2 km/s","7.9 km/s","3 × 10⁸ m/s","1.6 km/s"],"v = √(2gR) ≈ 11.2 km/s. About 7.9 km/s is the orbital speed near the surface."],
+["For small swings, the time period of a simple pendulum depends on",["its length and g","its mass","its amplitude","the material of the bob"],"T = 2π√(l/g), independent of mass."],
+["In which medium does sound travel fastest?",["Steel","Water","Air","Vacuum"],"Sound travels fastest in solids; it cannot travel through a vacuum."],
+["When a sound source moves towards a listener, the frequency heard",["increases","decreases","stays the same","becomes zero"],"This is the Doppler effect: waves are compressed ahead of the source."],
+["A current of 2 A flows through a 10 Ω resistor. What is the voltage across it?",["20 V","5 V","12 V","0.2 V"],"Ohm's law: V = IR = 2 × 10 = 20 V."],
+["What is the combined resistance of 6 Ω and 3 Ω connected in parallel?",["2 Ω","9 Ω","4.5 Ω","18 Ω"],"1/R = 1/6 + 1/3 = 1/2, so R = 2 Ω."],
+["Lenz's law is a consequence of the conservation of",["energy","charge","momentum","mass"],"The induced current opposes the change that produces it; otherwise energy would be created."],
+["A transformer works only with",["alternating current","direct current","static charge","a permanent magnet alone"],"It needs a changing magnetic flux, which only AC provides, to induce voltage by mutual induction."],
+["The photoelectric effect shows that light behaves as",["particles (photons)","a longitudinal wave","a sound wave","a magnetic field only"],"Einstein explained it with photons of energy hf."],
+["A radioactive sample of 80 g has a half-life of 2 days. How much remains after 6 days?",["10 g","20 g","40 g","0 g"],"6 days = 3 half-lives: 80 → 40 → 20 → 10 g."],
+["A lens has a power of +2 dioptres. What is its focal length?",["0.5 m","2 m","0.2 m","50 m"],"f = 1/P = 1/2 m = 0.5 m (a converging lens)."]]);
+sb("Chemistry",[
+["What is the value of Avogadro's number?",["6.022 × 10²³","3 × 10⁸","1.6 × 10⁻¹⁹","9.8"],"One mole contains 6.022 × 10²³ particles."],
+["What is the pH of pure water at 25 °C?",["7","0","14","1"],"Pure water is neutral, with pH 7 at 25 °C."],
+["Which element is the most electronegative?",["Fluorine","Oxygen","Chlorine","Sodium"],"Fluorine has the highest electronegativity (about 4.0)."],
+["What is the hybridization of carbon in methane (CH₄)?",["sp³","sp²","sp","dsp²"],"Four bonds in a tetrahedral shape use sp³ orbitals."],
+["What is the shape of a water molecule?",["Bent (angular)","Linear","Tetrahedral","Trigonal planar"],"Two lone pairs on oxygen bend it, with an angle of about 104.5°."],
+["Which equation is the ideal gas equation?",["PV = nRT","PV = constant only","P = nRT","V = nR/T"],"PV = nRT combines Boyle's, Charles's and Avogadro's laws."],
+["What is the molar mass of sulphuric acid (H₂SO₄)?",["98 g/mol","96 g/mol","49 g/mol","100 g/mol"],"2(1) + 32 + 4(16) = 98 g/mol."],
+["Oxidation is",["loss of electrons","gain of electrons","gain of hydrogen","loss of oxygen"],"OIL RIG: oxidation is loss, reduction is gain of electrons."],
+["A catalyst speeds up a reaction by",["lowering the activation energy","raising the temperature","increasing the product yield at equilibrium","being used up"],"It provides a lower-energy pathway and is not consumed."],
+["Isomers are compounds with",["the same molecular formula but different structures","the same structure but different formulas","different numbers of atoms","the same physical properties"],"For example, butane and isobutane are both C₄H₁₀."],
+["The general formula of alkanes is",["CₙH₂ₙ₊₂","CₙH₂ₙ","CₙH₂ₙ₋₂","CₙHₙ"],"Alkanes are saturated: CₙH₂ₙ₊₂. Alkenes are CₙH₂ₙ."],
+["Noble gases are placed in group",["18","1","17","2"],"Group 18 (zero group): helium, neon, argon and others."],
+["For a gas reaction at equilibrium, increasing the pressure shifts the equilibrium towards",["the side with fewer moles of gas","the side with more moles of gas","the reactants always","neither side"],"Le Chatelier's principle: the system reduces the pressure by forming fewer gas molecules."],
+["Which of these is a strong acid?",["HCl","CH₃COOH","H₂CO₃","HCN"],"Hydrochloric acid ionizes completely in water; the others are weak acids."],
+["In the electrolysis of acidified water, which gas forms at the cathode?",["Hydrogen","Oxygen","Chlorine","Nitrogen"],"H⁺ ions gain electrons at the cathode to form H₂; oxygen forms at the anode."]]);
+sb("Mathematics",[
+["What is the derivative of x³?",["3x²","x²","3x³","x⁴/4"],"d/dx(xⁿ) = nxⁿ⁻¹."],
+["What is ∫2x dx?",["x² + C","2x² + C","x + C","2 + C"],"The derivative of x² is 2x."],
+["sin²θ + cos²θ equals",["1","0","2","tan²θ"],"This is the Pythagorean identity."],
+["What is the distance between the points (0, 0) and (3, 4)?",["5","7","1","25"],"√(3² + 4²) = √25 = 5."],
+["What is the slope of the line y = 3x + 2?",["3","2","−3","1/3"],"In y = mx + c, the slope is m = 3."],
+["What is log₁₀ 1000?",["3","2","10","100"],"10³ = 1000."],
+["What is the sum of the first 10 natural numbers?",["55","50","45","100"],"n(n + 1)/2 = 10 × 11 / 2 = 55."],
+["What is the determinant of the matrix [[2, 3], [1, 4]]?",["5","11","8","−5"],"2 × 4 − 3 × 1 = 5."],
+["What is the limit of (sin x)/x as x approaches 0?",["1","0","∞","does not exist"],"This standard limit equals 1."],
+["What is 5! (5 factorial)?",["120","25","60","720"],"5 × 4 × 3 × 2 × 1 = 120."],
+["In how many ways can 2 items be chosen from 5 (order does not matter)?",["10","20","25","5"],"⁵C₂ = 5!/(2!3!) = 10."],
+["What is i² (where i = √−1)?",["−1","1","i","0"],"By definition i² = −1."],
+["What is the derivative of eˣ?",["eˣ","xeˣ⁻¹","ln x","1"],"eˣ is its own derivative."],
+["What is the 10th term of the sequence 3, 7, 11, …?",["39","43","40","35"],"aₙ = a + (n − 1)d = 3 + 9 × 4 = 39."],
+["If f(x) = 2x + 1, what is f⁻¹(x)?",["(x − 1)/2","2x − 1","(x + 1)/2","1/(2x + 1)"],"Solve y = 2x + 1 for x: x = (y − 1)/2."]]);
+sb("Biology",[
+["Which organelle is called the powerhouse of the cell?",["Mitochondrion","Ribosome","Golgi body","Nucleus"],"Mitochondria produce ATP by cellular respiration."],
+["Where are proteins made in a cell?",["Ribosomes","Lysosomes","Vacuoles","Centrioles"],"Ribosomes translate mRNA into proteins."],
+["In DNA, adenine pairs with",["thymine","cytosine","guanine","uracil"],"A pairs with T and G pairs with C. Uracil replaces thymine in RNA."],
+["Photosynthesis takes place in the",["chloroplast","mitochondrion","nucleus","cell wall"],"Chloroplasts contain chlorophyll, which captures light energy."],
+["Which blood group is called the universal donor?",["O negative","AB positive","A positive","B negative"],"O negative red cells carry no A, B or Rh antigens."],
+["Insulin is produced by",["beta cells of the pancreas","the liver","alpha cells of the pancreas","the thyroid gland"],"Beta cells in the islets of Langerhans secrete insulin."],
+["What is the structural and functional unit of the kidney?",["Nephron","Neuron","Alveolus","Villus"],"Each kidney has about a million nephrons that filter blood."],
+["How many chromosomes are in a normal human body cell?",["46","23","44","48"],"23 pairs; gametes have 23."],
+["Meiosis produces",["four haploid cells","two diploid cells","four diploid cells","two haploid cells"],"Meiosis halves the chromosome number to form gametes."],
+["Most enzymes are",["proteins","carbohydrates","lipids","vitamins"],"Enzymes are biological catalysts made mostly of protein."],
+["What is the largest gland in the human body?",["Liver","Pancreas","Thyroid","Pituitary"],"The liver is the largest internal organ and gland."],
+["Who is called the father of genetics?",["Gregor Mendel","Charles Darwin","Louis Pasteur","Robert Hooke"],"Mendel's pea-plant experiments founded genetics."],
+["Oxygen is carried in the blood mainly by",["haemoglobin","plasma","platelets","white blood cells"],"Haemoglobin in red blood cells binds oxygen."],
+["Malaria is caused by",["Plasmodium, a protozoan","a virus","a bacterium","a fungus"],"It is spread by the female Anopheles mosquito."],
+["Which plant hormone mainly promotes cell elongation?",["Auxin","Abscisic acid","Ethylene","Cytokinin"],"Auxins cause stem cells to elongate, for example towards light."]]);
+sb("Computer Science",[
+["What does CPU stand for?",["Central Processing Unit","Central Program Utility","Computer Processing Unit","Control Program Unit"],"The CPU executes instructions."],
+["How many bits are in one byte?",["8","4","16","10"],"1 byte = 8 bits."],
+["What is decimal 13 in binary?",["1101","1011","1110","1001"],"13 = 8 + 4 + 1 = 1101₂."],
+["Which memory loses its contents when power is switched off?",["RAM","ROM","Hard disk","Flash drive"],"RAM is volatile; the others keep data without power."],
+["How does a compiler differ from an interpreter?",["A compiler translates the whole program before running; an interpreter translates line by line","A compiler runs code line by line","An interpreter creates an executable file first","There is no difference"],"Compiled programs run after a full translation; interpreted ones are translated as they run."],
+["Which logic gate gives output 1 only when all its inputs are 1?",["AND","OR","NOT","XOR"],"AND requires every input to be 1."],
+["How many bits long is an IPv4 address?",["32","64","128","16"],"IPv4 addresses are 32-bit; IPv6 addresses are 128-bit."],
+["HTML is used to",["structure content on web pages","manage databases","design computer chips","compile programs"],"HyperText Markup Language marks up web content."],
+["Which of these is an operating system?",["Linux","Python","Excel","Oracle Database"],"Linux manages hardware and runs programs; the others are a language, an app and a database."],
+["In a database table, a primary key",["uniquely identifies each record","stores passwords","links to the internet","sorts the table alphabetically"],"No two records can share the same primary key value."],
+["In a flowchart, which symbol is used for a decision?",["Diamond","Rectangle","Oval","Parallelogram"],"Rectangles are processes, ovals start/end, parallelograms input/output."],
+["Which loop always runs its body at least once?",["do-while","for","while","none of them"],"A do-while loop checks its condition after running the body."],
+["How many bytes are in 1 KB (in the binary convention)?",["1024","1000","512","2048"],"1 KB = 2¹⁰ = 1024 bytes."],
+["What decimal value does the hexadecimal digit F represent?",["15","16","14","10"],"Hex digits run 0–9 then A–F, so F = 15."],
+["What is the main purpose of a firewall?",["To control network traffic and block unauthorized access","To speed up the CPU","To store backups","To cool the computer"],"Firewalls filter traffic according to security rules."]]);
+sb("Statistics",[
+["What is the mean of 2, 4, 6, 8 and 10?",["6","5","8","30"],"Sum 30 ÷ 5 values = 6."],
+["What is the median of 3, 9, 5, 7, 1?",["5","7","3","25"],"In order: 1, 3, 5, 7, 9; the middle value is 5."],
+["Which of these is a measure of dispersion?",["Standard deviation","Mean","Median","Mode"],"Standard deviation measures spread; the others measure centre."],
+["If the standard deviation is 4, what is the variance?",["16","2","8","4"],"Variance = (standard deviation)² = 16."],
+["What is the probability of getting a head when tossing a fair coin?",["1/2","1","0","1/4"],"There are two equally likely outcomes."],
+["What is the probability that two fair dice show a total of 7?",["1/6","1/12","7/36","1/36"],"Six of the 36 outcomes add to 7: 6/36 = 1/6."],
+["In a normal distribution,",["mean, median and mode are equal","the mean is always larger than the median","the curve is skewed to the right","there is no mode"],"The normal curve is symmetric about its mean."],
+["The correlation coefficient always lies between",["−1 and +1","0 and 1","−∞ and +∞","0 and 100"],"r = ±1 means perfect correlation; 0 means none."],
+["How many outcomes are in the sample space when two coins are tossed?",["4","2","3","8"],"HH, HT, TH, TT."],
+["The value that occurs most often in a data set is the",["mode","mean","median","range"],"The mode is the most frequent value."],
+["Data collected by the investigator directly from the source is called",["primary data","secondary data","grouped data","discrete data"],"Secondary data has already been collected by someone else."],
+["The angles of a pie chart add up to",["360°","180°","100°","90°"],"Each slice's angle is its share of 360°."],
+["What is the range of 12, 7, 20 and 15?",["13","20","7","27"],"20 − 7 = 13."],
+["If events A and B are mutually exclusive, P(A and B) equals",["0","1","P(A) × P(B)","P(A) + P(B)"],"Mutually exclusive events cannot happen together."],
+["Index numbers are mainly used to measure",["relative change over time","the median","the mode","sample size"],"For example, a consumer price index tracks changes in prices."]]);
+sb("Economics",[
+["The law of demand states that, other things equal, when price rises",["quantity demanded falls","quantity demanded rises","supply falls","demand stays the same"],"Price and quantity demanded move in opposite directions."],
+["GDP measures",["the market value of all final goods and services produced in a country in a period","only the exports of a country","government spending only","the money supply"],"Gross Domestic Product counts final output within a country's borders."],
+["Inflation is",["a general rise in the price level","a fall in unemployment","a rise in exports","a fall in prices"],"It reduces the purchasing power of money."],
+["The central bank of Pakistan is the",["State Bank of Pakistan","National Bank of Pakistan","Habib Bank","Bank of Punjab"],"The State Bank of Pakistan issues currency and runs monetary policy."],
+["Opportunity cost is",["the value of the next best alternative given up","the price paid in money","the total cost of production","a tax on imports"],"Every choice has the cost of the best option not chosen."],
+["A market with a single seller is called",["monopoly","oligopoly","perfect competition","monopsony"],"A monopsony has a single buyer; an oligopoly has a few sellers."],
+["Fiscal policy is about",["government taxation and spending","central bank interest rates","foreign exchange rates only","company dividends"],"Monetary policy is the central bank's control of money and interest rates."],
+["Monetary policy is carried out by the",["central bank","finance ministry's tax office","stock exchange","chamber of commerce"],"In Pakistan, by the State Bank of Pakistan."],
+["When demand is price elastic,",["the percentage change in quantity demanded is greater than the percentage change in price","quantity does not respond to price","price and demand rise together","the elasticity is zero"],"Elastic demand: |PED| > 1."],
+["In economics, utility means",["satisfaction from consuming a good","the price of a good","a public service only","the cost of production"],"Utility measures the satisfaction a consumer gets."],
+["The law of diminishing marginal utility says that",["each extra unit consumed gives less additional satisfaction","total utility always falls","prices fall as supply rises","utility cannot be measured"],"The fifth glass of water satisfies less than the first."],
+["The reward for the factor of production 'land' is",["rent","wages","interest","profit"],"Labour earns wages, capital earns interest and the entrepreneur earns profit."],
+["The balance of trade is",["the value of exports of goods minus imports of goods","total government revenue","a bank's assets minus liabilities","the national debt"],"A deficit means imports of goods exceed exports."],
+["Deflation is",["a fall in the general price level","a rise in the general price level","a rise in interest rates","a fall in unemployment"],"It is the opposite of inflation."],
+["Who is often called the father of modern economics?",["Adam Smith","John Maynard Keynes","Karl Marx","Alfred Marshall"],"Adam Smith wrote The Wealth of Nations (1776)."]]);
+sb("Accounting",[
+["Which is the basic accounting equation?",["Assets = Liabilities + Owner's equity","Assets = Liabilities − Owner's equity","Revenue = Assets + Expenses","Capital = Assets + Liabilities"],"Everything a business owns is financed by creditors or owners."],
+["A debit entry",["increases an asset account","increases a liability account","increases capital","increases revenue"],"Assets and expenses increase with debits; liabilities, capital and revenue increase with credits."],
+["A trial balance is prepared mainly to",["check the arithmetic accuracy of the ledger","calculate tax","record cash sales","pay employees"],"If total debits equal total credits, the ledger is arithmetically correct."],
+["Depreciation is",["the allocation of a fixed asset's cost over its useful life","a fall in the market value of shares","an increase in asset value","a cash payment to suppliers"],"It matches the asset's cost to the periods that benefit from it."],
+["A machine costs Rs 50,000, has a residual value of Rs 10,000 and a 4-year life. What is the yearly straight-line depreciation?",["Rs 10,000","Rs 12,500","Rs 15,000","Rs 40,000"],"(50,000 − 10,000) ÷ 4 = 10,000."],
+["Net income equals",["revenue minus expenses","assets minus liabilities","sales minus purchases only","capital plus drawings"],"If expenses exceed revenue, the result is a net loss."],
+["Furniture is bought for cash. The journal entry is",["debit Furniture, credit Cash","debit Cash, credit Furniture","debit Capital, credit Cash","debit Furniture, credit Capital"],"An asset (furniture) increases and another asset (cash) decreases."],
+["A prepaid expense is shown as",["a current asset","a current liability","an expense in the next year only","capital"],"The business has paid in advance for a benefit it has not yet received."],
+["An outstanding (accrued) expense is",["a liability","an asset","revenue","capital"],"It is owed but not yet paid."],
+["The double-entry system means that",["every debit has an equal and opposite credit","each transaction is recorded twice in the same account","only cash transactions are recorded","debits always exceed credits"],"This keeps the accounting equation in balance."],
+["Drawings by the owner",["reduce capital","increase capital","increase liabilities","increase revenue"],"Withdrawals for personal use reduce the owner's equity."],
+["The journal is known as the book of",["original entry","final entry","balances","assets"],"Transactions are first recorded in the journal, then posted to the ledger."],
+["A bank reconciliation statement reconciles",["the cash book balance with the bank statement balance","sales with purchases","assets with liabilities","the trial balance with the balance sheet"],"Differences arise from items such as unpresented cheques and bank charges."],
+["Gross profit equals",["net sales minus cost of goods sold","net profit plus expenses minus tax","total assets minus liabilities","sales plus purchases"],"Operating expenses are deducted later to find net profit."],
+["Which of these is capital expenditure?",["Buying a machine","Paying monthly rent","Paying wages","Buying stationery"],"Capital expenditure buys long-term assets; the others are revenue expenses."]]);
+sb("Commerce",[
+["A sole proprietorship is",["owned by one person who has unlimited liability","owned by shareholders with limited liability","run by the government","owned by at least two partners"],"The owner personally bears all debts."],
+["Partnerships in Pakistan are governed by the",["Partnership Act 1932","Companies Act 2017","Contract Act 1872","Sale of Goods Act 1930"],"The Partnership Act 1932 defines partners' rights and duties."],
+["In a limited company, shareholders' liability is",["limited to the unpaid value of their shares","unlimited","shared with the directors","fixed by the government"],"Shareholders cannot lose more than their investment."],
+["A wholesaler",["buys in bulk from producers and sells to retailers","sells directly to consumers only","manufactures goods","only exports goods"],"Wholesalers link producers and retailers."],
+["A crossed cheque",["can only be paid into a bank account","can be cashed at the counter by anyone","has no payee","cannot be deposited"],"Crossing protects against cash payment to the wrong person."],
+["A bill of exchange is drawn by the",["creditor (drawer)","debtor","bank only","government"],"The drawer orders the drawee (debtor) to pay."],
+["The principle of utmost good faith (uberrimae fidei) applies especially to",["insurance contracts","sale of goods","banking deposits","advertising"],"Both parties must disclose all material facts."],
+["Warehousing removes the hindrance of",["time","place","knowledge","risk"],"Goods are stored until they are needed."],
+["Advertising mainly removes the hindrance of",["knowledge (information)","time","place","finance"],"It tells consumers about products."],
+["Shares of listed companies in Pakistan are traded on the",["Pakistan Stock Exchange","State Bank of Pakistan","Securities and Exchange Commission","Federal Board of Revenue"],"The PSX is the national stock exchange; the SECP regulates it."],
+["E-commerce means",["buying and selling goods and services over the internet","trade between two countries","barter trade","trade in electronic goods only"],"For example, ordering from an online store."],
+["Buying goods from another country is called",["import","export","re-export","wholesale"],"Selling to another country is export."],
+["Which document defines a company's objects and its relationship with outsiders?",["Memorandum of Association","Articles of Association","Prospectus","Share certificate"],"The Articles govern internal management."],
+["Barter means",["exchanging goods directly without money","buying on credit","selling at auction","trade through banks"],"It needs a double coincidence of wants."],
+["The usual channel of distribution is",["producer → wholesaler → retailer → consumer","retailer → wholesaler → producer → consumer","consumer → retailer → producer","producer → consumer → wholesaler"],"Middlemen move goods from producers to consumers."]]);
+sb("Islamiat & Ethics",[
+["Which surah contains the first verses revealed to the Holy Prophet ﷺ?",["Surah Al-Alaq","Surah Al-Fatiha","Surah Al-Baqarah","Surah Al-Ikhlas"],"The first revelation (Iqra) came in the Cave of Hira."],
+["How many surahs are there in the Holy Quran?",["114","110","120","99"],"The Quran has 114 surahs."],
+["Which is the longest surah of the Holy Quran?",["Al-Baqarah","Al-Imran","Yaseen","An-Nisa"],"Al-Baqarah has 286 verses."],
+["In which year CE did the Hijrah to Madinah take place?",["622","610","632","630"],"The Islamic (Hijri) calendar begins from this event."],
+["The Battle of Badr was fought in",["2 AH","3 AH","5 AH","8 AH"],"Uhud was in 3 AH and the Battle of the Trench in 5 AH."],
+["Who was the first Caliph of Islam?",["Hazrat Abu Bakr (RA)","Hazrat Umar (RA)","Hazrat Usman (RA)","Hazrat Ali (RA)"],"He became Caliph in 11 AH."],
+["What is the rate of Zakat on savings held for a year above the nisab?",["2.5%","5%","10%","20%"],"Zakat on money and trade goods is one-fortieth."],
+["Which of these is not one of the five pillars of Islam?",["Jihad","Salah","Zakat","Hajj"],"The pillars are Shahadah, Salah, Zakat, Sawm and Hajj."],
+["The Treaty of Hudaybiyyah was signed in",["6 AH","2 AH","8 AH","10 AH"],"The Quran calls it a clear victory (Surah Al-Fath)."],
+["Where did the Holy Prophet ﷺ deliver the Farewell Sermon?",["At Mount Arafat","In Masjid-e-Nabawi","In Cave Hira","At Taif"],"It was delivered during the Farewell Hajj in 10 AH."],
+["Which Caliph sent standardized copies of the Quran to the provinces?",["Hazrat Usman (RA)","Hazrat Abu Bakr (RA)","Hazrat Umar (RA)","Hazrat Ali (RA)"],"He is known as Jami-ul-Quran for this work."],
+["The Holy Prophet ﷺ was known before prophethood as Al-Amin, which means",["the trustworthy","the brave","the wise","the generous"],"Even his opponents trusted him with their belongings."],
+["Laylat al-Qadr is described in the Quran as better than",["a thousand months","a hundred years","seventy nights","the whole of Ramadan"],"Surah Al-Qadr, verse 3."],
+["In Islamic ethics, Amanah means",["trust and honesty in keeping what is entrusted","charity","fasting","pilgrimage"],"It covers duties, wealth and secrets placed in one's care."],
+["Which principle is known as the Golden Rule of ethics?",["Treat others as you would like to be treated","Always obey the majority","Profit comes before people","The end justifies the means"],"It appears in many religious and ethical traditions."]]);
+sb("Pakistan Studies",[
+["On which date was the Lahore Resolution passed?",["23 March 1940","14 August 1947","23 March 1956","25 December 1940"],"It demanded independent states for the Muslim-majority areas."],
+["Who was the first Governor-General of Pakistan?",["Quaid-e-Azam Muhammad Ali Jinnah","Liaquat Ali Khan","Khawaja Nazimuddin","Iskander Mirza"],"He served from 1947 until his death in September 1948."],
+["Who was the first Prime Minister of Pakistan?",["Liaquat Ali Khan","Khawaja Nazimuddin","Muhammad Ali Bogra","Zulfikar Ali Bhutto"],"He served from 1947 to 1951."],
+["In which year was the current Constitution of Pakistan adopted?",["1973","1956","1962","1947"],"It came into force on 14 August 1973."],
+["When was the Objectives Resolution passed?",["12 March 1949","23 March 1940","14 August 1947","10 April 1973"],"The first Constituent Assembly passed it."],
+["Who is the national poet of Pakistan?",["Allama Muhammad Iqbal","Faiz Ahmed Faiz","Mirza Ghalib","Hafeez Jalandhari"],"Hafeez Jalandhari wrote the national anthem."],
+["Allama Iqbal presented the idea of a separate Muslim state in his address at",["Allahabad, 1930","Lahore, 1940","Lucknow, 1916","Delhi, 1947"],"The Allahabad Address of 1930."],
+["What is the highest peak in Pakistan?",["K2","Nanga Parbat","Tirich Mir","Rakaposhi"],"K2 (8,611 m) is the second-highest mountain in the world."],
+["What is the longest river in Pakistan?",["Indus","Jhelum","Chenab","Ravi"],"The Indus flows the length of the country into the Arabian Sea."],
+["What is the national language of Pakistan?",["Urdu","Punjabi","English","Sindhi"],"Urdu is the national language; English is also an official language."],
+["The Simla Agreement between Pakistan and India was signed in",["1972","1965","1999","1947"],"It followed the 1971 war."],
+["Pakistan conducted its nuclear tests on",["28 May 1998","14 August 1998","11 May 1998","6 September 1965"],"The day is marked as Youm-e-Takbeer."],
+["Which city was Pakistan's first capital?",["Karachi","Lahore","Rawalpindi","Islamabad"],"The capital later moved to Islamabad."],
+["Tarbela Dam is built on the",["Indus","Jhelum","Kabul","Chenab"],"Mangla Dam is on the Jhelum."],
+["Who wrote the national anthem of Pakistan?",["Hafeez Jalandhari","Allama Iqbal","Faiz Ahmed Faiz","Ahmad Faraz"],"Its music was composed by Ahmed Ghulamali Chagla."]]);
+sb("General Knowledge",[
+["Which is the largest ocean?",["Pacific Ocean","Atlantic Ocean","Indian Ocean","Arctic Ocean"],"The Pacific covers about a third of Earth's surface."],
+["Which is the largest planet in the solar system?",["Jupiter","Saturn","Earth","Neptune"],"Jupiter is more than twice as massive as all other planets combined."],
+["Where is the headquarters of the United Nations?",["New York","Geneva","Paris","London"],"Some UN agencies are based in Geneva."],
+["What is the currency of Japan?",["Yen","Won","Yuan","Ringgit"],"The won is Korean and the yuan is Chinese."],
+["Which planet is known as the Red Planet?",["Mars","Venus","Jupiter","Mercury"],"Iron oxide gives Mars its red colour."],
+["Who is credited with inventing the telephone?",["Alexander Graham Bell","Thomas Edison","Nikola Tesla","Guglielmo Marconi"],"He received the patent in 1876."],
+["What is the hardest natural substance?",["Diamond","Iron","Quartz","Granite"],"Diamond is pure carbon in a rigid crystal lattice."],
+["How many continents are there?",["7","5","6","8"],"Asia, Africa, North America, South America, Antarctica, Europe and Australia."],
+["Which is the smallest country in the world?",["Vatican City","Monaco","Maldives","San Marino"],"It covers about 0.44 km²."],
+["What is the approximate speed of light in a vacuum?",["3 × 10⁸ m/s","3 × 10⁵ m/s","340 m/s","3 × 10⁶ km/s"],"About 300,000 km per second; 340 m/s is the speed of sound in air."],
+["Where is the headquarters of the World Health Organization?",["Geneva","New York","Vienna","Rome"],"The WHO is based in Geneva, Switzerland."],
+["What is the capital of Turkey?",["Ankara","Istanbul","Izmir","Bursa"],"Istanbul is the largest city, but Ankara is the capital."],
+["Which gas do plants absorb from the air for photosynthesis?",["Carbon dioxide","Oxygen","Nitrogen","Hydrogen"],"They release oxygen as a by-product."],
+["Which is the largest hot desert in the world?",["Sahara","Thar","Gobi","Kalahari"],"Antarctica is the largest desert overall, but the Sahara is the largest hot desert."],
+["How many players are on the field for one cricket team?",["11","10","12","9"],"Each side fields eleven players."]]);
+const UQ={arith:["pct","change","ratio","avg","profit","si","mental"],alg:["lin","sys","quad","pow","age","func"],geo:["rect","circle","pyth","poly","cube"],stats:["stat","dAvg","dPct"]};
+UQ.all=[...UQ.arith,...UQ.alg,...UQ.geo,...UQ.stats];
+const UC=c=>CFG.cats.find(x=>x.id===c);
+const subjMock=c=>UC(c).subj.flatMap(([n,k])=>sample(SUBJ[n],k));
+const subjTips={"Physics":["Learn units and dimensions: N, J, W, Pa","Key formulas: V = IR, R = v²sin2θ/g, T = 2π√(l/g), f = 1/P","Series resistors add; parallel: 1/R = 1/R₁ + 1/R₂"],
+"Chemistry":["Know the mole: 6.022 × 10²³ particles","Oxidation is loss of electrons, reduction is gain","Le Chatelier: equilibrium shifts to oppose any change"],
+"Mathematics":["Power rule: d/dx xⁿ = nxⁿ⁻¹","Distance = √((x₂−x₁)² + (y₂−y₁)²)","nCr = n! / (r!(n − r)!)"],
+"Biology":["Organelle functions: mitochondria, ribosomes, chloroplasts","Base pairs: A–T, G–C (A–U in RNA)","Human cells: 46 chromosomes; gametes: 23"],
+"Computer Science":["Convert binary by place values 8-4-2-1","AND = all 1s, OR = any 1, NOT inverts","RAM is volatile; ROM is not"],
+"Statistics":["Mean = sum ÷ count; median = middle value in order","Variance = (standard deviation)²","Probability lies between 0 and 1"],
+"Economics":["Law of demand: price up, quantity demanded down","Fiscal = government taxes and spending; monetary = central bank","Rewards: land–rent, labour–wages, capital–interest, entrepreneur–profit"],
+"Accounting":["Assets = Liabilities + Owner's equity","Debit increases assets and expenses","Straight-line depreciation = (cost − residual value) ÷ useful life"],
+"Commerce":["Sole trader: unlimited liability; company: limited liability","Memorandum = objects and outside relations; Articles = internal rules","Warehousing removes the hindrance of time; advertising, of knowledge"],
+"Islamiat & Ethics":["Key dates: Hijrah 622 CE, Badr 2 AH, Hudaybiyyah 6 AH, Farewell Sermon 10 AH","Pillars: Shahadah, Salah, Zakat, Sawm, Hajj","Zakat: 2.5% of savings above the nisab held for a year"],
+"Pakistan Studies":["Key dates: 1930 Allahabad Address, 1940 Lahore Resolution, 1949 Objectives Resolution, 1973 Constitution","First Governor-General: Jinnah; first Prime Minister: Liaquat Ali Khan","Geography: K2 highest peak; Indus longest river"],
+"General Knowledge":["Learn stable facts: capitals, currencies, planets, inventors","Organisation headquarters: UN New York, WHO Geneva","Read questions carefully: 'largest hot desert' is different from 'largest desert'"]};
+const CFG={key:"usat-prep-dec13",exam:"2026-12-13",h1:"Sixteen days to the USAT",catLabel:"Your USAT category (from your intermediate group)",
+cats:[
+{id:"E",label:"USAT-E: Pre-Engineering (Physics, Chemistry, Maths)",subj:[["Physics",10],["Chemistry",10],["Mathematics",10]]},
+{id:"M",label:"USAT-M: Pre-Medical (Physics, Chemistry, Biology)",subj:[["Physics",8],["Chemistry",8],["Biology",14]]},
+{id:"CS",label:"USAT-CS: Computer Science (Physics, Computer Science, Maths)",subj:[["Physics",8],["Computer Science",14],["Mathematics",8]]},
+{id:"GS",label:"USAT-GS: General Science (Maths, Statistics, Economics)",subj:[["Mathematics",10],["Statistics",10],["Economics",10]]},
+{id:"COM",label:"USAT-COM: Commerce (Accounting, Commerce, Economics)",subj:[["Accounting",10],["Commerce",10],["Economics",10]]},
+{id:"A",label:"USAT-A: Arts and Humanities (Islamiat/Ethics, Pakistan Studies, GK)",subj:[["Islamiat & Ethics",10],["Pakistan Studies",10],["General Knowledge",10]]}],
+eyebrow:c=>`USAT-${c} · Sunday 13 December 2026`,
+lead:c=>`One session a day until the test. Part I is 75 MCQs in 100 minutes: 20 verbal, 25 quantitative and 30 on ${UC(c).subj.map(x=>x[0]).join(", ")}. Part II is two short essays in 40 minutes. Quantitative sessions make new numbers on every attempt.`,
+sections:c=>[{name:"Verbal",w:"20 of 75 MCQs",color:"var(--verbal)"},{name:"Quantitative",w:"25 of 75 MCQs",color:"var(--quant)"},{name:"Subject",w:"30 of 75 MCQs",color:"var(--subj)"}],
+rules:c=>["Part I: 75 MCQs in 100 minutes, about 80 seconds per question.","Part II: one argument essay and one narrative essay in 40 minutes, in English or Urdu.","Read the official instructions on your roll number slip (issued from 4 December) for marking rules, centre and reporting time.","Bring your roll number slip, original CNIC or B-Form, and a blue or black pen."],
+sessions:c=>{const S3=UC(c).subj.map(x=>x[0]);const subj=(i,d,id)=>D(d,{id,cls:"s",kind:"Subject",title:S3[i],n:15,mins:18,src:()=>SUBJ[S3[i]],tips:subjTips[S3[i]]});
+return [
+D("2026-11-27",{id:"d1",cls:"q",kind:"Quantitative",title:"Arithmetic and mental maths",n:15,mins:18,src:()=>genQuant(UQ.arith,15),tips:["Percent change = change ÷ original × 100","25 × n = (n ÷ 4) × 100; 99 × n = 100n − n","Number added to a set = new total − old total","Simple interest = P × R × T ÷ 100"]}),
+D("2026-11-28",{id:"d2",cls:"v",kind:"Verbal",title:"Analogies, synonyms and antonyms",n:12,mins:12,src:()=>BANK.v1,tips:["Say the link as a sentence first, then test each option","Common links: tool–user, part–whole, lacks, collection–item","Use word roots: bene = good, mal = bad, chron = time, omni = all"]}),
+subj(0,"2026-11-29","d3"),
+D("2026-11-30",{id:"d4",cls:"q",kind:"Quantitative",title:"Algebra, equations and statistics",n:15,mins:18,src:()=>genQuant([...UQ.alg,...UQ.stats],15),tips:["Given x + y and x − y: add them to get 2x","x² − Sx + P = 0: roots add to S and multiply to P","Median: sort first, then take the middle value","Range = largest − smallest; mode = most frequent"]}),
+D("2026-12-01",{id:"d5",cls:"v",kind:"Verbal",title:"Sentence completion",n:12,mins:12,src:()=>BANK.v2,tips:["Predict the word before looking at the options","Contrast signals: although, despite, but, far from","Two blanks: settle the easier blank first"]}),
+subj(1,"2026-12-02","d6"),
+D("2026-12-03",{id:"d7",cls:"q",kind:"Quantitative",title:"Geometry and scenario-based maths",n:15,mins:18,src:()=>genQuant([...UQ.geo,"mental","mental"],15),tips:["Triples: 3-4-5, 5-12-13, 8-15-17","Interior angle sum = (n − 2) × 180°","Circle: C = 2πr, A = πr²; cube surface = 6a²","For word scenarios, write the calculation in one line before working it out"]}),
+D("2026-12-04",{id:"d8",cls:"v",kind:"Verbal",title:"Reading comprehension and grammar",n:12,mins:15,src:()=>BANK.v3,tips:["Skim the questions first, then read the passage","The main idea covers the whole passage","An inference must follow from the text, not outside knowledge"]}),
+subj(2,"2026-12-05","d9"),
+D("2026-12-06",{id:"d10",cls:"v",kind:"Essay practice",title:"Part II: argument and narrative essays",essay:true,mins:40,src:()=>[],prompts:[{h:"Argument essay (15 marks), choose one:",items:["Should mobile phones be allowed in classrooms?","Is online learning as effective as learning in a classroom?","Should university education be free for every student?"]},{h:"Narrative essay (10 marks), choose one:",items:["A day I will never forget","The person who changed the way I think","A journey that taught me something important"]}],tips:["Spend about 24 minutes on the argument essay and 16 on the narrative","Argument: state your position, give two or three reasons with examples, answer one objection, conclude","Narrative: set the scene, build to one key moment, end with what you learned","You may write in English or Urdu; keep paragraphs short and handwriting clear"]}),
+D("2026-12-07",{id:"m1",cls:"m",kind:"Full mock",title:"Timed mock 1: 75 questions",n:75,mins:100,mock:true,src:c=>[...BANK.vm1,...BANK.v4.slice(0,8),...genQuant(UQ.all,25),...subjMock(c)],tips:["75 MCQs in 100 minutes, the real Part I format","20 verbal, 25 quantitative, then 30 subject questions for your category","Skip anything over 2 minutes and come back to it","Auto-submits when time runs out"]}),
+D("2026-12-08",{id:"d12",cls:"s",kind:"Subject",title:"Subject mixed review",n:15,mins:18,src:c=>UC(c).subj.flatMap(([n])=>sample(SUBJ[n],5)),tips:["Five questions from each of your three subjects","Check your weakest subject in the panel on the main page"]}),
+D("2026-12-09",{id:"d13",cls:"v",kind:"Mixed",title:"Verbal and quantitative mixed",n:15,mins:18,src:()=>[...sample([...BANK.v1,...BANK.v2,...BANK.v4],8),...genQuant(UQ.all,7)],tips:["Eight verbal and seven quantitative questions","Practise switching between sections without losing pace"]}),
+D("2026-12-10",{id:"m2",cls:"m",kind:"Full mock",title:"Timed mock 2: 75 questions",n:75,mins:100,mock:true,src:c=>[...BANK.vm2,...BANK.v1.slice(0,8),...genQuant(UQ.all,25),...subjMock(c)],tips:["Same format as mock 1; aim to beat that score","Check the time at question 40 (about 53 minutes)","Auto-submits when time runs out"]}),
+D("2026-12-11",{id:"d15",cls:"q",kind:"Quantitative",title:"Quantitative speed drill",n:20,mins:20,src:()=>genQuant(UQ.all,20),tips:["20 questions, about one minute each","The numbers change every attempt, so retake as often as you like"]}),
+D("2026-12-12",{id:"d16",cls:"m",kind:"Warm-up",title:"Light warm-up and rest",n:10,mins:12,src:()=>genQuant(UQ.all,10),tips:["One short drill only, then rest","Pack your roll number slip, original CNIC or B-Form and a blue or black pen","Sleep early and reach the centre well before the reporting time"]})]}};
+let P={};try{P=JSON.parse(localStorage.getItem(CFG.key)||"{}")}catch(e){P={}}
+const save=()=>{try{localStorage.setItem(CFG.key,JSON.stringify(P))}catch(e){}};
+let CAT=CFG.cats?((CFG.cats.find(c=>c.id===P._cat)||CFG.cats[0]).id):null;
+const pk=id=>CAT?CAT+":"+id:id;
+const app=document.getElementById("app"),L="ABCD";let cur=null,timer=null;
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const todayISO=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const daysLeft=()=>Math.max(0,Math.round((new Date(CFG.exam+"T00:00:00")-new Date(todayISO()+"T00:00:00"))/864e5));
+const grade=p=>p>=80?"ok":p>=60?"mid":"bad";
+const gcol=p=>p>=80?"var(--ok)":p>=60?"var(--mid)":"var(--bad)";
+const sessions=()=>CFG.sessions(CAT);
+function build(s){
+return s.src(CAT).map(x=>{
+const it=Array.isArray(x)?{t:x[0],q:x[1],o:x[2],exp:x[3],p:x[4]}:x;
+const order=shuffle([0,1,2,3]);
+return {t:it.t,q:it.q,o:order.map(i=>it.o[i]),a:order.indexOf(0),exp:it.exp,p:it.p||null};
+});
+}
+function stats(){
+const t={},sec={};CFG.sections(CAT).forEach(x=>sec[x.name]={c:0,n:0});
+sessions().forEach(s=>{const r=P[pk(s.id)];if(!r||!r.qs)return;r.qs.forEach((q,i)=>{const ok=r.ans[i]===q.a?1:0;
+t[q.t]=t[q.t]||{c:0,n:0};t[q.t].c+=ok;t[q.t].n++;const sc=sec[SECT[q.t]];if(sc){sc.c+=ok;sc.n++}})});
+return {topics:Object.entries(t).map(([k,v])=>({k,p:Math.round(v.c/v.n*100)})).sort((a,b)=>a.p-b.p),sec};
+}
+function bar(label,p,col){return `<div class="bar-row"><span>${label}</span><div class="bar"><i style="width:${p??0}%;background:${col}"></i></div><span class="mono">${p==null?"—":p+"%"}</span></div>`}
+function home(){
+clearInterval(timer);
+const SS=sessions(),done=SS.filter(s=>P[pk(s.id)]).length,sc=SS.map(s=>P[pk(s.id)]).filter(r=>r&&r.best!=null).map(r=>r.best);
+const avg=sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length)+"%":"—",td=todayISO(),st=stats();
+let h=`<div class="eyebrow">${esc(CFG.eyebrow(CAT))}</div><h1>${esc(CFG.h1)}</h1><p class="muted lead">${esc(CFG.lead(CAT))}</p>`;
+if(CFG.cats)h+=`<div class="catrow"><label for="cat">${esc(CFG.catLabel)}</label><select id="cat">${CFG.cats.map(c=>`<option value="${c.id}"${c.id===CAT?" selected":""}>${esc(c.label)}</option>`).join("")}</select></div>`;
+h+=`<div class="stats"><div class="stat"><b>${daysLeft()}</b><span>days to the test</span></div><div class="stat"><b>${done}/${SS.length}</b><span>sessions done</span></div><div class="stat"><b>${avg}</b><span>average best score</span></div></div>
+<div class="sec">Section accuracy</div><div class="panel">`;
+CFG.sections(CAT).forEach(x=>{const v=st.sec[x.name];h+=bar(`<span class="tag" style="background:${x.color}"></span>${esc(x.name)} <span class="muted">· ${esc(x.w)}</span>`,v&&v.n?Math.round(v.c/v.n*100):null,x.color)});
+h+=`</div><div class="sec">Schedule</div>`;
+SS.forEach(s=>{const r=P[pk(s.id)],now=s.iso===td;
+const chip=r?(r.best!=null?`<span class="chip ${grade(r.best)}">best ${r.best}% · ${r.tries} attempt${r.tries>1?"s":""}</span>`:`<span class="chip ok">done · ${r.tries} time${r.tries>1?"s":""}</span>`):`<span class="chip">not started</span>`;
+h+=`<div class="session ${s.cls} ${now?"today":""}"><div class="s-top"><div class="s-date"><small>${s.day} ${s.mon}</small><b>${s.num}</b></div>
+<div class="s-main"><div class="s-kind">${esc(s.kind)}</div><h3>${esc(s.title)}</h3><div class="chips"><span class="chip">${s.essay?"2 essays":s.n+" questions"}</span><span class="chip">${s.mins} min</span>${now?'<span class="chip now">today</span>':""}${chip}</div></div></div>
+<details><summary>${s.mock?"Mock rules":"Read before you start"}</summary><ul class="tips">${s.tips.map(t=>"<li>"+esc(t)+"</li>").join("")}</ul></details>
+<div class="s-actions"><button class="primary" data-start="${s.id}">${s.essay?(r?"Write again":"Start writing"):(r?"Retake":"Start")}</button>${r&&r.qs?`<button data-review="${s.id}">Review last attempt</button>`:""}</div></div>`});
+h+=`<div class="sec">Topics, weakest first</div><div class="panel">`;
+if(!st.topics.length)h+=`<div class="muted" style="font-size:13.5px">Accuracy for each topic appears here after your first session. Retake anything under 60% before the mocks.</div>`;
+st.topics.forEach(x=>h+=bar(esc(x.k),x.p,gcol(x.p)));
+h+=`</div><div class="sec">Test-day rules</div><div class="panel"><ul class="rules">${CFG.rules(CAT).map(t=>"<li>"+esc(t)+"</li>").join("")}</ul></div>
+<p class="muted" style="font-size:12.5px;margin-top:20px">Scores are saved in this browser only.${CFG.cats?" Each category keeps its own progress.":""}</p>`;
+app.innerHTML=h;window.scrollTo(0,0);
+const sel=document.getElementById("cat");if(sel)sel.onchange=()=>{CAT=sel.value;P._cat=CAT;save();home()};
+app.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>start(b.dataset.start));
+app.querySelectorAll("[data-review]").forEach(b=>b.onclick=()=>{const s=SS.find(x=>x.id===b.dataset.review),r=P[pk(s.id)];review(s,r.qs,r.ans)});
+}
+function qHTML(s,qs,i,reviewAns){
+const q=qs[i];let h="";
+if(q.p&&(i===0||qs[i-1].p!==q.p))h+=`<div class="passage ${s.cls}"><b>${q.t==="Reading"?"Read the passage":"Use this information"}</b><p style="margin:6px 0 0">${esc(PS[q.p])}</p></div>`;
+h+=`<div class="qc"><div class="q-head"><span>Q${i+1} of ${qs.length}</span><span>${esc(SECT[q.t]===q.t?q.t:SECT[q.t]+" · "+q.t)}</span></div><div class="q-text">${esc(q.q)}</div>`;
+q.o.forEach((o,j)=>{let c="";if(reviewAns!==undefined){c=j===q.a?"right":j===reviewAns?"wrong":""}
+h+=`<div class="opt ${c}" ${reviewAns===undefined?`tabindex="0" data-q="${i}" data-o="${j}"`:'style="cursor:default"'}><span class="k">${L[j]}</span><span>${esc(o)}</span></div>`});
+if(reviewAns!==undefined)h+=`<div class="exp"><b>Answer ${L[q.a]}.</b> ${esc(q.exp)}</div>`;
+return h+`</div>`;
+}
+function tbar(s,btn){return `<button id="back">← Schedule</button><div class="tbar"><div class="title">${esc(s.title)}<div class="muted mono" id="cnt" style="font-size:12px"></div></div>
+<div style="display:flex;gap:10px;align-items:center"><span class="timer" id="tm"></span><button class="primary" id="sub">${btn}</button></div></div>`}
+function start(id){
+const s=sessions().find(x=>x.id===id);
+if(s.essay)return essay(s);
+const qs=build(s);
+cur={s,qs,ans:new Array(qs.length).fill(null),end:Date.now()+s.mins*60000};
+let h=tbar(s,"Submit");
+qs.forEach((_,i)=>h+=qHTML(s,qs,i));
+app.innerHTML=h;window.scrollTo(0,0);
+document.getElementById("back").onclick=home;document.getElementById("sub").onclick=submit;
+app.querySelectorAll(".opt").forEach(o=>{const pick1=()=>{cur.ans[+o.dataset.q]=+o.dataset.o;
+o.parentElement.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));o.classList.add("sel");count()};
+o.onclick=pick1;o.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick1()}}});
+count();tick();timer=setInterval(tick,1000);
+}
+function essay(s){
+const r=P[pk(s.id)]||{};
+cur={s,end:Date.now()+s.mins*60000,essay:true};
+let h=tbar(s,"Finish");
+h+=`<div class="qc"><div class="q-text">Choose one topic from each list. Plan for 3–4 minutes before you write.</div>`;
+s.prompts.forEach(g=>{h+=`<p class="muted" style="margin:12px 0 4px">${esc(g.h)}</p><ul class="tips">${g.items.map(t=>"<li>"+esc(t)+"</li>").join("")}</ul>`});
+h+=`</div><div class="qc"><label for="essay" class="q-text" style="display:block;margin-bottom:8px">Write both essays here. The text is kept only in this browser.</label><textarea id="essay" class="essay-box">${esc(r.text||"")}</textarea></div>`;
+app.innerHTML=h;window.scrollTo(0,0);
+const ta=document.getElementById("essay");
+const wc=()=>{const n=(ta.value.trim().match(/\S+/g)||[]).length;document.getElementById("cnt").textContent=n+" words"};
+ta.oninput=()=>{wc();P[pk(s.id)+"_draft"]=ta.value;save()};
+if(!r.text&&P[pk(s.id)+"_draft"])ta.value=P[pk(s.id)+"_draft"];
+wc();
+document.getElementById("back").onclick=home;
+document.getElementById("sub").onclick=()=>{clearInterval(timer);const old=P[pk(s.id)]||{tries:0};P[pk(s.id)]={best:null,tries:(old.tries||0)+1,text:ta.value};delete P[pk(s.id)+"_draft"];save();home()};
+tick();timer=setInterval(tick,1000);
+}
+function count(){const n=cur.ans.filter(a=>a!==null).length;document.getElementById("cnt").textContent=n+" / "+cur.ans.length+" answered"}
+function tick(){
+const el=document.getElementById("tm");if(!el){clearInterval(timer);return}
+const left=Math.max(0,cur.end-Date.now());
+el.textContent=String(Math.floor(left/60000)).padStart(2,"0")+":"+String(Math.floor(left%60000/1000)).padStart(2,"0");
+el.classList.toggle("low",left<120000);
+if(left<=0){clearInterval(timer);if(cur.s.mock)submit()}
+}
+function submit(){
+clearInterval(timer);const s=cur.s;let c=0;cur.qs.forEach((q,i)=>{if(cur.ans[i]===q.a)c++});
+const pct=Math.round(c/cur.qs.length*100),r=P[pk(s.id)]||{best:0,tries:0};
+P[pk(s.id)]={best:Math.max(r.best||0,pct),tries:(r.tries||0)+1,last:pct,qs:cur.qs,ans:cur.ans};save();
+review(s,cur.qs,cur.ans);
+}
+function review(s,qs,ans){
+let c=0;const sec={};
+qs.forEach((q,i)=>{const k=SECT[q.t];sec[k]=sec[k]||{c:0,n:0};sec[k].n++;if(ans[i]===q.a){c++;sec[k].c++}});
+const pct=Math.round(c/qs.length*100);
+const msg=pct>=80?"Strong. Keep this level.":pct>=60?"Above the pass mark. Study the misses below.":pct>=50?"Just at the pass mark. Review every explanation, then retake.":"Below 50%. Reread the tips for this session and retake it.";
+let h=`<button id="back">← Schedule</button><div class="result"><div class="muted">${esc(s.title)}</div><div class="big" style="color:${gcol(pct)}">${c}/${qs.length}</div><div class="mono muted">${pct}%</div><p style="margin:0">${msg}</p>`;
+if(Object.keys(sec).length>1){h+=`<div class="panel">`;Object.entries(sec).forEach(([k,v])=>{const p=Math.round(v.c/v.n*100);h+=bar(`${esc(k)} <span class="muted mono">${v.c}/${v.n}</span>`,p,gcol(p))});h+=`</div>`}
+h+=`<div style="display:flex;gap:8px;justify-content:center"><button id="again">Retake</button><button class="primary" id="home2">Back to schedule</button></div></div>`;
+qs.forEach((_,i)=>h+=qHTML(s,qs,i,ans[i]));
+app.innerHTML=h;window.scrollTo(0,0);
+document.getElementById("back").onclick=home;document.getElementById("home2").onclick=home;document.getElementById("again").onclick=()=>start(s.id);
+}
+home();
+</script>
+</body>
+</html>

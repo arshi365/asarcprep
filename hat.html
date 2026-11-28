@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAT Prep 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+--bg:#F4F4F1; --rule:#E6E6E0; --surface:#FFFFFF; --fg:#1B1D22; --muted:#5E626B; --line:#DCDCD5;
+--accent:#2F4BA8; --accent-soft:#E4E9F8;
+--verbal:#8A3FA0; --analytical:#B5650D; --quant:#137266; --subj:#2D6FA3;
+--ok:#1C7C4A; --ok-soft:#E0F2E7; --mid:#A86A00; --mid-soft:#FBEFD6; --bad:#B53343; --bad-soft:#FAE4E7;
+--display:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+--bg:#121318; --rule:#1A1C22; --surface:#1A1C23; --fg:#E7E8EC; --muted:#9A9EA8; --line:#2C2F38;
+--accent:#8EA6F2; --accent-soft:#232C49; --verbal:#D08BE3; --analytical:#EBA352; --quant:#4FC6B4; --subj:#6FB1E6;
+--ok:#5CCB8C; --ok-soft:#173326; --mid:#EDB04F; --mid-soft:#382B14; --bad:#F07C8A; --bad-soft:#3A1C22; color-scheme:dark}}
+:root[data-theme="dark"]{
+--bg:#121318; --rule:#1A1C22; --surface:#1A1C23; --fg:#E7E8EC; --muted:#9A9EA8; --line:#2C2F38;
+--accent:#8EA6F2; --accent-soft:#232C49; --verbal:#D08BE3; --analytical:#EBA352; --quant:#4FC6B4; --subj:#6FB1E6;
+--ok:#5CCB8C; --ok-soft:#173326; --mid:#EDB04F; --mid-soft:#382B14; --bad:#F07C8A; --bad-soft:#3A1C22; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);
+background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 28px}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 80px;
+padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.08;letter-spacing:-.01em;margin-top:6px}
+.eyebrow{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.lead{max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 6px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stat b{display:block;font:600 26px var(--mono);color:var(--accent)}
+.stat span{font-size:12.5px;color:var(--muted)}
+.sec{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:28px 0 10px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px}
+.bar-row{display:grid;grid-template-columns:minmax(0,170px) 1fr 52px;gap:10px;align-items:center;font-size:13.5px}
+.bar{height:9px;border-radius:99px;background:var(--rule);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.tag{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.v{--c:var(--verbal)} .a{--c:var(--analytical)} .q{--c:var(--quant)} .m{--c:var(--accent)}
+.session{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:14px 16px;margin-bottom:10px;display:grid;gap:10px}
+.session.today{box-shadow:0 0 0 2px var(--accent)}
+.s-top{display:flex;gap:12px;align-items:flex-start}
+.s-date{flex:none;width:56px;text-align:center}
+.s-date small{display:block;font:600 10.5px var(--mono);letter-spacing:.08em;color:var(--muted)}
+.s-date b{font:700 22px var(--display);color:var(--c)}
+.s-main{flex:1;min-width:0}
+.s-kind{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.s-main h3{font-size:17px;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font:500 11.5px var(--mono);padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.chip.ok{color:var(--ok);background:var(--ok-soft);border-color:transparent}
+.chip.mid{color:var(--mid);background:var(--mid-soft);border-color:transparent}
+.chip.bad{color:var(--bad);background:var(--bad-soft);border-color:transparent}
+.chip.now{color:var(--accent);background:var(--accent-soft);border-color:transparent}
+details summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.tips{margin:8px 0 0;padding:10px 14px 10px 30px;background:var(--bg);border:1px dashed var(--line);border-radius:8px;font-size:13.5px;display:grid;gap:3px}
+.s-actions{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 14px var(--body);border-radius:9px;padding:10px 16px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button:focus-visible,.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rules{font-size:13.5px;display:grid;gap:4px;margin:0;padding-left:20px}
+.tbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0}
+.tbar .title{font-weight:600;font-size:14px;min-width:0}
+.timer{font:600 17px var(--mono)}
+.timer.low{color:var(--bad)}
+.passage{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c,var(--accent));border-radius:10px;padding:14px 16px;margin:18px 0 12px;font-size:14.5px}
+.passage b{font-family:var(--display)}
+.qc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.q-head{display:flex;justify-content:space-between;gap:8px;font:500 12px var(--mono);color:var(--muted);margin-bottom:6px}
+.q-text{font-weight:500;margin-bottom:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:9px;margin-top:8px;cursor:pointer}
+.opt .k{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:600 11px var(--mono);color:var(--muted)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .k{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .k{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:var(--bg)}
+.exp{margin-top:10px;font-size:13.5px;color:var(--muted);border-left:3px solid var(--accent);padding:6px 10px;background:var(--bg);border-radius:0 6px 6px 0}
+.result{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin:14px 0;display:grid;gap:10px;text-align:center}
+.result .big{font:700 44px var(--mono)}
+.result .panel{text-align:left}
+@media (max-width:520px){.stat b{font-size:20px}.bar-row{grid-template-columns:110px 1fr 46px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.s{--c:var(--subj)}
+.catrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:16px 0 4px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.catrow label{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.catrow select{font:500 14px var(--body);padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);max-width:100%;min-width:0;flex:1}
+.essay-box{width:100%;min-height:320px;font:15px/1.6 var(--body);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:12px;resize:vertical}
+.essay-box:focus-visible,.catrow select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body style="margin:0">
+<a href="index.html" style="display:flex;align-items:center;gap:8px;padding:10px max(16px,env(safe-area-inset-left,0px));background:#1B264F;color:#E8EBF5;font:600 14px/1.2 Inter,system-ui,sans-serif;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.12)"><span aria-hidden="true">&larr;</span> HEC Prep 2026 home</a>
+
+<div class="wrap" id="app"></div>
+<script>
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const sample=(a,n)=>shuffle(a).slice(0,n);
+const fm=n=>{const s=Number.isInteger(n)?String(n):String(+n.toFixed(2));return s.replace("-","−")};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const sg=n=>n<0?"− "+Math.abs(n):"+ "+n;
+function nums(c,ds,step,neg){
+const out=[c],ok=d=>Number.isFinite(d)&&(neg||d>0)&&!out.some(x=>Math.abs(x-d)<1e-6);
+ds.forEach(d=>{if(out.length<4&&ok(d))out.push(d)});
+for(let k=1;out.length<4;k++)[c+step*k,c-step*k].forEach(d=>{if(out.length<4&&ok(d))out.push(d)});
+return out;
+}
+function mk(t,q,c,ds,step,exp,unit,neg){return {t,q,o:nums(c,ds,step||1,neg).map(x=>fm(x)+(unit||"")),exp}}
+const BANK={},PS={},G={},SUBJ={};
+const SECT={Analogies:"Verbal",Vocabulary:"Verbal","Sentence completion":"Verbal",Reading:"Verbal",Grammar:"Verbal",
+"Ordering puzzles":"Analytical","Grouping puzzles":"Analytical",Deduction:"Analytical","Critical reasoning":"Analytical",Series:"Analytical","Coding & relations":"Analytical","Directions & ranking":"Analytical",
+Arithmetic:"Quantitative",Algebra:"Quantitative","Word problems":"Quantitative",Geometry:"Quantitative",Data:"Quantitative"};
+["Physics","Chemistry","Mathematics","Biology","Computer Science","Statistics","Economics","Accounting","Commerce","Islamiat & Ethics","Pakistan Studies","General Knowledge"].forEach(t=>SECT[t]="Subject");
+["Constitution","Jurisprudence","Civil Procedure","Criminal Law","Evidence","Professional Ethics"].forEach(t=>SECT[t]=t);
+function genQuant(pool,n){let order=[];while(order.length<n)order=order.concat(shuffle(pool));return order.slice(0,n).map(k=>G[k]())}
+const sb=(t,list)=>{SUBJ[t]=list.map(x=>[t,...x])};
+const D=(iso,o)=>{const d=new Date(iso+"T00:00:00");return Object.assign({iso,day:["SUN","MON","TUE","WED","THU","FRI","SAT"][d.getDay()],mon:["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][d.getMonth()],num:String(d.getDate())},o)};
+Object.assign(G,{
+pct(){const p=pick([5,10,15,20,25,30,35,40,45,60,75]),N=20*R(2,40),c=p*N/100;
+return mk("Arithmetic",`What is ${p}% of ${N}?`,c,[c*2,c/2,c+N/20],Math.max(1,Math.round(c/10)),`${p}/100 × ${N} = ${fm(c)}.`)},
+change(){const A=20*R(2,25),p=pick([10,15,20,25,30,40,50,60]),B=A*(100+p)/100,w=Math.round((B-A)/B*1000)/10;
+return mk("Arithmetic",`The price of an item rises from Rs ${A} to Rs ${fm(B)}. What is the percentage increase?`,p,[w,p+5,p-5],5,`Increase = ${fm(B-A)}. Divide by the original price: ${fm(B-A)} ÷ ${A} × 100 = ${p}%.`,"%")},
+discount(){const d1=pick([10,20,25,30,40,50]),d2=pick([10,20,25,50]),left=(100-d1)*(100-d2)/100,net=100-left;
+return mk("Arithmetic",`A shop gives two successive discounts of ${d1}% and ${d2}%. What single discount is equivalent?`,net,[d1+d2,net+5,net-5],5,`After both discounts you pay ${100-d1}% × ${100-d2}% = ${fm(left)}% of the price, so the total discount is ${fm(net)}%. Successive discounts never simply add.`,"%")},
+ratio(){const [a,b]=pick([[2,3],[3,5],[4,5],[2,5],[3,4],[5,7],[3,7],[4,7]]),k=R(5,40),N=(a+b)*k;
+return mk("Arithmetic",`Rs ${N} is divided between Hina and Omar in the ratio ${a} : ${b}. What is Omar's share in rupees?`,b*k,[a*k,N/2,b*k+k],k,`Total parts = ${a+b}. One part = ${N} ÷ ${a+b} = ${k}. Omar gets ${b} × ${k} = ${b*k}.`)},
+avg(){const n=R(4,9),A=R(10,60),d=R(1,5),x=A+d*(n+1);
+return mk("Arithmetic",`The average of ${n} numbers is ${A}. When one more number is added, the average becomes ${A+d}. What number was added?`,x,[A+d,A+d*n,x+d],d,`New total = ${n+1} × ${A+d} = ${(n+1)*(A+d)}. Old total = ${n} × ${A} = ${n*A}. Added number = ${x}.`)},
+profit(){const C=20*R(5,50),p=pick([10,15,20,25,30,40]),S=C*(100+p)/100;
+return mk("Arithmetic",`An article costs Rs ${C}. At what price (in rupees) must it be sold to make a ${p}% profit?`,S,[C+p,C*(100-p)/100,S+C/10],C/20,`Selling price = ${C} × ${100+p}/100 = ${fm(S)}.`)},
+si(){const P=1000*R(1,20),r=R(3,12),t=R(2,5),I=P*r*t/100;
+return mk("Arithmetic",`What is the simple interest (in rupees) on Rs ${P} at ${r}% per year for ${t} years?`,I,[P*r/100,I+P*r/100,P+I],P*r/100,`SI = P × R × T ÷ 100 = ${P} × ${r} × ${t} ÷ 100 = ${fm(I)}.`)},
+lcm(){let a=R(4,24),b=R(4,24);while(b===a)b=R(4,24);const g=gcd(a,b),L=a*b/g;
+return mk("Arithmetic",`What is the least common multiple (LCM) of ${a} and ${b}?`,L,[a*b!==L?a*b:L*3,g,L*2],g,`HCF = ${g}. LCM = ${a} × ${b} ÷ ${g} = ${L}.`)},
+lin(){const a=R(2,9),x=R(-9,12),b=pick([1,-1])*R(1,20),c=a*x+b;
+return mk("Algebra",`If ${a}x ${sg(b)} = ${fm(c)}, what is x?`,x,[x+1,x-1,-x],2,`${a}x = ${fm(c)} ${b<0?"+":"−"} ${Math.abs(b)} = ${fm(c-b)}, so x = ${fm(c-b)} ÷ ${a} = ${fm(x)}.`,"",true)},
+sys(){const x=R(1,15),y=R(1,15),s=x+y,d=x-y;
+return mk("Algebra",`If x + y = ${s} and x − y = ${fm(d)}, what is x?`,x,[y,s,x+1],1,`Add the two equations: 2x = ${s} + (${fm(d)}) = ${s+d}, so x = ${x} (and y = ${y}).`)},
+quad(){const r1=R(1,9);let r2=R(1,9);while(r2===r1)r2=R(1,9);const lo=Math.min(r1,r2),hi=Math.max(r1,r2),S=r1+r2,P=r1*r2;
+return {t:"Algebra",q:`What are the roots of x² − ${S}x + ${P} = 0?`,o:[`${lo} and ${hi}`,`−${lo} and −${hi}`,`${lo+1} and ${hi+1}`,`${S} and ${P}`],exp:`Find two numbers that add to ${S} and multiply to ${P}: ${lo} and ${hi}. So (x − ${lo})(x − ${hi}) = 0.`}},
+pow(){const b=pick([2,3,5]),a=R(2,9),c=R(2,9),d=R(1,6),n=a+c-d;
+return mk("Algebra",`If ${b}^x = ${b}^${a} × ${b}^${c} ÷ ${b}^${d}, what is x?`,n,[a*c-d,a+c+d,a-c+d],1,`Multiplying adds powers, dividing subtracts them: x = ${a} + ${c} − ${d} = ${fm(n)}.`,"",true)},
+age(){const B=R(10,40),d=R(2,30),A=B+d,S=A+B;
+return mk("Algebra",`The ages of Ahmed and Bilal add up to ${S} years. Ahmed is ${d} years older than Bilal. How old is Ahmed?`,A,[B,S/2,A+d],2,`Ahmed = (${S} + ${d}) ÷ 2 = ${A}; Bilal = ${B}.`)},
+func(){const a=R(1,5),b=pick([1,-1])*R(1,6),c=pick([1,-1])*R(1,9),k=pick([-3,-2,-1,2,3,4,5]),f=a*k*k+b*k+c;
+return mk("Algebra",`If f(x) = ${a}x² ${sg(b)}x ${sg(c)}, what is f(${fm(k)})?`,f,[a*k*k-b*k+c,a*k*k+b*k-c,a*a*k*k+b*k+c],3,`Substitute x = ${fm(k)}: ${a}(${k*k}) + (${fm(b)})(${fm(k)}) + (${fm(c)}) = ${fm(f)}. Use brackets for negative values.`,"",true)},
+speed(){const [v1,v2,c]=pick([[30,60,40],[40,60,48],[20,30,24],[60,90,72],[12,24,16],[45,90,60],[40,120,60],[30,70,42],[36,45,40],[50,75,60]]);
+return mk("Word problems",`A car goes from A to B at ${v1} km/h and returns at ${v2} km/h. What is its average speed (km/h) for the whole trip?`,c,[(v1+v2)/2,c+4,c-4],2,`For equal distances, average speed = 2v₁v₂ ÷ (v₁ + v₂) = 2 × ${v1} × ${v2} ÷ ${v1+v2} = ${c}. It is not the simple mean ${fm((v1+v2)/2)}.`)},
+train(){const v=pick([36,54,72,90,108]),ms=v*5/18,t=R(6,20),L=ms*t;
+return mk("Word problems",`A train ${L} m long passes a pole in ${t} seconds. What is its speed in km/h?`,v,[ms,v+18,v-18],9,`Speed = ${L} ÷ ${t} = ${ms} m/s. Multiply by 18/5: ${v} km/h.`)},
+work(){const [a,b]=pick([[12,24],[10,15],[6,12],[20,30],[4,12],[15,30],[8,24],[18,36],[20,5],[10,40],[21,42]]),c=a*b/(a+b);
+return mk("Word problems",`Saima can finish a job in ${a} days and Rabia in ${b} days. Working together, how many days will they take?`,c,[(a+b)/2,Math.abs(a-b),c+2],1,`Work per day together = 1/${a} + 1/${b} = ${a+b}/${a*b}. Time = ${a*b} ÷ ${a+b} = ${fm(c)} days.`)},
+pipe(){const [a,b]=pick([[4,6],[3,6],[6,10],[4,12],[6,12],[10,15],[3,4],[8,24],[5,10]]),c=a*b/(b-a);
+return mk("Word problems",`Pipe A fills a tank in ${a} hours; pipe B empties it in ${b} hours. If both are opened on an empty tank, how many hours will it take to fill?`,c,[a*b/(a+b),b-a,c+3],2,`Net filling per hour = 1/${a} − 1/${b} = ${b-a}/${a*b}. Time = ${a*b} ÷ ${b-a} = ${fm(c)} hours.`)},
+ci(){const P=1000*R(1,20),r=pick([10,20]),CI=P*((100+r)*(100+r)-10000)/10000,SI=2*P*r/100;
+return mk("Word problems",`What is the compound interest (in rupees) on Rs ${P} for 2 years at ${r}% per year, compounded yearly?`,CI,[SI,CI+P*r/100,P+CI],P/100,`Amount = ${P} × (1 + ${r}/100)² = ${fm(P+CI)}. CI = ${fm(CI)}. Simple interest would be only ${fm(SI)}.`)},
+mix(){const L=20*R(1,10),c=pick([30,40,50,60]),c2=pick([10,20,25].filter(x=>x<c)),T=L*c/c2,W=T-L;
+return mk("Word problems",`A ${L}-litre solution contains ${c}% acid. How many litres of water must be added to bring the acid down to ${c2}%?`,W,[W/2,T,W+L],5,`Acid = ${fm(L*c/100)} L and stays the same. For ${c2}%, total = ${fm(L*c/100)} ÷ ${c2/100} = ${fm(T)} L, so add ${fm(W)} L of water.`)},
+rect(){const l=R(6,25),w=R(3,l-1),P=2*(l+w),A=l*w;
+return mk("Geometry",`A rectangle has perimeter ${P} cm and length ${l} cm. What is its area in cm²?`,A,[P,A+w,A-w],l,`Width = ${P} ÷ 2 − ${l} = ${w}. Area = ${l} × ${w} = ${A} cm².`)},
+circle(){const r=R(3,15);
+return {t:"Geometry",q:`A circle has circumference ${2*r}π cm. What is its area?`,o:[`${r*r}π cm²`,`${2*r}π cm²`,`${4*r*r}π cm²`,`${2*r*r}π cm²`],exp:`2πr = ${2*r}π gives r = ${r}. Area = πr² = ${r*r}π cm².`}},
+pyth(){const [a,b,c]=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25],[6,8,10],[9,12,15]]),k=R(1,3),A=a*k,B=b*k,C=c*k;
+return mk("Geometry",`A right-angled triangle has legs of ${A} cm and ${B} cm. How long is the hypotenuse in cm?`,C,[A+B,C+1,C-1],2,`√(${A}² + ${B}²) = √${A*A+B*B} = ${C} cm.`)},
+poly(){if(Math.random()<.5){const n=R(5,12),s=(n-2)*180;
+return mk("Geometry",`What is the sum of the interior angles of a polygon with ${n} sides, in degrees?`,s,[n*180,(n-1)*180,(n-3)*180],180,`(n − 2) × 180 = ${n-2} × 180 = ${s}°.`,"°")}
+const n=pick([5,6,8,9,10,12]),ang=(n-2)*180/n;
+return mk("Geometry",`What is each interior angle of a regular polygon with ${n} sides?`,ang,[360/n,ang+10,ang-10],5,`Exterior angle = 360 ÷ ${n} = ${fm(360/n)}°, so interior = 180 − ${fm(360/n)} = ${fm(ang)}°.`,"°")},
+cube(){const a=R(2,12),S=6*a*a;
+return mk("Geometry",`What is the total surface area (cm²) of a cube with edge ${a} cm?`,S,[a*a*a,4*a*a,6*a],a,`Surface area = 6a² = 6 × ${a*a} = ${S} cm². (Volume would be a³ = ${a*a*a} cm³.)`)},
+dAvg(){const v=[0,0,0,0].map(()=>10*R(10,40));let s=v.reduce((x,y)=>x+y,0);if(s%20)v[3]+=10;s=v.reduce((x,y)=>x+y,0);const c=s/4;
+return mk("Data",`A factory's output in tonnes: 2021 = ${v[0]}, 2022 = ${v[1]}, 2023 = ${v[2]}, 2024 = ${v[3]}. What was the average yearly output?`,c,[(v[0]+v[3])/2,c+10,c-10],5,`Sum = ${s}. Average = ${s} ÷ 4 = ${fm(c)} tonnes.`)},
+dPct(){const A=20*R(3,25),p=pick([10,15,20,25,30,40,50]),B=A*(100+p)/100,share=Math.round(B/(A+B)*1000)/10;
+if(Math.random()<.5)return mk("Data",`A college enrolled ${A} students in 2023 and ${fm(B)} in 2024. By what percentage did enrolment rise?`,p,[Math.round((B-A)/B*1000)/10,p+10,p-5],5,`Rise = ${fm(B-A)}. ${fm(B-A)} ÷ ${A} × 100 = ${p}%.`,"%");
+return mk("Data",`A college enrolled ${A} students in 2023 and ${fm(B)} in 2024. What percentage of the two-year total enrolled in 2024?`,share,[50,share+5,p],5,`Total = ${fm(A+B)}. ${fm(B)} ÷ ${fm(A+B)} × 100 ≈ ${fm(share)}%.`,"%")}
+});
+Object.assign(PS,{
+shelf:"Five books, P, Q, R, S and T, stand on a shelf in positions 1 (left) to 5 (right). R is in position 3. P is somewhere to the left of R. Q is immediately to the right of R. T is not in position 1.",
+race:"Six runners, Ali, Bilal, Danish, Fahad, Hamza and Kamran, finish a race with no ties. Hamza finished 1st and Kamran finished 6th. Bilal finished immediately after Ali. Danish finished before Fahad.",
+height:"Amna is taller than Bushra. Bushra is taller than Hina. Sana is taller than Amna. Zara is shorter than Hina.",
+maps:"For most of human history, maps showed what explorers believed rather than what they had measured. Medieval European maps often placed Jerusalem at the centre and filled unknown regions with legends and imaginary creatures. The change came gradually. Navigators in the fifteenth and sixteenth centuries needed charts they could trust, because an error of a few degrees could wreck a ship. Mapmakers therefore began to rely on measured latitudes, recorded coastlines and reports compared from many voyages. Yet accuracy brought its own problem: a round Earth cannot be drawn on flat paper without distortion. Mercator's projection of 1569 kept compass directions true, which made it ideal for sailors, but it greatly enlarged regions near the poles. Greenland appears roughly as large as Africa on such maps, although Africa is about fourteen times bigger. Every flat map, in the end, is a compromise chosen for a purpose.",
+sleep:"Sleep was once seen as a passive state in which the brain simply rested. Research over the past few decades has overturned that view. During deep sleep, the brain replays patterns of activity recorded during the day, strengthening some connections and weakening others. In experiments, students who slept after learning a list of words recalled more of them the next morning than students who stayed awake for the same period. Sleep also appears to help the brain clear waste products that build up during waking hours. These findings have practical consequences. Students who sacrifice sleep to study late may be undermining the very memories they are trying to build.",
+committee:"A committee of exactly three is chosen from six people: Faisal, Ghazala, Imran, Javeria, Laila and Moiz. Laila must be chosen. Faisal and Ghazala cannot both be chosen. If Imran is chosen, Javeria must also be chosen.",
+teachers:"Asad, Beenish, Daud and Erum each teach a different subject: Physics, Chemistry, Maths or Biology. Beenish teaches Chemistry. Asad teaches neither Physics nor Maths. Daud does not teach Physics.",
+seminars:"Five seminars, Optics, Nuclear, Quantum, Solids and Thermo, are held Monday to Friday, one per day. Quantum is on Wednesday. Optics is the day immediately before Nuclear. Solids is on a later day than Nuclear. Thermo is not on Monday.",
+boxes:"Six boxes, U, V, W, X, Y and Z, are stacked one per level, from level 1 (bottom) to level 6 (top). Z is at level 1. W is immediately above X. U is somewhere above W. V is not at level 2."
+});
+Object.assign(BANK,{
+v1:[
+["Analogies","MAP : ATLAS :: ?",["word : dictionary","letter : envelope","ink : pen","river : ocean"],"An atlas is a collection of maps; a dictionary is a collection of words."],
+["Analogies","SURGEON : SCALPEL :: ?",["carpenter : saw","painter : canvas","writer : book","farmer : field"],"A scalpel is the tool a surgeon uses; a saw is the tool a carpenter uses. A canvas is a surface, not a tool."],
+["Analogies","ARID : RAIN :: ?",["famished : food","wet : water","bright : light","noisy : sound"],"Arid means lacking rain; famished means lacking food. The other pairs describe having something, not lacking it."],
+["Analogies","COWARD : BRAVERY :: ?",["miser : generosity","judge : fairness","athlete : strength","poet : verse"],"A coward lacks bravery; a miser lacks generosity."],
+["Analogies","PRELUDE : CONCERT :: ?",["preface : book","epilogue : novel","finale : show","chapter : story"],"A prelude comes at the start of a concert, as a preface comes at the start of a book. An epilogue comes at the end."],
+["Vocabulary","Choose the word closest in meaning to TACITURN.",["reserved","talkative","angry","clever"],"Taciturn means saying very little; reserved is closest."],
+["Vocabulary","Choose the word closest in meaning to AMELIORATE.",["improve","worsen","measure","delay"],"To ameliorate is to make something better."],
+["Vocabulary","Choose the word most nearly OPPOSITE to EPHEMERAL.",["permanent","brief","fragile","invisible"],"Ephemeral means lasting a very short time; its opposite is permanent."],
+["Vocabulary","Choose the word most nearly OPPOSITE to CANDID.",["evasive","frank","sweet","honest"],"Candid means open and frank; evasive means avoiding direct answers."],
+["Vocabulary","Choose the word closest in meaning to UBIQUITOUS.",["omnipresent","rare","ancient","unique"],"Ubiquitous means found everywhere."],
+["Vocabulary","Choose the word most nearly OPPOSITE to FRUGAL.",["extravagant","thrifty","careful","poor"],"Frugal means sparing with money; extravagant means spending too freely."],
+["Vocabulary","Choose the word closest in meaning to METICULOUS.",["painstaking","careless","quick","bold"],"Meticulous means showing great attention to detail."]],
+v2:[
+["Sentence completion","Despite the team's ___ preparation, the experiment failed because of an unexpected power cut.",["meticulous","careless","hasty","partial"],"'Despite' signals contrast: careful preparation, yet failure."],
+["Sentence completion","The professor's lecture was so ___ that even beginners followed every step.",["lucid","obscure","tedious","brief"],"Beginners could follow it, so it was clear (lucid)."],
+["Sentence completion","Because the data were ___, the researchers could not draw any firm conclusion.",["ambiguous","conclusive","abundant","accurate"],"No firm conclusion follows from data that are unclear (ambiguous)."],
+["Sentence completion","Far from being ___, the new policy was welcomed by almost every teacher.",["controversial","popular","helpful","simple"],"'Far from being X, it was welcomed' needs X to be the opposite of welcomed."],
+["Sentence completion","Her ___ remarks offended several guests at the dinner.",["tactless","tactful","gracious","humble"],"Remarks that offend are tactless."],
+["Sentence completion","The scientist remained ___ about the results until an independent lab confirmed them.",["skeptical","certain","ecstatic","careless"],"Waiting for confirmation shows doubt, so skeptical fits."],
+["Sentence completion","Water is ___ to all known forms of life; without it, no organism can survive.",["essential","harmful","irrelevant","optional"],"The second half explains the first: nothing survives without it, so it is essential."],
+["Sentence completion","Although the novel was ___ by critics, it became a ___ success with readers.",["panned … huge","praised … modest","ignored … minor","admired … complete"],"'Although' needs contrast: critics disliked it (panned), yet readers loved it (huge success)."],
+["Sentence completion","The committee's decision was ___: it could not be changed or appealed.",["irrevocable","tentative","temporary","flexible"],"Irrevocable means unable to be reversed."],
+["Sentence completion","Being ___ by nature, he saved most of his salary every month.",["thrifty","prodigal","generous","lavish"],"Saving most of one's income shows a thrifty nature."],
+["Sentence completion","The bridge was closed because years of flooding had ___ its foundations.",["undermined","strengthened","rebuilt","decorated"],"Flooding weakens foundations; undermined means weakened from below."],
+["Sentence completion","Her argument was ___; every point followed logically from the one before.",["cogent","incoherent","irrelevant","vague"],"Cogent means clear, logical and convincing."]],
+v3:[
+["Reading","What is the main idea of the passage?",["Maps became more accurate over time, but every flat map involves trade-offs","Medieval maps were more useful than modern maps","Mercator's projection is the most accurate map ever made","Sailors invented modern mapmaking on their own"],"The passage traces the move to measured maps and ends by saying every flat map is a compromise.","maps"],
+["Reading","According to the passage, why was Mercator's projection useful to sailors?",["It kept compass directions true","It showed the correct sizes of regions","It placed Jerusalem at the centre","It removed all distortion"],"The passage says it kept compass directions true, which made it ideal for sailors.","maps"],
+["Reading","The author mentions Greenland and Africa mainly to",["illustrate how Mercator's projection distorts area","prove that Greenland is larger than Africa","criticise medieval mapmakers","show that sailors preferred Africa"],"It is an example of polar regions being enlarged on Mercator maps.","maps"],
+["Reading","As used in the last sentence, 'compromise' most nearly means",["a choice that gives up one quality to gain another","a mistake","an agreement between two countries","a perfect solution"],"Each projection keeps some properties true by sacrificing others.","maps"],
+["Reading","Which statement can be inferred from the passage?",["Many early maps were based partly on belief rather than measurement","Medieval mapmakers measured latitude accurately","Africa looks larger than Greenland on Mercator maps","Navigators did not care about accuracy"],"The first sentence says maps showed what explorers believed rather than measured.","maps"],
+["Reading","The primary purpose of the passage is to",["explain that sleep plays an active role in memory","argue that students should study less","describe the history of sleep medicine","prove that waste products cause forgetting"],"Every point supports the idea that sleep is active and helps memory.","sleep"],
+["Reading","According to the passage, how was sleep viewed in the past?",["As a passive state of rest","As the main time for learning","As harmful to memory","As the cause of waste build-up"],"The first sentence says sleep was once seen as a passive state.","sleep"],
+["Reading","The word-list experiment suggests that",["sleeping after learning improves later recall","staying awake improves memory","word lists are hard to learn","sleep has no effect on memory"],"Students who slept recalled more words the next morning.","sleep"],
+["Reading","In the last sentence, 'undermining' most nearly means",["weakening","supporting","measuring","repeating"],"Losing sleep weakens the memories students are trying to build.","sleep"],
+["Reading","The author would most likely advise a student the night before an exam to",["get enough sleep rather than study all night","stay awake and revise","avoid studying word lists","sleep only during the day"],"The conclusion warns that sacrificing sleep undermines memory.","sleep"],
+["Grammar","Choose the correct sentence.",["Neither the teacher nor the students were aware of the change.","Neither the teacher nor the students was aware of the change.","Neither the teacher or the students were aware of the change.","Neither the teacher nor the students is aware of the change."],"With neither … nor, the verb agrees with the nearer subject (students → were), and 'neither' pairs with 'nor'."],
+["Grammar","Choose the correct sentence.",["If I were you, I would accept the offer.","If I was you, I will accept the offer.","If I am you, I would accept the offer.","If I were you, I will accept the offer."],"Imaginary conditions use 'were' in the if-clause and 'would' in the result clause."]],
+v4:[
+["Analogies","BOOK : LIBRARY :: PAINTING : ?",["gallery","frame","artist","colour"],"Books are kept and displayed in a library; paintings in a gallery."],
+["Analogies","THERMOMETER : TEMPERATURE :: BAROMETER : ?",["air pressure","rainfall","wind speed","heat"],"Each instrument measures the named quantity; a barometer measures air pressure."],
+["Vocabulary","Choose the word closest in meaning to BENEVOLENT.",["kind","cruel","lazy","wealthy"],"Benevolent means well-meaning and kind."],
+["Vocabulary","Choose the word most nearly OPPOSITE to OBSOLETE.",["current","outdated","broken","ancient"],"Obsolete means no longer in use; current is the opposite."],
+["Vocabulary","Choose the word closest in meaning to PRAGMATIC.",["practical","idealistic","emotional","careless"],"Pragmatic means dealing with things in a practical way."],
+["Vocabulary","Choose the word most nearly OPPOSITE to VERBOSE.",["concise","wordy","loud","talkative"],"Verbose means using too many words; concise means brief."],
+["Sentence completion","The evidence against him was ___, so the court acquitted him.",["flimsy","overwhelming","conclusive","solid"],"A court acquits when evidence is weak (flimsy)."],
+["Sentence completion","Good scientists remain ___, changing their views when new evidence appears.",["open-minded","dogmatic","stubborn","indifferent"],"Changing views with new evidence means being open-minded."],
+["Grammar","Choose the correct sentence.",["She has been working here since 2019.","She is working here since 2019.","She has been working here for 2019.","She works here since 2019."],"An action continuing from a past point to now takes the present perfect continuous with 'since'."],
+["Grammar","Choose the correct sentence.",["Between you and me, the plan will not work.","Between you and I, the plan will not work.","Among you and me, the plan will not work.","Between you and myself, the plan will not work."],"Prepositions take object pronouns: between you and me."],
+["Vocabulary","Which word is the odd one out?",["Moon","Mercury","Venus","Mars"],"Mercury, Venus and Mars are planets; the Moon is a satellite."],
+["Grammar","Which word is spelled correctly?",["Accommodation","Acommodation","Accomodation","Acomodation"],"Accommodation has a double c and a double m."]],
+vm1:[
+["Analogies","PEN : WRITER :: BRUSH : ?",["painter","canvas","colour","wall"],"A pen is the writer's tool; a brush is the painter's tool."],
+["Analogies","FATIGUE : REST :: ILLNESS : ?",["medicine","doctor","hospital","fever"],"Rest relieves fatigue; medicine relieves illness."],
+["Vocabulary","Choose the word closest in meaning to LUCID.",["clear","confused","dark","lengthy"],"Lucid means easy to understand."],
+["Vocabulary","Choose the word most nearly OPPOSITE to SCARCE.",["abundant","rare","expensive","small"],"Scarce means in short supply; abundant means plentiful."],
+["Vocabulary","Choose the word closest in meaning to DILIGENT.",["hardworking","lazy","intelligent","polite"],"Diligent means showing steady effort."],
+["Vocabulary","Choose the word most nearly OPPOSITE to HOSTILE.",["friendly","aggressive","distant","cold"],"Hostile means unfriendly or aggressive."],
+["Sentence completion","The new medicine proved so ___ that doctors prescribed it widely.",["effective","harmful","useless","expensive"],"Doctors prescribe widely what works well."],
+["Sentence completion","Although he was highly ___, he never boasted about his achievements.",["accomplished","humble","ordinary","untalented"],"'Although' needs contrast with not boasting: he had a lot to boast about."],
+["Sentence completion","Her explanation only ___ the confusion; nobody understood the topic afterwards.",["compounded","resolved","cleared","removed"],"Nobody understood afterwards, so the confusion grew (compounded)."],
+["Grammar","Choose the correct sentence.",["The number of students has increased.","The number of students have increased.","The number of student has increased.","The numbers of students has increased."],"'The number of' is singular and takes 'has'."],
+["Grammar","Choose the correct sentence.",["I look forward to meeting you.","I look forward to meet you.","I am looking forward to meet you.","I look forward for meeting you."],"In 'look forward to', 'to' is a preposition, so it is followed by the -ing form."],
+["Vocabulary","Which word is the odd one out?",["Plastic","Copper","Iron","Silver"],"Copper, iron and silver are metals; plastic is not."]],
+vm2:[
+["Analogies","DOCTOR : HOSPITAL :: TEACHER : ?",["school","student","book","lesson"],"Each is the person's place of work."],
+["Analogies","CHAPTER : BOOK :: SCENE : ?",["play","actor","stage","curtain"],"A chapter is part of a book; a scene is part of a play."],
+["Vocabulary","Choose the word closest in meaning to ADVERSITY.",["hardship","luck","opponent","advice"],"Adversity means difficulty or misfortune."],
+["Vocabulary","Choose the word most nearly OPPOSITE to ABUNDANT.",["sparse","plentiful","large","rich"],"Abundant means plentiful; sparse means thinly spread."],
+["Vocabulary","Choose the word closest in meaning to CONCISE.",["brief","detailed","vague","accurate"],"Concise means expressed in few words."],
+["Vocabulary","Choose the word most nearly OPPOSITE to INDIGENOUS.",["foreign","native","ancient","local"],"Indigenous means native to a place; foreign is the opposite."],
+["Sentence completion","The witness's account was ___ with the physical evidence, so investigators trusted it.",["consistent","inconsistent","unrelated","contrary"],"Investigators trust an account that agrees with the evidence."],
+["Sentence completion","The athlete's ___ training paid off when she broke the national record.",["rigorous","casual","occasional","careless"],"Breaking a record follows demanding (rigorous) training."],
+["Sentence completion","The plan was ___ in theory but ___ in practice.",["sound … unworkable","sound … successful","weak … useless","flawed … unworkable"],"'But' needs contrast: good in theory, bad in practice."],
+["Grammar","Choose the correct sentence.",["Neither of the answers is correct.","Neither of the answers are correct.","Neither of the answer is correct.","Neither of answers is correct."],"'Neither of' takes a singular verb in formal English, followed by 'the' and a plural noun."],
+["Grammar","Choose the correct sentence.",["He has lived in Lahore for ten years.","He lives in Lahore since ten years.","He is living in Lahore for ten years.","He has lived in Lahore since ten years."],"Use the present perfect with 'for' plus a length of time."],
+["Grammar","Which word is spelled correctly?",["Necessary","Neccessary","Necesary","Neccesary"],"Necessary: one c, double s."]],
+a1:[
+["Ordering puzzles","Which of the following must be true?",["Q is in position 4","P is in position 1","T is in position 5","S is in position 1"],"R is fixed at 3 and Q is immediately right of it, so Q is always 4. The valid orders are P T R Q S, P S R Q T and S P R Q T.","shelf"],
+["Ordering puzzles","If S is in position 1, which book is in position 2?",["P","T","Q","R"],"P must be left of R, so with S in 1, P takes 2 (order S P R Q T).","shelf"],
+["Ordering puzzles","If T is in position 2, which book is in position 5?",["S","P","Q","R"],"T in 2 forces P into 1 and S into 5 (order P T R Q S).","shelf"],
+["Ordering puzzles","How many different arrangements satisfy all the conditions?",["3","2","4","6"],"Only P T R Q S, P S R Q T and S P R Q T work.","shelf"],
+["Ordering puzzles","Who could have finished 2nd?",["Danish","Bilal","Fahad","Kamran"],"Positions 2 to 5 can be Ali Bilal Danish Fahad, Danish Ali Bilal Fahad, or Danish Fahad Ali Bilal. Danish can be 2nd; Bilal and Fahad cannot.","race"],
+["Ordering puzzles","If Fahad finished 3rd, who finished 5th?",["Bilal","Ali","Danish","Kamran"],"Fahad 3rd means Danish 2nd, Ali 4th, Bilal 5th.","race"],
+["Ordering puzzles","Which of the following must be false?",["Fahad finished 2nd","Ali finished 2nd","Danish finished 4th","Bilal finished 5th"],"Danish always finishes before Fahad, and Hamza is 1st, so Fahad can never be 2nd.","race"],
+["Ordering puzzles","If Ali finished 4th, who finished 3rd?",["Fahad","Danish","Bilal","Hamza"],"Ali 4th forces Bilal 5th, so Danish and Fahad take 2nd and 3rd in that order.","race"],
+["Directions & ranking","Sara is 7th from the top and 14th from the bottom of her class. How many students are in the class?",["20","21","19","22"],"Total = 7 + 14 − 1 = 20 (Sara is counted twice)."],
+["Directions & ranking","Who is the tallest?",["Sana","Amna","Bushra","Zara"],"Order: Sana > Amna > Bushra > Hina > Zara.","height"],
+["Directions & ranking","Who is in the middle by height?",["Bushra","Amna","Hina","Sana"],"Sana > Amna > Bushra > Hina > Zara, so Bushra is 3rd of 5.","height"],
+["Directions & ranking","Usman faces north, turns 90° to his right, then turns 180°. Which way is he facing now?",["West","East","South","North"],"Right from north is east; turning 180° from east gives west."]],
+a2:[
+["Deduction","All physicists are scientists. Some scientists are teachers. Which statement must be true?",["None of the other statements must be true","Some physicists are teachers","All teachers are scientists","No physicist is a teacher"],"The teachers who are scientists may or may not include physicists, so nothing about physicists and teachers follows."],
+["Deduction","All squares are rectangles. All rectangles are quadrilaterals. Which conclusion follows?",["All squares are quadrilaterals","All quadrilaterals are squares","Some rectangles are not squares","No rectangle is a square"],"If A ⊂ B and B ⊂ C, then A ⊂ C. The third option is true in reality but does not follow from these premises."],
+["Deduction","No fish is a mammal. All whales are mammals. Which conclusion follows?",["No whale is a fish","Some whales are fish","All mammals are whales","Some fish are whales"],"Whales are inside the mammal circle, which does not overlap with fish."],
+["Deduction","If it rains, the match is cancelled. The match was not cancelled. What follows?",["It did not rain","It rained","The match was played indoors","Nothing can be concluded"],"If P then Q; not Q, therefore not P."],
+["Deduction","If it rains, the match is cancelled. The match was cancelled. What follows?",["Nothing certain can be concluded about the rain","It rained","It did not rain","The match will be replayed"],"The match could have been cancelled for another reason. Assuming rain is the classic error of affirming the consequent."],
+["Critical reasoning","A city installed brighter street lights, and the next year night-time crime fell by 20%. The mayor concluded the lights caused the drop. Which, if true, most weakens this conclusion?",["Crime fell by a similar amount in nearby cities that did not change their lights","The new lights use less electricity","Residents said they felt safer at night","Most crimes in the city happen at night"],"If crime fell equally without new lights, something else probably caused the drop."],
+["Critical reasoning","Students who eat breakfast score higher on tests, so schools should provide breakfast to raise scores. The argument assumes that",["eating breakfast itself causes higher scores, not some other factor linked with it","all students like breakfast","schools can afford any programme","test scores are the only measure of learning"],"The argument jumps from correlation to cause; it needs breakfast to be the actual cause."],
+["Deduction","Only students with a valid ID may enter the library. Ahmed entered the library, and the rule was followed. What follows?",["Ahmed had a valid ID","Ahmed is a teacher","Ahmed borrowed a book","The library was empty"],"'Only those with ID may enter' means anyone who entered had ID."],
+["Coding & relations","In a code, CAT is written DBU. How is DOG written?",["EPH","EPG","CNF","DPH"],"Each letter moves one place forward: D→E, O→P, G→H."],
+["Coding & relations","If MANGO is written OCPIQ, how is APPLE written?",["CRRNG","CQQMF","BQQMF","CRRMG"],"Each letter moves two places forward: A→C, P→R, P→R, L→N, E→G."],
+["Coding & relations","Pointing to a man, Nida says, 'He is the son of my mother's only brother.' How is he related to Nida?",["Cousin","Brother","Uncle","Nephew"],"Her mother's brother is her uncle; the uncle's son is her cousin."],
+["Coding & relations","A is B's sister. B is C's father. How is A related to C?",["Aunt","Mother","Sister","Grandmother"],"A is the sister of C's father, so she is C's aunt."]],
+a3:[
+["Grouping puzzles","Which of the following could be the committee?",["Laila, Imran, Javeria","Laila, Faisal, Ghazala","Laila, Imran, Moiz","Faisal, Javeria, Moiz"],"The second breaks the Faisal/Ghazala rule, the third has Imran without Javeria, and the fourth leaves out Laila.","committee"],
+["Grouping puzzles","If Imran is chosen, who are the other two members?",["Laila and Javeria","Laila and Moiz","Javeria and Moiz","Laila and Faisal"],"Laila is always in, and Imran needs Javeria, which fills all three places.","committee"],
+["Grouping puzzles","If Faisal is chosen, which person cannot be chosen?",["Imran","Javeria","Moiz","Laila"],"Laila and Faisal fill two places. Imran would also need Javeria, making four, so Imran is out (Ghazala is out too).","committee"],
+["Grouping puzzles","How many different committees are possible?",["6","5","4","8"],"With Laila fixed, valid pairs are FJ, FM, GJ, GM, IJ and JM: six committees.","committee"],
+["Series","2, 6, 12, 20, 30, ?",["42","40","36","44"],"Differences 4, 6, 8, 10, 12. Also n(n+1): 6 × 7 = 42."],
+["Series","3, 9, 27, 81, ?",["243","162","324","216"],"Each term is multiplied by 3."],
+["Series","1, 4, 9, 16, 25, ?",["36","30","35","49"],"Squares: 6² = 36."],
+["Series","5, 11, 23, 47, ?",["95","94","96","71"],"Each term is doubled plus 1: 47 × 2 + 1 = 95."],
+["Series","A, C, F, J, O, ?",["U","T","V","S"],"Gaps grow by one: +2, +3, +4, +5, +6. O (15) + 6 = U (21)."],
+["Series","2, 3, 5, 7, 11, 13, ?",["17","15","19","16"],"Prime numbers: the next prime after 13 is 17."],
+["Series","100, 96, 88, 76, 60, ?",["40","44","36","50"],"Subtract 4, 8, 12, 16, then 20."],
+["Series","Z, X, U, Q, ?",["L","M","K","N"],"Go back 2, 3, 4, then 5: Q (17) − 5 = L (12)."]],
+a4:[
+["Grouping puzzles","Who teaches Physics?",["Erum","Asad","Daud","Beenish"],"Beenish has Chemistry, Asad must take Biology, Daud cannot take Physics so takes Maths, leaving Physics for Erum.","teachers"],
+["Grouping puzzles","What does Daud teach?",["Maths","Physics","Biology","Chemistry"],"Asad takes Biology and Beenish Chemistry; Daud cannot take Physics, so Maths.","teachers"],
+["Coding & relations","A's mother is B's daughter. How is B related to A?",["Grandparent (mother's parent)","Mother","Aunt","Sister"],"B is the parent of A's mother."],
+["Directions & ranking","If 1 March is a Monday, what day is 29 March?",["Monday","Sunday","Tuesday","Friday"],"29 March is 28 days later, exactly 4 weeks, so it is also a Monday."],
+["Critical reasoning","Umbrella sales rose in the month a shop moved next to a bus stop. The owner says the new location caused the rise. Which, if true, most weakens this?",["That month had the heaviest rainfall of the year","The shop also sells raincoats","Bus stops attract many people","Rent at the new location is higher"],"Heavy rain is another likely cause of more umbrella sales."],
+["Deduction","Some pens are blue. All blue things are bright. Which conclusion follows?",["Some pens are bright","All pens are bright","No pen is bright","All bright things are pens"],"The blue pens are bright, so at least some pens are bright."],
+["Deduction","All engineers are graduates. Hamid is not a graduate. Which conclusion follows?",["Hamid is not an engineer","Hamid is an engineer","Hamid is a student","Some graduates are not engineers"],"Every engineer is a graduate, so a non-graduate cannot be an engineer."],
+["Coding & relations","If TEACH is coded HCAET, how is LEARN coded?",["NRAEL","NRALE","LRAEN","NREAL"],"The code writes the word backwards."],
+["Directions & ranking","Rida walks 4 km north, then 3 km east. How far is she from her starting point?",["5 km","7 km","1 km","6 km"],"Right triangle with legs 3 and 4: the distance is 5 km."],
+["Series","Which number is the odd one out: 8, 27, 64, 100, 125?",["100","27","64","125"],"All the others are cubes (2³, 3³, 4³, 5³); 100 is not."],
+["Directions & ranking","In a row of 30 students, Kashif is 12th from the left. What is his position from the right?",["19th","18th","20th","17th"],"30 − 12 + 1 = 19."],
+["Directions & ranking","What is the angle between the clock hands at 3:30?",["75°","90°","60°","105°"],"The hour hand is at 105° (3.5 × 30) and the minute hand at 180°: the difference is 75°."]],
+am1:[
+["Ordering puzzles","Which seminar is on Monday?",["Optics","Thermo","Solids","Nuclear"],"Optics–Nuclear must be Mon–Tue or Thu–Fri. Solids comes after Nuclear, so Thu–Fri fails; Optics is Monday.","seminars"],
+["Ordering puzzles","Which of the following must be true?",["Nuclear is on Tuesday","Solids is on Thursday","Thermo is on Friday","Quantum is on Thursday"],"Optics Monday forces Nuclear Tuesday. Solids and Thermo can swap Thursday and Friday.","seminars"],
+["Ordering puzzles","If Thermo is on Thursday, when is Solids?",["Friday","Monday","Tuesday","Wednesday"],"Only Thursday and Friday remain for Solids and Thermo.","seminars"],
+["Ordering puzzles","How many schedules are possible?",["2","1","3","4"],"Optics Mon, Nuclear Tue, Quantum Wed are fixed; Solids and Thermo fill Thu and Fri either way.","seminars"],
+["Series","7, 14, 28, 56, ?",["112","84","70","102"],"Each term doubles."],
+["Series","1, 1, 2, 3, 5, 8, ?",["13","11","12","16"],"Each term is the sum of the previous two (Fibonacci)."],
+["Deduction","No doctors are lazy. Some teachers are lazy. Which conclusion follows?",["Some teachers are not doctors","No teacher is a doctor","All doctors are teachers","Some doctors are teachers"],"The lazy teachers cannot be doctors, so at least some teachers are not doctors."],
+["Critical reasoning","Online orders doubled after a company launched a new website. The manager concludes the new design caused the rise. Which, if true, most weakens this?",["A nationwide sale began the same week the website launched","The website uses new colours","Customers prefer fast websites","Online orders are cheaper to process"],"A sale starting at the same time is an alternative cause."],
+["Coding & relations","If 2 → 5, 3 → 10 and 4 → 17, then 6 → ?",["37","36","26","38"],"The rule is n² + 1: 6² + 1 = 37."],
+["Coding & relations","X is Y's brother. Y is Z's mother. How is X related to Z?",["Uncle","Father","Brother","Grandfather"],"X is the brother of Z's mother: Z's maternal uncle."],
+["Directions & ranking","A man walks 10 m south, turns left and walks 5 m, then turns left again and walks 10 m. Where is he now relative to his start?",["5 m east","5 m west","10 m north","At the start"],"Facing south, left is east (5 m). Turning left again faces north; 10 m brings him level with the start, 5 m to the east."],
+["Directions & ranking","If today is Thursday, what day will it be 100 days from now?",["Saturday","Friday","Sunday","Monday"],"100 = 14 × 7 + 2, so two days after Thursday: Saturday."]],
+am2:[
+["Ordering puzzles","If X is at level 4, which box is at level 6?",["U","V","Y","W"],"X at 4 puts W at 5. U must be above W, so U is at 6.","boxes"],
+["Ordering puzzles","Which box could be at level 2?",["Y","V","U","W"],"V is barred from level 2; U and W both need a box beneath them above level 1. Y (or X) can be at level 2.","boxes"],
+["Ordering puzzles","Which of the following must be true?",["U is above X","V is above W","Y is at level 2","X is at level 2"],"U is above W, and W is above X, so U is always above X.","boxes"],
+["Ordering puzzles","If V is at level 3, at which level is X?",["4","2","5","6"],"With V at 3, X–W must be 4–5 (U needs a level above W), so X is at 4, W at 5 and U at 6.","boxes"],
+["Series","3, 7, 15, 31, ?",["63","62","47","64"],"Each term doubled plus 1."],
+["Series","2, 5, 10, 17, 26, ?",["37","35","36","39"],"n² + 1: 6² + 1 = 37."],
+["Series","B, E, H, K, ?",["N","M","O","L"],"Add 3 letters each time: K (11) + 3 = N (14)."],
+["Deduction","All metals conduct electricity. Copper is a metal. Which conclusion follows?",["Copper conducts electricity","All conductors are metals","Copper is the best conductor","Some metals do not conduct electricity"],"Copper belongs to the metals, and all metals conduct."],
+["Critical reasoning","Dog owners have lower blood pressure on average, so a doctor says buying a dog lowers blood pressure. Which, if true, most weakens this?",["Healthier, more active people are more likely to choose to own dogs","Dogs need daily walks","Some dog owners also own cats","Blood pressure varies during the day"],"If healthy people choose dogs, the dog may not be the cause (reverse causation)."],
+["Series","Which is the odd one out: square, triangle, circle, cube?",["Cube","Square","Triangle","Circle"],"The cube is three-dimensional; the others are flat shapes."],
+["Directions & ranking","Out of 45 candidates, Saad ranked 15th from the top. How many candidates ranked below him?",["30","31","29","15"],"45 − 15 = 30."],
+["Directions & ranking","How many times do the hands of a clock overlap in 12 hours?",["11","12","10","24"],"They overlap 11 times in 12 hours; the overlap near 12 o'clock is counted once."]]
+});
+Object.assign(BANK,{
+vx1:[
+["Analogies","NOVICE : EXPERT :: ?",["apprentice : master","teacher : pupil","doctor : nurse","author : reader"],"A novice becomes an expert with experience, as an apprentice becomes a master."],
+["Vocabulary","Choose the word closest in meaning to CANDOUR.",["frankness","secrecy","anger","caution"],"Candour means openness and honesty."],
+["Sentence completion","The speaker's argument was so ___ that the audience lost interest within minutes.",["tedious","gripping","brief","persuasive"],"An audience loses interest in a boring (tedious) talk."],
+["Grammar","Choose the correct sentence.",["Each of the boys has finished his work.","Each of the boys have finished their work.","Each of the boy has finished his work.","Each of the boys have finished his work."],"'Each' is singular, so it takes 'has' and 'his'."]],
+vx2:[
+["Analogies","SEED : TREE :: ?",["egg : bird","leaf : branch","root : soil","nest : bird"],"A seed grows into a tree; an egg develops into a bird."],
+["Vocabulary","Choose the word most nearly OPPOSITE to MAGNIFY.",["diminish","enlarge","praise","examine"],"Magnify means make larger; diminish means make smaller."],
+["Sentence completion","Because the instructions were ___, nobody knew what to do next.",["vague","precise","detailed","helpful"],"Confusion follows unclear (vague) instructions."],
+["Grammar","Which word is spelled correctly?",["Occurrence","Occurence","Ocurrence","Occurance"],"Occurrence has a double c, a double r and ends in -ence."]],
+ax1:[
+["Series","4, 8, 16, 32, ?",["64","48","40","60"],"Each term doubles."],
+["Coding & relations","If BOOK is coded 2-15-15-11, how is DESK coded?",["4-5-19-11","4-5-18-11","3-5-19-11","4-6-19-11"],"Each letter becomes its position in the alphabet: D = 4, E = 5, S = 19, K = 11."],
+["Deduction","All roses are flowers. Some flowers fade quickly. Which conclusion follows?",["None of the other conclusions must follow","Some roses fade quickly","All flowers are roses","No rose fades quickly"],"The flowers that fade quickly may or may not include roses."],
+["Directions & ranking","Hamid walks 6 km east, then 8 km north. How far is he from his starting point?",["10 km","14 km","2 km","12 km"],"The legs 6 and 8 form a right triangle: √(36 + 64) = 10 km."]],
+ax2:[
+["Series","1, 8, 27, 64, ?",["125","100","81","216"],"Cubes: 5³ = 125."],
+["Coding & relations","P is Q's son. Q is R's daughter. How is P related to R?",["Grandson","Son","Nephew","Brother"],"P's mother Q is R's daughter, so P is R's grandson."],
+["Critical reasoning","A school says its new timetable raised exam results, because results rose this year. Which, if true, most weakens this claim?",["This year's exam was much easier than last year's","The timetable starts at 8 a.m.","Teachers liked the new timetable","The school has more students this year"],"An easier exam is another explanation for the higher results."],
+["Directions & ranking","If 5 January is a Friday, what day is 31 January of the same year?",["Wednesday","Tuesday","Thursday","Friday"],"31 − 5 = 26 days = 3 weeks + 5 days. Five days after Friday is Wednesday."]]
+});
+const QS={arith:["pct","change","discount","ratio","avg","profit","si","lcm"],alg:["lin","sys","quad","pow","age","func"],word:["speed","train","work","pipe","ci","mix"],geo:["rect","circle","pyth","poly","cube","dAvg","dPct"]};
+QS.all=[...QS.arith,...QS.alg,...QS.word,...QS.geo];
+const HC=c=>CFG.cats.find(x=>x.id===c);
+const hatMock=(c,vp,ap)=>{const [v,a,q]=HC(c).m;return [...vp.slice(0,v),...ap.slice(0,a),...genQuant(QS.all,q)]};
+const CFG={key:"hat-prep-dec13-v2",exam:"2026-12-13",h1:"Sixteen days to the HAT",catLabel:"Your HAT category",
+cats:[
+{id:"I",label:"HAT-I: Engineering, computer science, maths, statistics, physics",w:[30,30,40],m:[12,12,16]},
+{id:"II",label:"HAT-II: Management sciences and business",w:[30,40,30],m:[12,16,12]},
+{id:"III",label:"HAT-III: Arts, humanities, social sciences, psychology, law",w:[40,35,25],m:[16,14,10]},
+{id:"IV",label:"HAT-IV: Agriculture, biological and medical sciences, physical sciences, education, media",w:[40,30,30],m:[16,12,12]},
+{id:"G",label:"HAT General: Religious studies (madrasa graduates)",w:[40,30,30],m:[16,12,12]}],
+eyebrow:c=>`HAT-${c==="G"?"General":c} · Sunday 13 December 2026`,
+lead:c=>{const w=HC(c).w;return `One session a day until the test. Your paper is ${w[0]}% verbal, ${w[1]}% analytical and ${w[2]}% quantitative: 100 MCQs in 120 minutes with no negative marking. Quantitative sessions make new numbers on every attempt.`},
+sections:c=>{const w=HC(c).w;return [{name:"Verbal",w:w[0]+"% of paper",color:"var(--verbal)"},{name:"Analytical",w:w[1]+"% of paper",color:"var(--analytical)"},{name:"Quantitative",w:w[2]+"% of paper",color:"var(--quant)"}]},
+rules:c=>["Answer every question: there is no negative marking.","Pace: 72 seconds per question. By the one-hour mark you should be near question 50.","Fill the answer-sheet bubbles as you go, not at the end.","50 is the usual pass mark; some universities and scholarships ask for 60. Scores are valid for two years."],
+sessions:c=>{const [mv,ma,mq]=HC(c).m;return [
+D("2026-11-27",{id:"d1",cls:"q",kind:"Quantitative",title:"Arithmetic: percentages, ratios, averages, interest",n:15,mins:18,src:()=>genQuant(QS.arith,15),tips:["Percent change = change ÷ original × 100","Successive discounts a% and b%: total = a + b − ab/100","Ratio a : b of N → shares aN/(a+b) and bN/(a+b)","Number added = new total − old total","Simple interest = P × R × T ÷ 100","LCM × HCF = product of the two numbers"]}),
+D("2026-11-28",{id:"d2",cls:"v",kind:"Verbal",title:"Analogies and vocabulary",n:12,mins:12,src:()=>BANK.v1,tips:["Say the link as a sentence first: 'a scalpel is a tool used by a surgeon'","Test every option with the same sentence","Common links: tool–user, part–whole, lacks, collection–item, start–end","Use word roots: bene = good, mal = bad, chron = time, omni = all"]}),
+D("2026-11-29",{id:"d3",cls:"a",kind:"Analytical",title:"Ordering puzzles and ranking",n:12,mins:18,src:()=>BANK.a1,tips:["Draw numbered slots and fill fixed facts first","Turn 'immediately before/after' into a block","'Could be true' needs one valid arrangement; 'must be true' needs all of them","Rank in a class: total = from top + from bottom − 1"]}),
+D("2026-11-30",{id:"d4",cls:"q",kind:"Quantitative",title:"Algebra: equations, roots, powers",n:15,mins:18,src:()=>genQuant(QS.alg,15),tips:["Do the same thing to both sides","Given x + y and x − y: add them to get 2x","x² − Sx + P = 0: roots add to S and multiply to P","aᵐ × aⁿ = aᵐ⁺ⁿ, aᵐ ÷ aⁿ = aᵐ⁻ⁿ, (aᵐ)ⁿ = aᵐⁿ","Put negative values in brackets when substituting"]}),
+D("2026-12-01",{id:"d5",cls:"v",kind:"Verbal",title:"Sentence completion",n:12,mins:12,src:()=>BANK.v2,tips:["Read the full sentence and predict the word before looking at options","Contrast signals: although, despite, but, far from","Same-direction signals: because, so, and, a colon or semicolon","Two blanks: settle the easier blank first and eliminate"]}),
+D("2026-12-02",{id:"d6",cls:"a",kind:"Analytical",title:"Deduction, critical reasoning, coding",n:12,mins:15,src:()=>BANK.a2,tips:["Syllogisms: sketch quick circles","If P then Q: 'not Q' proves 'not P'; 'Q' proves nothing about P","Weaken = another cause; strengthen = rule other causes out","Coding: write letters as numbers (A = 1 … Z = 26) and find the shift"]}),
+D("2026-12-03",{id:"d7",cls:"q",kind:"Quantitative",title:"Word problems: speed, work, interest, mixtures",n:15,mins:20,src:()=>genQuant(QS.word,15),tips:["Average speed over equal distances = 2ab ÷ (a + b)","km/h → m/s: × 5/18; m/s → km/h: × 18/5","Together: 1/a + 1/b; filling and emptying: 1/a − 1/b","Compound interest for 2 years: P(1 + r/100)² − P","Adding water: the amount of pure substance stays the same"]}),
+D("2026-12-04",{id:"d8",cls:"v",kind:"Verbal",title:"Reading comprehension and grammar",n:12,mins:15,src:()=>BANK.v3,tips:["Skim the questions first, then read the passage","The main idea covers the whole passage, not one detail","An inference must follow from the text, not outside knowledge","Neither … nor: verb agrees with the nearer subject; 'if I were'; 'look forward to' + -ing"]}),
+D("2026-12-05",{id:"d9",cls:"a",kind:"Analytical",title:"Grouping puzzles and series",n:12,mins:15,src:()=>BANK.a3,tips:["Write rules as symbols: not both F and G; I → J","Test each option against every rule","Series: check differences, then ratios, then squares and cubes, then alternating patterns","Letter series: convert to numbers A = 1 … Z = 26"]}),
+D("2026-12-06",{id:"d10",cls:"q",kind:"Quantitative",title:"Geometry and data interpretation",n:15,mins:18,src:()=>genQuant(QS.geo,15),tips:["Triples: 3-4-5, 5-12-13, 8-15-17, 7-24-25","Interior angle sum = (n − 2) × 180°; exterior angles total 360°","Circle: C = 2πr, A = πr²","Cube: surface 6a², volume a³","Data: write the numbers down before calculating"]}),
+D("2026-12-07",{id:"m1",cls:"m",kind:"Full mock",title:"Timed mock 1: 40 questions",n:40,mins:48,mock:true,src:c=>hatMock(c,[...BANK.vm1,...BANK.vx1],[...BANK.am1,...BANK.ax1]),tips:["40 questions in 48 minutes, the real HAT pace of 72 seconds each",`Weighted for your category: ${mv} verbal, ${ma} analytical, ${mq} quantitative`,"No negative marking: never leave a question blank","Skip anything over 90 seconds and come back to it","Auto-submits when time runs out"]}),
+D("2026-12-08",{id:"d12",cls:"v",kind:"Verbal",title:"Verbal mixed review",n:12,mins:12,src:()=>BANK.v4,tips:["Before starting, reread the explanations for every verbal mistake so far","Check your weakest verbal topic in the panel on the main page"]}),
+D("2026-12-09",{id:"d13",cls:"a",kind:"Analytical",title:"Analytical mixed review",n:12,mins:15,src:()=>BANK.a4,tips:["Clock: the hour hand moves 30° per hour plus 0.5° per minute","Calendar: count the extra days after removing full weeks","Position from right = total − position from left + 1"]}),
+D("2026-12-10",{id:"m2",cls:"m",kind:"Full mock",title:"Timed mock 2: 40 questions",n:40,mins:48,mock:true,src:c=>hatMock(c,[...BANK.vm2,...BANK.vx2],[...BANK.am2,...BANK.ax2]),tips:["Same format as mock 1; aim to beat that score",`Weighted for your category: ${mv} verbal, ${ma} analytical, ${mq} quantitative`,"Check the time at question 20 (24 minutes)","Auto-submits when time runs out"]}),
+D("2026-12-11",{id:"d15",cls:"q",kind:"Quantitative",title:"Quantitative speed drill",n:20,mins:20,src:()=>genQuant(QS.all,20),tips:["20 questions, about one minute each","The numbers change every attempt, so retake as often as you like","Estimate first: eliminate options that are clearly too big or too small"]}),
+D("2026-12-12",{id:"d16",cls:"m",kind:"Warm-up",title:"Light warm-up and rest",n:10,mins:12,src:()=>genQuant(QS.all,10),tips:["One short drill only, then rest","Pack your roll number slip, original CNIC and a blue or black pen","Sleep early and reach the centre well before the reporting time"]})]}};
+let P={};try{P=JSON.parse(localStorage.getItem(CFG.key)||"{}")}catch(e){P={}}
+const save=()=>{try{localStorage.setItem(CFG.key,JSON.stringify(P))}catch(e){}};
+let CAT=CFG.cats?((CFG.cats.find(c=>c.id===P._cat)||CFG.cats[0]).id):null;
+const pk=id=>CAT?CAT+":"+id:id;
+const app=document.getElementById("app"),L="ABCD";let cur=null,timer=null;
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const todayISO=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const daysLeft=()=>Math.max(0,Math.round((new Date(CFG.exam+"T00:00:00")-new Date(todayISO()+"T00:00:00"))/864e5));
+const grade=p=>p>=80?"ok":p>=60?"mid":"bad";
+const gcol=p=>p>=80?"var(--ok)":p>=60?"var(--mid)":"var(--bad)";
+const sessions=()=>CFG.sessions(CAT);
+function build(s){
+return s.src(CAT).map(x=>{
+const it=Array.isArray(x)?{t:x[0],q:x[1],o:x[2],exp:x[3],p:x[4]}:x;
+const order=shuffle([0,1,2,3]);
+return {t:it.t,q:it.q,o:order.map(i=>it.o[i]),a:order.indexOf(0),exp:it.exp,p:it.p||null};
+});
+}
+function stats(){
+const t={},sec={};CFG.sections(CAT).forEach(x=>sec[x.name]={c:0,n:0});
+sessions().forEach(s=>{const r=P[pk(s.id)];if(!r||!r.qs)return;r.qs.forEach((q,i)=>{const ok=r.ans[i]===q.a?1:0;
+t[q.t]=t[q.t]||{c:0,n:0};t[q.t].c+=ok;t[q.t].n++;const sc=sec[SECT[q.t]];if(sc){sc.c+=ok;sc.n++}})});
+return {topics:Object.entries(t).map(([k,v])=>({k,p:Math.round(v.c/v.n*100)})).sort((a,b)=>a.p-b.p),sec};
+}
+function bar(label,p,col){return `<div class="bar-row"><span>${label}</span><div class="bar"><i style="width:${p??0}%;background:${col}"></i></div><span class="mono">${p==null?"—":p+"%"}</span></div>`}
+function home(){
+clearInterval(timer);
+const SS=sessions(),done=SS.filter(s=>P[pk(s.id)]).length,sc=SS.map(s=>P[pk(s.id)]).filter(r=>r&&r.best!=null).map(r=>r.best);
+const avg=sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length)+"%":"—",td=todayISO(),st=stats();
+let h=`<div class="eyebrow">${esc(CFG.eyebrow(CAT))}</div><h1>${esc(CFG.h1)}</h1><p class="muted lead">${esc(CFG.lead(CAT))}</p>`;
+if(CFG.cats)h+=`<div class="catrow"><label for="cat">${esc(CFG.catLabel)}</label><select id="cat">${CFG.cats.map(c=>`<option value="${c.id}"${c.id===CAT?" selected":""}>${esc(c.label)}</option>`).join("")}</select></div>`;
+h+=`<div class="stats"><div class="stat"><b>${daysLeft()}</b><span>days to the test</span></div><div class="stat"><b>${done}/${SS.length}</b><span>sessions done</span></div><div class="stat"><b>${avg}</b><span>average best score</span></div></div>
+<div class="sec">Section accuracy</div><div class="panel">`;
+CFG.sections(CAT).forEach(x=>{const v=st.sec[x.name];h+=bar(`<span class="tag" style="background:${x.color}"></span>${esc(x.name)} <span class="muted">· ${esc(x.w)}</span>`,v&&v.n?Math.round(v.c/v.n*100):null,x.color)});
+h+=`</div><div class="sec">Schedule</div>`;
+SS.forEach(s=>{const r=P[pk(s.id)],now=s.iso===td;
+const chip=r?(r.best!=null?`<span class="chip ${grade(r.best)}">best ${r.best}% · ${r.tries} attempt${r.tries>1?"s":""}</span>`:`<span class="chip ok">done · ${r.tries} time${r.tries>1?"s":""}</span>`):`<span class="chip">not started</span>`;
+h+=`<div class="session ${s.cls} ${now?"today":""}"><div class="s-top"><div class="s-date"><small>${s.day} ${s.mon}</small><b>${s.num}</b></div>
+<div class="s-main"><div class="s-kind">${esc(s.kind)}</div><h3>${esc(s.title)}</h3><div class="chips"><span class="chip">${s.essay?"2 essays":s.n+" questions"}</span><span class="chip">${s.mins} min</span>${now?'<span class="chip now">today</span>':""}${chip}</div></div></div>
+<details><summary>${s.mock?"Mock rules":"Read before you start"}</summary><ul class="tips">${s.tips.map(t=>"<li>"+esc(t)+"</li>").join("")}</ul></details>
+<div class="s-actions"><button class="primary" data-start="${s.id}">${s.essay?(r?"Write again":"Start writing"):(r?"Retake":"Start")}</button>${r&&r.qs?`<button data-review="${s.id}">Review last attempt</button>`:""}</div></div>`});
+h+=`<div class="sec">Topics, weakest first</div><div class="panel">`;
+if(!st.topics.length)h+=`<div class="muted" style="font-size:13.5px">Accuracy for each topic appears here after your first session. Retake anything under 60% before the mocks.</div>`;
+st.topics.forEach(x=>h+=bar(esc(x.k),x.p,gcol(x.p)));
+h+=`</div><div class="sec">Test-day rules</div><div class="panel"><ul class="rules">${CFG.rules(CAT).map(t=>"<li>"+esc(t)+"</li>").join("")}</ul></div>
+<p class="muted" style="font-size:12.5px;margin-top:20px">Scores are saved in this browser only.${CFG.cats?" Each category keeps its own progress.":""}</p>`;
+app.innerHTML=h;window.scrollTo(0,0);
+const sel=document.getElementById("cat");if(sel)sel.onchange=()=>{CAT=sel.value;P._cat=CAT;save();home()};
+app.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>start(b.dataset.start));
+app.querySelectorAll("[data-review]").forEach(b=>b.onclick=()=>{const s=SS.find(x=>x.id===b.dataset.review),r=P[pk(s.id)];review(s,r.qs,r.ans)});
+}
+function qHTML(s,qs,i,reviewAns){
+const q=qs[i];let h="";
+if(q.p&&(i===0||qs[i-1].p!==q.p))h+=`<div class="passage ${s.cls}"><b>${q.t==="Reading"?"Read the passage":"Use this information"}</b><p style="margin:6px 0 0">${esc(PS[q.p])}</p></div>`;
+h+=`<div class="qc"><div class="q-head"><span>Q${i+1} of ${qs.length}</span><span>${esc(SECT[q.t]===q.t?q.t:SECT[q.t]+" · "+q.t)}</span></div><div class="q-text">${esc(q.q)}</div>`;
+q.o.forEach((o,j)=>{let c="";if(reviewAns!==undefined){c=j===q.a?"right":j===reviewAns?"wrong":""}
+h+=`<div class="opt ${c}" ${reviewAns===undefined?`tabindex="0" data-q="${i}" data-o="${j}"`:'style="cursor:default"'}><span class="k">${L[j]}</span><span>${esc(o)}</span></div>`});
+if(reviewAns!==undefined)h+=`<div class="exp"><b>Answer ${L[q.a]}.</b> ${esc(q.exp)}</div>`;
+return h+`</div>`;
+}
+function tbar(s,btn){return `<button id="back">← Schedule</button><div class="tbar"><div class="title">${esc(s.title)}<div class="muted mono" id="cnt" style="font-size:12px"></div></div>
+<div style="display:flex;gap:10px;align-items:center"><span class="timer" id="tm"></span><button class="primary" id="sub">${btn}</button></div></div>`}
+function start(id){
+const s=sessions().find(x=>x.id===id);
+if(s.essay)return essay(s);
+const qs=build(s);
+cur={s,qs,ans:new Array(qs.length).fill(null),end:Date.now()+s.mins*60000};
+let h=tbar(s,"Submit");
+qs.forEach((_,i)=>h+=qHTML(s,qs,i));
+app.innerHTML=h;window.scrollTo(0,0);
+document.getElementById("back").onclick=home;document.getElementById("sub").onclick=submit;
+app.querySelectorAll(".opt").forEach(o=>{const pick1=()=>{cur.ans[+o.dataset.q]=+o.dataset.o;
+o.parentElement.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));o.classList.add("sel");count()};
+o.onclick=pick1;o.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick1()}}});
+count();tick();timer=setInterval(tick,1000);
+}
+function essay(s){
+const r=P[pk(s.id)]||{};
+cur={s,end:Date.now()+s.mins*60000,essay:true};
+let h=tbar(s,"Finish");
+h+=`<div class="qc"><div class="q-text">Choose one topic from each list. Plan for 3–4 minutes before you write.</div>`;
+s.prompts.forEach(g=>{h+=`<p class="muted" style="margin:12px 0 4px">${esc(g.h)}</p><ul class="tips">${g.items.map(t=>"<li>"+esc(t)+"</li>").join("")}</ul>`});
+h+=`</div><div class="qc"><label for="essay" class="q-text" style="display:block;margin-bottom:8px">Write both essays here. The text is kept only in this browser.</label><textarea id="essay" class="essay-box">${esc(r.text||"")}</textarea></div>`;
+app.innerHTML=h;window.scrollTo(0,0);
+const ta=document.getElementById("essay");
+const wc=()=>{const n=(ta.value.trim().match(/\S+/g)||[]).length;document.getElementById("cnt").textContent=n+" words"};
+ta.oninput=()=>{wc();P[pk(s.id)+"_draft"]=ta.value;save()};
+if(!r.text&&P[pk(s.id)+"_draft"])ta.value=P[pk(s.id)+"_draft"];
+wc();
+document.getElementById("back").onclick=home;
+document.getElementById("sub").onclick=()=>{clearInterval(timer);const old=P[pk(s.id)]||{tries:0};P[pk(s.id)]={best:null,tries:(old.tries||0)+1,text:ta.value};delete P[pk(s.id)+"_draft"];save();home()};
+tick();timer=setInterval(tick,1000);
+}
+function count(){const n=cur.ans.filter(a=>a!==null).length;document.getElementById("cnt").textContent=n+" / "+cur.ans.length+" answered"}
+function tick(){
+const el=document.getElementById("tm");if(!el){clearInterval(timer);return}
+const left=Math.max(0,cur.end-Date.now());
+el.textContent=String(Math.floor(left/60000)).padStart(2,"0")+":"+String(Math.floor(left%60000/1000)).padStart(2,"0");
+el.classList.toggle("low",left<120000);
+if(left<=0){clearInterval(timer);if(cur.s.mock)submit()}
+}
+function submit(){
+clearInterval(timer);const s=cur.s;let c=0;cur.qs.forEach((q,i)=>{if(cur.ans[i]===q.a)c++});
+const pct=Math.round(c/cur.qs.length*100),r=P[pk(s.id)]||{best:0,tries:0};
+P[pk(s.id)]={best:Math.max(r.best||0,pct),tries:(r.tries||0)+1,last:pct,qs:cur.qs,ans:cur.ans};save();
+review(s,cur.qs,cur.ans);
+}
+function review(s,qs,ans){
+let c=0;const sec={};
+qs.forEach((q,i)=>{const k=SECT[q.t];sec[k]=sec[k]||{c:0,n:0};sec[k].n++;if(ans[i]===q.a){c++;sec[k].c++}});
+const pct=Math.round(c/qs.length*100);
+const msg=pct>=80?"Strong. Keep this level.":pct>=60?"Above the pass mark. Study the misses below.":pct>=50?"Just at the pass mark. Review every explanation, then retake.":"Below 50%. Reread the tips for this session and retake it.";
+let h=`<button id="back">← Schedule</button><div class="result"><div class="muted">${esc(s.title)}</div><div class="big" style="color:${gcol(pct)}">${c}/${qs.length}</div><div class="mono muted">${pct}%</div><p style="margin:0">${msg}</p>`;
+if(Object.keys(sec).length>1){h+=`<div class="panel">`;Object.entries(sec).forEach(([k,v])=>{const p=Math.round(v.c/v.n*100);h+=bar(`${esc(k)} <span class="muted mono">${v.c}/${v.n}</span>`,p,gcol(p))});h+=`</div>`}
+h+=`<div style="display:flex;gap:8px;justify-content:center"><button id="again">Retake</button><button class="primary" id="home2">Back to schedule</button></div></div>`;
+qs.forEach((_,i)=>h+=qHTML(s,qs,i,ans[i]));
+app.innerHTML=h;window.scrollTo(0,0);
+document.getElementById("back").onclick=home;document.getElementById("home2").onclick=home;document.getElementById("again").onclick=()=>start(s.id);
+}
+home();
+</script>
+</body>
+</html>

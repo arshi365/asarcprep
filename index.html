@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Free HAT, USAT and Law-GAT practice for December 2026: daily MCQ sessions, worked explanations and timed mock tests. No sign-up.">
+<meta property="og:title" content="HEC Prep 2026: Free HAT, USAT and Law-GAT practice">
+<meta property="og:description" content="Free HAT, USAT and Law-GAT practice for December 2026: daily MCQ sessions, worked explanations and timed mock tests. No sign-up.">
+<meta name="theme-color" content="#1B264F">
+<title>HEC Prep 2026: Free HAT, USAT &amp; Law-GAT Practice</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #F5F3F6;
+  --surface: #FFFFFF;
+  --surface-2: #FAF9FB;
+  --navy: #1B264F;
+  --navy-2: #24315F;
+  --ink: #3A4466;
+  --muted: #6B7390;
+  --line: #E3E0E8;
+  --green: #2F5D50;
+  --green-2: #3E7A68;
+  --green-soft: #E6EFEB;
+  --mint: #34A77F;
+  --amber: #D9922E;
+  --violet: #6366F1;
+  --on-navy: #E8EBF5;
+  --on-navy-muted: #A9B1CC;
+  --head: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --wrap: 1120px;
+  --gutter-l: max(20px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(20px, env(safe-area-inset-right, 0px));
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--navy); }
+a { color: inherit; }
+img, svg { max-width: 100%; }
+h1, h2, h3 { font-family: var(--head); color: var(--navy); margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+.skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--navy); color: #fff; padding: 8px 14px; border-radius: 8px; }
+.skip:focus { left: 12px; }
+:focus-visible { outline: 2px solid var(--green-2); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- Ticker ---------- */
+.ticker { background: var(--navy); color: var(--on-navy); font-size: 13px; }
+.ticker .wrap { display: flex; align-items: center; gap: 14px; height: 38px; }
+.ticker .label { font-weight: 600; color: #fff; white-space: nowrap; flex: none; }
+.ticker .track { position: relative; flex: 1; min-width: 0; overflow: hidden; }
+.ticker .track::before, .ticker .track::after { content: ""; position: absolute; top: 0; bottom: 0; width: 28px; z-index: 1; pointer-events: none; }
+.ticker .track::before { left: 0; background: linear-gradient(90deg, var(--navy), transparent); }
+.ticker .track::after { right: 0; background: linear-gradient(-90deg, var(--navy), transparent); }
+.ticker .rail { display: flex; gap: 48px; width: max-content; animation: tick 38s linear infinite; }
+.ticker.paused .rail { animation-play-state: paused; }
+.ticker .item { white-space: nowrap; }
+.ticker .item b { font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 12px; color: #fff; margin-right: 6px; }
+.ticker button { flex: none; font: inherit; font-size: 12px; color: var(--on-navy); background: transparent; border: 1px solid rgba(255,255,255,.28); border-radius: 99px; padding: 3px 12px; cursor: pointer; }
+.ticker button:hover { background: rgba(255,255,255,.08); }
+@keyframes tick { to { transform: translateX(-50%); } }
+
+/* ---------- Header ---------- */
+.site-head { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(245, 243, 246, .86); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
+.site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); }
+.brand svg { width: 36px; height: 36px; flex: none; }
+.brand b { font-family: var(--head); font-weight: 800; font-size: 18px; letter-spacing: -.01em; line-height: 1; }
+.brand small { display: block; font-size: 10px; font-weight: 600; letter-spacing: .14em; color: var(--green-2); text-transform: uppercase; margin-top: 3px; }
+.nav { display: flex; align-items: center; gap: 28px; }
+.nav a { text-decoration: none; font-size: 15px; color: var(--ink); }
+.nav a:hover { color: var(--navy); }
+.nav a.btn-primary, .nav a.btn-primary:hover { color: #fff; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--body); font-weight: 600; font-size: 15px; text-decoration: none; border-radius: 10px; padding: 12px 20px; border: 1px solid transparent; cursor: pointer; transition: background .2s, transform .2s, box-shadow .2s, border-color .2s; white-space: nowrap; }
+.btn-primary { background: var(--green); color: #fff; box-shadow: 0 8px 20px -10px rgba(47, 93, 80, .7); }
+.btn-primary:hover { background: #264C42; transform: translateY(-1px); }
+.btn-ghost { background: var(--surface); color: var(--navy); border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--navy); }
+.btn svg { width: 16px; height: 16px; }
+.menu-btn { display: none; background: none; border: 1px solid var(--line); border-radius: 10px; width: 42px; height: 42px; cursor: pointer; color: var(--navy); }
+.menu-btn svg { width: 20px; height: 20px; }
+@media (max-width: 900px) {
+  .nav { display: none; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--surface); border-bottom: 1px solid var(--line); padding: 8px var(--gutter-r) 16px var(--gutter-l); }
+  .nav.open { display: flex; }
+  .nav a { padding: 12px 4px; border-bottom: 1px solid var(--line); }
+  .nav .btn { margin-top: 12px; border-bottom: 0; }
+  .menu-btn { display: grid; place-items: center; }
+}
+
+/* ---------- Hero ---------- */
+.hero { padding-block: 72px 64px; }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+.tagpill { display: inline-block; font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); border: 1px solid var(--line); background: var(--surface-2); border-radius: 99px; padding: 6px 14px; }
+.hero h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.04; font-weight: 800; margin: 22px 0 22px; }
+.hero h1 em { font-style: italic; color: var(--green-2); }
+.hero p.lead { font-size: 18.5px; line-height: 1.6; max-width: 34em; margin: 0 0 30px; color: var(--ink); }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.checknote { display: flex; align-items: center; gap: 8px; margin-top: 20px; font-size: 14px; color: var(--muted); }
+.checknote svg { width: 18px; height: 18px; color: var(--green-2); flex: none; }
+.hero-art { position: relative; min-width: 0; }
+.art-card { position: relative; border-radius: 22px; border: 1px solid var(--line); background: radial-gradient(circle at 1px 1px, #D9D5E0 1px, transparent 0) 0 0 / 18px 18px, #ECEAF0; box-shadow: 14px 14px 0 -1px #E2DFE7, 14px 14px 0 0 var(--line); overflow: hidden; }
+.art-card svg { display: block; width: 100%; height: auto; }
+.float-chip { position: absolute; display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; box-shadow: 0 16px 34px -18px rgba(27, 38, 79, .35); font-size: 13px; color: var(--ink); }
+.float-chip b { font-family: var(--head); color: var(--navy); font-size: 20px; font-weight: 800; line-height: 1; }
+.float-chip .dot { width: 10px; height: 10px; border-radius: 99px; background: var(--mint); box-shadow: 0 0 0 4px rgba(52,167,127,.18); flex: none; }
+.chip-a { left: -18px; bottom: 40px; }
+.chip-b { right: -10px; top: 26px; }
+.chip-b svg { width: 18px; height: 18px; color: var(--green-2); }
+.bubble { transform-box: fill-box; transform-origin: center; }
+.hero-art .fillin { opacity: 0; animation: fillin .4s ease forwards; animation-delay: calc(var(--i) * 120ms + 400ms); }
+@keyframes fillin { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
+.contour { stroke-dasharray: 6 10; animation: drift 14s linear infinite; }
+@keyframes drift { to { stroke-dashoffset: -320; } }
+.sweep { transform-origin: 418px 104px; animation: sweep 6s linear infinite; }
+@keyframes sweep { to { transform: rotate(360deg); } }
+
+/* ---------- Audience strip ---------- */
+.strip { border-block: 1px solid var(--line); padding-block: 28px; }
+.strip p { text-align: center; margin: 0 0 14px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.strip ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 44px; }
+.strip li { font-family: var(--head); font-weight: 700; font-size: 17px; letter-spacing: .04em; text-transform: uppercase; color: #59617F; }
+
+/* ---------- Section heads ---------- */
+section { scroll-margin-top: 76px; }
+.sec { padding-block: 96px; }
+.eyebrow { font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--green-2); margin: 0 0 12px; }
+.sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 44px; flex-wrap: wrap; }
+.sec-head h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.12; font-weight: 800; max-width: 22ch; }
+.sec-head p { margin: 14px 0 0; max-width: 40em; font-size: 17px; }
+.textlink { font-weight: 600; color: var(--navy); text-underline-offset: 4px; white-space: nowrap; }
+
+/* ---------- Test cards ---------- */
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.tcard { display: flex; flex-direction: column; background: var(--surface-2); border: 1px solid var(--line); border-radius: 18px; padding: 24px; text-decoration: none; color: var(--ink); transition: transform .25s, box-shadow .25s, border-color .25s; min-width: 0; }
+.tcard:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -26px rgba(27,38,79,.45); border-color: #CFCADA; }
+.tcard .top { display: flex; justify-content: space-between; align-items: center; }
+.tcard .num { font-family: var(--head); font-weight: 600; color: var(--green-2); font-size: 15px; }
+.tcard .top svg { width: 22px; height: 22px; color: var(--green-2); }
+.tcard .rule { width: 26px; height: 2px; background: var(--green-2); margin: 12px 0 22px; }
+.tcard h3 { font-size: 21px; font-weight: 800; margin-bottom: 4px; }
+.tcard .date { font-size: 13px; font-weight: 600; color: var(--green-2); margin-bottom: 12px; }
+.tcard p { margin: 0 0 16px; font-size: 15px; line-height: 1.55; }
+.tcard .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+.tcard .tags span { font-size: 11.5px; font-weight: 600; color: var(--navy); background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 2px 9px; }
+.tcard .go { margin-top: auto; font-weight: 600; color: var(--navy); display: inline-flex; align-items: center; gap: 6px; }
+.tcard .go svg { width: 16px; height: 16px; transition: transform .2s; }
+.tcard:hover .go svg { transform: translateX(3px); }
+
+/* ---------- Stats band ---------- */
+.band { position: relative; background: var(--navy); color: var(--on-navy); overflow: hidden; }
+.band .waves { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .5; }
+.band .wrap { position: relative; padding-block: 80px 64px; }
+.band .eyebrow { color: #8FD0B6; }
+.band h2 { color: #fff; font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; max-width: 24ch; margin-bottom: 44px; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.stat { padding: 4px 24px 4px 24px; border-left: 1px solid rgba(255,255,255,.22); min-width: 0; }
+.stat b { display: block; font-family: var(--head); font-size: clamp(40px, 5vw, 58px); font-weight: 800; color: #fff; line-height: 1; letter-spacing: -.03em; }
+.stat span { display: block; margin-top: 12px; font-size: 14.5px; color: var(--on-navy-muted); }
+.band .fine { margin: 40px 0 0; font-size: 13px; color: var(--on-navy-muted); }
+
+/* ---------- Scrollytelling (native page scroll) ---------- */
+.story { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; }
+.story-steps { min-width: 0; }
+.sstep { min-height: 78vh; display: flex; align-items: center; }
+.sstep:first-child { min-height: 60vh; align-items: flex-start; padding-top: 12vh; }
+.sstep:last-child { min-height: 70vh; }
+.scard { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 30px 28px; opacity: .35; transform: translateY(18px); transition: opacity .5s, transform .55s cubic-bezier(.2,.7,.2,1), box-shadow .5s, border-color .5s; }
+.sstep.is-active .scard { opacity: 1; transform: none; border-color: #BFD8CD; box-shadow: 0 22px 44px -28px rgba(27,38,79,.45); }
+.scard .k { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--green-2); }
+.scard .k i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--green-soft); }
+.scard .k svg { width: 18px; height: 18px; }
+.scard h3 { font-size: 24px; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
+.scard p { margin: 0; font-size: 16px; }
+.story-stage { position: sticky; top: 96px; height: min(580px, calc(100vh - 128px)); align-self: start; border-radius: 22px; border: 1px solid var(--line); background: radial-gradient(circle at 1px 1px, #DAD6E1 1px, transparent 0) 0 0 / 20px 20px, #EFEDF2; overflow: hidden; }
+.sprog { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--line); z-index: 3; }
+.sprog span { display: block; height: 100%; background: var(--green-2); transform-origin: left; transform: scaleX(0); transition: transform .12s linear; }
+.shead { position: absolute; top: 3px; left: 0; right: 0; height: 40px; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; font-size: 12.5px; color: var(--muted); z-index: 2; }
+.shead b { font-family: var(--mono); color: var(--navy); margin-right: 8px; }
+.sdots { display: flex; gap: 4px; }
+.sdots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.sdots button::before { content: ""; width: 8px; height: 8px; border-radius: 99px; background: #C9C4D3; transition: width .3s, background .3s; }
+.sdots button[aria-current="true"]::before { width: 18px; background: var(--green-2); }
+.spanels { position: absolute; inset: 44px 0 0 0; }
+.spanel { position: absolute; inset: 0; margin: 0; opacity: 0; transform: translateY(14px) scale(.985); transition: opacity .55s, transform .65s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
+.spanel.is-active { opacity: 1; transform: none; pointer-events: auto; }
+.viz { position: absolute; left: 50%; top: 50%; width: 380px; transform: translate(-50%, -50%) scale(var(--s, 1)); }
+.vcard { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; box-shadow: 0 1px 2px rgba(27,38,79,.05), 0 22px 44px -26px rgba(27,38,79,.4); }
+.vrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.kick { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.pill { font-size: 12px; font-weight: 650; color: var(--green); background: var(--green-soft); border-radius: 99px; padding: 4px 10px; white-space: nowrap; }
+/* panel 1 */
+.cd { display: flex; align-items: center; gap: 20px; }
+.ring { position: relative; width: 140px; height: 140px; flex: none; }
+.ring svg { display: block; }
+.ring-bg { fill: none; stroke: #EEEBF2; stroke-width: 10; }
+.ring-fg { fill: none; stroke: var(--green-2); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 389.56; stroke-dashoffset: 389.56; transition: stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1) .15s; }
+.spanel.is-active .ring-fg { stroke-dashoffset: var(--off, 389.56); }
+.ring-text { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.ring-text strong { font-family: var(--head); font-size: 44px; line-height: 1; font-weight: 800; color: var(--navy); }
+.ring-text span { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.cd-date { font-family: var(--head); font-size: 20px; font-weight: 800; color: var(--navy); line-height: 1.2; margin: 6px 0 12px; }
+.hms { display: flex; gap: 6px; }
+.hms div { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; text-align: center; min-width: 50px; }
+.hms b { display: block; font-family: var(--mono); font-size: 17px; color: var(--navy); }
+.hms span { font-size: 10.5px; color: var(--muted); }
+.elig { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 12px 14px; background: var(--green-soft); border-radius: 12px; }
+.elig svg { width: 30px; height: 30px; flex: none; }
+.elig b { font-size: 12.5px; color: var(--green); }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.chips span { font-size: 11.5px; font-weight: 600; color: var(--navy); background: var(--surface); border-radius: 99px; padding: 2px 8px; }
+/* panel 2 */
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 16px 0 18px; }
+.pillar { text-align: center; }
+.ptrack { position: relative; height: 96px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }
+.ptrack i { position: absolute; left: 0; right: 0; bottom: 0; height: var(--h); background: var(--c); transform: scaleY(0); transform-origin: bottom; transition: transform .8s cubic-bezier(.2,.7,.2,1) var(--d); }
+.spanel.is-active .ptrack i { transform: scaleY(1); }
+.pillar b { display: block; margin-top: 8px; font-family: var(--head); font-size: 18px; font-weight: 800; color: var(--navy); }
+.pillar span { font-size: 12px; color: var(--muted); }
+.cells { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.cells li { position: relative; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); display: grid; place-items: center; font: 700 11px var(--mono); color: var(--muted); overflow: hidden; }
+.cells li::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 4px; height: 3px; border-radius: 3px; background: var(--c); transform: scaleX(0); transition: transform .4s ease calc(var(--i) * 45ms + .4s); }
+.spanel.is-active .cells li::after { transform: scaleX(1); }
+.cells li.today { border-color: var(--navy); color: var(--navy); }
+.legend { display: flex; gap: 10px; font-size: 11px; color: var(--muted); }
+.legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: var(--c); margin-right: 4px; }
+/* panel 3 */
+.q-meta { display: flex; justify-content: space-between; margin-bottom: 10px; }
+.tag { font-size: 11px; font-weight: 700; color: var(--green); background: var(--green-soft); padding: 3px 8px; border-radius: 6px; }
+.q-meta span:last-child { font: 12px var(--mono); color: var(--muted); }
+.q-text { margin: 0 0 12px; font-size: 16px; font-weight: 650; line-height: 1.4; color: var(--navy); }
+.q-text em { white-space: nowrap; font-style: normal; font-family: var(--mono); background: #F0EEF3; padding: 1px 5px; border-radius: 5px; }
+.opts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.opt { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; transition: background .35s .35s, border-color .35s .35s; }
+.opt .key { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: #F0EEF3; font-size: 11.5px; font-weight: 700; flex: none; transition: background .35s .35s, color .35s .35s; }
+.opt .tick { margin-left: auto; width: 18px; height: 18px; color: var(--green-2); transform: scale(0); transition: transform .35s cubic-bezier(.3,1.6,.5,1) .55s; }
+.spanel.is-active .opt.pick { background: var(--green-soft); border-color: var(--green-2); }
+.spanel.is-active .opt.pick .key { background: var(--green-2); color: #fff; }
+.spanel.is-active .opt.pick .tick { transform: scale(1); }
+.sol { margin-top: 12px; clip-path: inset(0 0 100% 0 round 10px); transition: clip-path .7s cubic-bezier(.2,.7,.2,1) .75s; }
+.spanel.is-active .sol { clip-path: inset(0 0 0 0 round 10px); }
+.sol-box { border: 1px solid var(--line); border-left: 3px solid var(--green-2); border-radius: 10px; background: var(--surface-2); padding: 10px 12px; }
+.sol-head { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--green); margin-bottom: 6px; }
+.sol-head svg { width: 15px; height: 15px; }
+.sol-step { display: flex; gap: 8px; font-size: 13.5px; line-height: 1.5; opacity: 0; transform: translateX(-6px); transition: opacity .4s, transform .4s; }
+.sol-step b { font: 11px var(--mono); color: var(--muted); padding-top: 3px; }
+.sol-step code { font-family: var(--mono); font-size: 13px; color: var(--navy); }
+.spanel.is-active .sol-step { opacity: 1; transform: none; }
+.spanel.is-active .sol-step:nth-child(2) { transition-delay: 1.05s; }
+.spanel.is-active .sol-step:nth-child(3) { transition-delay: 1.35s; }
+.spanel.is-active .sol-step:nth-child(4) { transition-delay: 1.65s; }
+/* panel 4 */
+.mk-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.mk-title { display: block; font-family: var(--head); font-size: 17px; color: var(--navy); margin-top: 3px; }
+.clock { display: flex; align-items: center; gap: 7px; background: var(--navy); color: #fff; border-radius: 12px; padding: 8px 12px; }
+.clock svg { width: 18px; height: 18px; color: #8FD0B6; }
+.clock span { font: 700 20px var(--mono); }
+.mk-bar { height: 6px; border-radius: 6px; background: #F0EEF3; margin: 14px 0 6px; overflow: hidden; }
+.mk-bar span { display: block; height: 100%; background: var(--green-2); transform-origin: left; transition: transform 1s linear; }
+.mk-sub { font-size: 11.5px; color: var(--muted); }
+.qgrid { list-style: none; margin: 12px 0 14px; padding: 0; display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; }
+.qgrid li { aspect-ratio: 1; border-radius: 4px; background: #F0EEF3; border: 1px solid var(--line); transition: background .3s calc(var(--i) * 25ms + .3s), border-color .3s calc(var(--i) * 25ms + .3s); }
+.spanel.is-active .qgrid li.done { background: var(--green-2); border-color: var(--green-2); }
+.spanel.is-active .qgrid li.flag { background: #F4D69A; border-color: var(--amber); }
+.qgrid li.now { outline: 2px solid var(--navy); outline-offset: 1px; }
+.scores { border-top: 1px solid var(--line); padding-top: 12px; }
+.saved { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--green); font-weight: 600; }
+.saved svg { width: 14px; height: 14px; }
+.srow { display: grid; grid-template-columns: 58px 1fr 48px; align-items: center; gap: 10px; margin-top: 10px; font-size: 13px; }
+.srow > span { font-weight: 600; }
+.srow b { text-align: right; font: 600 13px var(--mono); color: var(--navy); }
+.srow b.dim { color: #B0AFC0; }
+.sbar { height: 8px; border-radius: 8px; background: #F0EEF3; overflow: hidden; }
+.sbar i { display: block; height: 100%; width: var(--w); background: var(--green-2); transform: scaleX(0); transform-origin: left; transition: transform .9s cubic-bezier(.2,.7,.2,1) .6s; }
+.spanel.is-active .sbar i { transform: scaleX(1); }
+.note { margin: 10px 0 0; font-size: 11px; color: #9A99AD; }
+
+/* ---------- Plan steps ---------- */
+.steps3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.st { border-top: 2px solid var(--green); padding-top: 26px; min-width: 0; }
+.st .n { font-size: 14px; font-weight: 600; color: var(--muted); }
+.st h3 { font-size: 22px; font-weight: 800; margin: 8px 0 10px; }
+.st p { margin: 0; }
+
+/* ---------- Exam calendar ---------- */
+.cal { border: 1px solid var(--line); border-radius: 18px; background: var(--surface-2); overflow: hidden; }
+.cal-row { display: grid; grid-template-columns: 120px 1fr 150px auto; align-items: center; gap: 24px; padding: 22px 28px; border-top: 1px solid var(--line); }
+.cal-row:first-child { border-top: 0; }
+.cal-date { font-family: var(--head); color: var(--navy); line-height: 1.1; }
+.cal-date b { display: block; font-size: 34px; font-weight: 800; }
+.cal-date span { font-size: 13px; font-weight: 600; color: var(--green-2); text-transform: uppercase; letter-spacing: .08em; }
+.cal-name h3 { font-size: 20px; font-weight: 800; }
+.cal-name p { margin: 2px 0 0; font-size: 14.5px; color: var(--muted); }
+.cal-left { font-size: 14px; color: var(--muted); }
+.cal-left b { font-family: var(--head); font-size: 24px; color: var(--navy); font-weight: 800; margin-right: 4px; }
+.cal-note { font-size: 13.5px; color: var(--muted); margin: 14px 4px 0; }
+
+/* ---------- FAQ ---------- */
+.faq-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq details:first-child { border-top: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 2px; font-family: var(--head); font-weight: 700; font-size: 18px; color: var(--navy); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary svg { width: 20px; height: 20px; flex: none; color: var(--green-2); transition: transform .25s; }
+.faq details[open] summary svg { transform: rotate(45deg); }
+.faq details p { margin: 0 2px 22px; max-width: 60ch; }
+
+/* ---------- CTA band ---------- */
+.cta { padding-block: 24px 96px; }
+.cta-box { position: relative; overflow: hidden; border-radius: 24px; background: var(--green); color: #E3F0EA; padding: 56px; display: grid; grid-template-columns: 1.3fr auto; gap: 32px; align-items: center; }
+.cta-box svg.lines { position: absolute; right: -40px; top: -20px; width: 520px; height: auto; opacity: .22; pointer-events: none; }
+.cta-box h2 { color: #fff; font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; }
+.cta-box p { margin: 12px 0 0; max-width: 42ch; }
+.cta-box .cta-row { position: relative; }
+.btn-light { background: #fff; color: var(--green); }
+.btn-light:hover { transform: translateY(-1px); }
+.btn-outline-light { color: #fff; border-color: rgba(255,255,255,.45); background: transparent; }
+.btn-outline-light:hover { border-color: #fff; }
+
+/* ---------- Footer ---------- */
+.foot { background: var(--navy); color: var(--on-navy-muted); padding-block: 64px 28px; font-size: 14.5px; }
+.foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; }
+.foot .brand { color: #fff; }
+.foot .brand small { color: #8FD0B6; }
+.foot p { margin: 16px 0 0; max-width: 32ch; }
+.foot h4 { margin: 0 0 14px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #fff; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.foot a { text-decoration: none; }
+.foot a:hover { color: #fff; }
+.foot-bottom { margin-top: 48px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.14); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; }
+
+/* ---------- Reveal on scroll ---------- */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1020px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .stats { grid-template-columns: repeat(2, 1fr); row-gap: 36px; }
+}
+@media (max-width: 900px) {
+  .hero { padding-block: 48px 48px; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 48px; }
+  .hero-art { max-width: 560px; }
+  .story { grid-template-columns: 1fr; gap: 0; }
+  .story-stage { order: -1; top: 69px; height: 290px; z-index: 5; border-radius: 0 0 18px 18px; margin-left: calc(-1 * var(--gutter-l)); margin-right: calc(-1 * var(--gutter-r)); border-top: 0; }
+  .sstep, .sstep:last-child { min-height: 64vh; }
+  .sstep:first-child { min-height: 64vh; align-items: center; padding-top: 0; }
+  .shead .lbl { display: none; }
+  .story .q-meta, .story .opt:not(.pick), .story .mk-sub, .story .qgrid, .story .note, .story .legend { display: none; }
+  .story .opts { grid-template-columns: 1fr; }
+  .story .ptrack { height: 72px; }
+  .steps3 { grid-template-columns: 1fr; gap: 28px; }
+  .faq-grid { grid-template-columns: 1fr; gap: 24px; }
+  .cta-box { grid-template-columns: 1fr; padding: 36px 26px; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .cal-row { grid-template-columns: 90px 1fr; gap: 10px 18px; padding: 20px; }
+  .cal-left { grid-column: 2; }
+  .cal-row .btn { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .cards { grid-template-columns: 1fr; }
+  .stat { padding: 4px 14px; }
+  .chip-a { left: 8px; bottom: 12px; }
+  .chip-b { right: 8px; top: 12px; }
+  .sec { padding-block: 72px; }
+  .foot-grid { grid-template-columns: 1fr; }
+  .ticker .label { display: none; }
+  .brand small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+  .ticker .track { overflow-x: auto; }
+  .reveal, .scard, .spanel, .sstep.is-active .scard, .spanel.is-active { transform: none; }
+  .reveal { opacity: 1; }
+  .hero-art .fillin { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Ticker -->
+<div class="ticker" id="ticker">
+  <div class="wrap">
+    <span class="label">Exam watch</span>
+    <div class="track" aria-label="Announcements">
+      <div class="rail">
+        <span class="item"><b>HAT</b> Sunday 13 Dec 2026 · HAT-I, II, III, IV and General</span>
+        <span class="item"><b>USAT</b> Sunday 13 Dec 2026 · E, M, CS, GS, COM and A categories</span>
+        <span class="item"><b>Law-GAT</b> Sunday 20 Dec 2026 · 100 MCQs, 50% to pass</span>
+        <span class="item"><b>16-day plan</b> 27 Nov to 12 Dec: one session a day</span>
+        <span class="item"><b>Free</b> No sign-up, scores stay in your browser</span>
+        <span class="item" aria-hidden="true"><b>HAT</b> Sunday 13 Dec 2026 · HAT-I, II, III, IV and General</span>
+        <span class="item" aria-hidden="true"><b>USAT</b> Sunday 13 Dec 2026 · E, M, CS, GS, COM and A categories</span>
+        <span class="item" aria-hidden="true"><b>Law-GAT</b> Sunday 20 Dec 2026 · 100 MCQs, 50% to pass</span>
+        <span class="item" aria-hidden="true"><b>16-day plan</b> 27 Nov to 12 Dec: one session a day</span>
+        <span class="item" aria-hidden="true"><b>Free</b> No sign-up, scores stay in your browser</span>
+      </div>
+    </div>
+    <button type="button" id="tickBtn" aria-pressed="false">Pause</button>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="HEC Prep 2026, home">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="11" fill="#1B264F"/>
+        <circle cx="13" cy="14" r="4" fill="none" stroke="#A9B1CC" stroke-width="1.6"/>
+        <circle cx="27" cy="14" r="4" fill="none" stroke="#A9B1CC" stroke-width="1.6"/>
+        <circle cx="13" cy="27" r="4" fill="none" stroke="#A9B1CC" stroke-width="1.6"/>
+        <circle cx="27" cy="27" r="5.2" fill="#34A77F"/>
+        <path d="m24.6 27 1.7 1.7 3.2-3.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span><b>HEC Prep</b><small>2026 · Free practice</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#tests">Tests</a>
+      <a href="#how">How it works</a>
+      <a href="#plan">Plan</a>
+      <a href="#dates">Exam dates</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary" href="hat.html">Start practising</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tagpill">HAT · USAT · Law-GAT · built for 2026</span>
+      <h1>Walk into your HEC test knowing <em>every step.</em></h1>
+      <p class="lead">Daily MCQ sessions, worked explanations for every answer and timed mock tests at real exam pace. Pick your test, pick your category, and practise on any phone or laptop.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="hat.html">Start HAT practice
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#tests">See USAT &amp; Law-GAT</a>
+      </div>
+      <div class="checknote">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.3 2.4 2.4 4.6-4.9"/></svg>
+        Free, no sign-up. Your scores save in your own browser.
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="art-card">
+        <svg viewBox="0 0 520 440" role="img" aria-label="Line drawing of an MCQ answer sheet, a stopwatch and flowing lines">
+          <g fill="none" stroke="#2F5D50" stroke-width="1.2" opacity=".45">
+            <path class="contour" d="M-20 360 C 90 300, 170 420, 300 350 S 480 300, 560 340"/>
+            <path class="contour" d="M-20 380 C 90 320, 180 440, 310 370 S 480 320, 560 362"/>
+            <path class="contour" d="M-20 400 C 100 340, 190 458, 320 390 S 480 342, 560 384"/>
+            <path class="contour" d="M-20 420 C 110 360, 200 476, 330 410 S 480 364, 560 406"/>
+          </g>
+          <!-- back sheet -->
+          <g transform="translate(150 66) rotate(-7)">
+            <rect x="0" y="0" width="230" height="300" rx="12" fill="none" stroke="#1B264F" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="4 5"/>
+          </g>
+          <!-- front sheet -->
+          <g transform="translate(112 84) rotate(-3)">
+            <rect x="0" y="0" width="236" height="304" rx="12" fill="#FFFFFF" stroke="#1B264F" stroke-width="1.5"/>
+            <rect x="20" y="20" width="96" height="8" rx="4" fill="#1B264F"/>
+            <rect x="20" y="36" width="140" height="5" rx="2.5" fill="#C9C4D3"/>
+            <line x1="20" y1="56" x2="216" y2="56" stroke="#E3E0E8"/>
+            <g font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#6B7390">
+              <text x="22" y="78">1</text><text x="22" y="104">2</text><text x="22" y="130">3</text><text x="22" y="156">4</text><text x="22" y="182">5</text><text x="22" y="208">6</text><text x="22" y="234">7</text><text x="22" y="260">8</text>
+            </g>
+            <g fill="none" stroke="#1B264F" stroke-width="1.2">
+              <circle class="bubble" cx="56" cy="75" r="7"/><circle class="bubble" cx="90" cy="75" r="7"/><circle class="bubble" cx="124" cy="75" r="7"/><circle class="bubble" cx="158" cy="75" r="7"/>
+              <circle cx="56" cy="101" r="7"/><circle cx="90" cy="101" r="7"/><circle cx="124" cy="101" r="7"/><circle cx="158" cy="101" r="7"/>
+              <circle cx="56" cy="127" r="7"/><circle cx="90" cy="127" r="7"/><circle cx="124" cy="127" r="7"/><circle cx="158" cy="127" r="7"/>
+              <circle cx="56" cy="153" r="7"/><circle cx="90" cy="153" r="7"/><circle cx="124" cy="153" r="7"/><circle cx="158" cy="153" r="7"/>
+              <circle cx="56" cy="179" r="7"/><circle cx="90" cy="179" r="7"/><circle cx="124" cy="179" r="7"/><circle cx="158" cy="179" r="7"/>
+              <circle cx="56" cy="205" r="7"/><circle cx="90" cy="205" r="7"/><circle cx="124" cy="205" r="7"/><circle cx="158" cy="205" r="7"/>
+              <circle cx="56" cy="231" r="7"/><circle cx="90" cy="231" r="7"/><circle cx="124" cy="231" r="7"/><circle cx="158" cy="231" r="7"/>
+              <circle cx="56" cy="257" r="7"/><circle cx="90" cy="257" r="7"/><circle cx="124" cy="257" r="7"/><circle cx="158" cy="257" r="7"/>
+            </g>
+            <g fill="#3E7A68">
+              <circle class="bubble fillin" style="--i:0" cx="90" cy="75" r="5"/>
+              <circle class="bubble fillin" style="--i:1" cx="158" cy="101" r="5"/>
+              <circle class="bubble fillin" style="--i:2" cx="56" cy="127" r="5"/>
+              <circle class="bubble fillin" style="--i:3" cx="124" cy="153" r="5"/>
+              <circle class="bubble fillin" style="--i:4" cx="90" cy="179" r="5"/>
+              <circle class="bubble fillin" style="--i:5" cx="124" cy="205" r="5"/>
+              <circle class="bubble fillin" style="--i:6" cx="56" cy="231" r="5"/>
+            </g>
+            <circle cx="158" cy="257" r="10" fill="none" stroke="#D9922E" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <line x1="20" y1="280" x2="216" y2="280" stroke="#E3E0E8"/>
+            <text x="20" y="295" font-family="ui-monospace, Menlo, monospace" font-size="9" fill="#6B7390">7 / 40 answered</text>
+          </g>
+          <!-- stopwatch -->
+          <g>
+            <circle cx="418" cy="104" r="50" fill="#FFFFFF" stroke="#1B264F" stroke-width="1.5"/>
+            <rect x="410" y="42" width="16" height="10" rx="3" fill="none" stroke="#1B264F" stroke-width="1.5"/>
+            <circle cx="418" cy="104" r="38" fill="none" stroke="#E3E0E8" stroke-width="6"/>
+            <circle cx="418" cy="104" r="38" fill="none" stroke="#3E7A68" stroke-width="6" stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="70" transform="rotate(-90 418 104)"/>
+            <g class="sweep"><line x1="418" y1="104" x2="418" y2="74" stroke="#1B264F" stroke-width="2" stroke-linecap="round"/></g>
+            <circle cx="418" cy="104" r="3.5" fill="#1B264F"/>
+          </g>
+          <!-- pencil -->
+          <g transform="translate(330 300) rotate(-38)">
+            <rect x="0" y="0" width="120" height="14" rx="3" fill="#FFFFFF" stroke="#1B264F" stroke-width="1.4"/>
+            <rect x="96" y="0" width="16" height="14" fill="#E6EFEB" stroke="#1B264F" stroke-width="1.4"/>
+            <path d="M0 0 L-20 7 L0 14 Z" fill="#FFFFFF" stroke="#1B264F" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M-13 4.6 L-20 7 L-13 9.4 Z" fill="#1B264F"/>
+          </g>
+        </svg>
+      </div>
+      <div class="float-chip chip-a" aria-live="off">
+        <span class="dot" aria-hidden="true"></span>
+        <span><b id="heroDays">–</b> days<br>to HAT &amp; USAT</span>
+      </div>
+      <div class="float-chip chip-b">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg>
+        Worked solution for every MCQ
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Audience strip -->
+<div class="strip">
+  <div class="wrap">
+    <p>Built for students applying to</p>
+    <ul>
+      <li>MS</li><li>MPhil</li><li>PhD</li><li>HEC scholarships</li><li>Undergraduate (USAT)</li><li>LLB (Law-GAT)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Tests -->
+<section class="sec" id="tests">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Choose your test</p>
+        <h2>Four ways to get exam-ready this December</h2>
+      </div>
+      <a class="textlink" href="#dates">Exam dates →</a>
+    </div>
+    <div class="cards">
+      <a class="tcard reveal" href="hat.html">
+        <div class="top"><span class="num">01</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4-9-4Z"/><path d="M7 10v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/><path d="M21 8v6"/></svg></div>
+        <div class="rule"></div>
+        <h3>HAT</h3>
+        <div class="date">Sun 13 Dec 2026</div>
+        <p>For MS, MPhil and PhD admission. The mock tests follow the verbal, analytical and quantitative weights of the category you pick.</p>
+        <div class="tags"><span>HAT-I</span><span>HAT-II</span><span>HAT-III</span><span>HAT-IV</span><span>General</span></div>
+        <span class="go">Start HAT <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="tcard reveal" href="usat.html">
+        <div class="top"><span class="num">02</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2Z"/><path d="M4 17a2 2 0 0 1 2-2h12M9 7h6M9 10h4"/></svg></div>
+        <div class="rule"></div>
+        <h3>USAT</h3>
+        <div class="date">Sun 13 Dec 2026</div>
+        <p>Undergraduate admission. Verbal and quantitative practice plus subject MCQs for your intermediate group, and timed essay practice for Part II.</p>
+        <div class="tags"><span>E</span><span>M</span><span>CS</span><span>GS</span><span>COM</span><span>A</span></div>
+        <span class="go">Start USAT <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="tcard reveal" href="lawgat.html">
+        <div class="top"><span class="num">03</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7ZM19 7l-3 7a3 3 0 0 0 6 0l-3-7Z"/></svg></div>
+        <div class="rule"></div>
+        <h3>Law-GAT</h3>
+        <div class="date">Sun 20 Dec 2026</div>
+        <p>For law graduates. Six subjects from the Constitution to Evidence, two timed mocks and review days, with the relevant article or section on every answer.</p>
+        <div class="tags"><span>100 MCQs</span><span>50% to pass</span></div>
+        <span class="go">Start Law-GAT <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="tcard reveal" href="#how">
+        <div class="top"><span class="num">04</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></div>
+        <div class="rule"></div>
+        <h3>Timed mocks</h3>
+        <div class="date">In every test</div>
+        <p>Full-length mock tests that auto-submit when time runs out, then show your accuracy by section and topic so you know what to revise.</p>
+        <div class="tags"><span>Auto-submit</span><span>Section accuracy</span></div>
+        <span class="go">See how it works <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Stats band -->
+<section class="band" aria-labelledby="band-h">
+  <svg class="waves" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke="#8FA0D6" stroke-width="1" opacity=".55">
+      <path d="M600 -20 C 640 80, 560 160, 640 240 S 600 380, 700 460"/>
+      <path d="M620 -20 C 660 80, 580 160, 660 240 S 620 380, 720 460"/>
+      <path d="M640 -20 C 680 80, 600 160, 680 240 S 640 380, 740 460"/>
+      <path d="M660 -20 C 700 80, 620 160, 700 240 S 660 380, 760 460"/>
+      <path d="M680 -20 C 720 80, 640 160, 720 240 S 680 380, 780 460"/>
+      <path d="M700 -20 C 740 80, 660 160, 740 240 S 700 380, 800 460"/>
+      <path d="M720 -20 C 760 80, 680 160, 760 240 S 720 380, 820 460"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <p class="eyebrow">The format, at a glance</p>
+    <h2 id="band-h">Practise the way the real paper works</h2>
+    <div class="stats">
+      <div class="stat reveal"><b>100</b><span>MCQs in a HAT paper, answered in 120 minutes</span></div>
+      <div class="stat reveal"><b>16</b><span>Daily sessions in the HAT plan, 27 Nov to 12 Dec</span></div>
+      <div class="stat reveal"><b>48<small style="font-size:.45em"> min</small></b><span>For a 40-question mock, the same pace as the real HAT</span></div>
+      <div class="stat reveal"><b>0</b><span>Sign-ups or fees. Open the page and start</span></div>
+    </div>
+    <p class="fine">HAT format as published by HEC: 100 MCQs, 120 minutes, no negative marking. Always confirm details on the official HEC and ETC websites.</p>
+  </div>
+</section>
+
+<!-- How it works: scrollytelling -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2>From today to test day, one session at a time</h2>
+      </div>
+    </div>
+    <div class="story">
+      <div class="story-steps">
+        <article class="sstep is-active">
+          <div class="scard">
+            <div class="k"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9.5 15 2 2 3.5-3.5"/></svg></i>Step 1</div>
+            <h3>Exam Target: Sunday, 13 Dec 2026</h3>
+            <p>Built for MS, MPhil, and PhD admission seekers and HEC scholarship applicants preparing for HEC HAT-I.</p>
+          </div>
+        </article>
+        <article class="sstep">
+          <div class="scard">
+            <div class="k"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M12 20V4M19 20v-7"/><path d="M3 20h18"/></svg></i>Step 2</div>
+            <h3>16-Day Structured Plan</h3>
+            <p>Daily MCQ tests covering all 3 HAT-I pillars: Verbal Reasoning, Analytical Reasoning, and Quantitative Reasoning.</p>
+          </div>
+        </article>
+        <article class="sstep">
+          <div class="scard">
+            <div class="k"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg></i>Step 3</div>
+            <h3>Worked Explanations for Every MCQ</h3>
+            <p>Learn the logic behind every question with clear step-by-step solutions—never just an answer key.</p>
+          </div>
+        </article>
+        <article class="sstep">
+          <div class="scard">
+            <div class="k"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></i>Step 4</div>
+            <h3>Real HAT Pace Mock Tests</h3>
+            <p>Practice with two timed 40-question mock tests. Zero sign-up required—your scores save automatically in your browser.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="story-stage" id="storyStage">
+        <div class="sprog" aria-hidden="true"><span id="sprog"></span></div>
+        <div class="shead">
+          <span><b id="scount">01 / 04</b><span class="lbl" id="slabel">Exam target</span></span>
+          <div class="sdots" role="group" aria-label="Jump to step">
+            <button type="button" aria-label="Step 1" aria-current="true"></button>
+            <button type="button" aria-label="Step 2" aria-current="false"></button>
+            <button type="button" aria-label="Step 3" aria-current="false"></button>
+            <button type="button" aria-label="Step 4" aria-current="false"></button>
+          </div>
+        </div>
+        <div class="spanels">
+          <figure class="spanel is-active" aria-hidden="false">
+            <div class="viz vcard">
+              <div class="cd">
+                <div class="ring">
+                  <svg viewBox="0 0 140 140" width="140" height="140" aria-hidden="true"><circle class="ring-bg" cx="70" cy="70" r="62"/><circle class="ring-fg" id="ringFg" cx="70" cy="70" r="62" transform="rotate(-90 70 70)"/></svg>
+                  <div class="ring-text"><strong id="cdDays">–</strong><span id="cdLbl">days to go</span></div>
+                </div>
+                <div>
+                  <span class="kick">HEC HAT-I</span>
+                  <div class="cd-date">Sunday<br>13 Dec 2026</div>
+                  <div class="hms" aria-hidden="true"><div><b id="cdH">--</b><span>hrs</span></div><div><b id="cdM">--</b><span>min</span></div><div><b id="cdS">--</b><span>sec</span></div></div>
+                </div>
+              </div>
+              <div class="elig">
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 5 7v8c0 7 4.7 11.8 11 14 6.3-2.2 11-7 11-14V7L16 3Z" fill="#3E7A68"/><path d="m11 16 3.5 3.5L21.5 12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <div><b>Built for</b><div class="chips"><span>MS</span><span>MPhil</span><span>PhD</span><span>HEC scholarships</span></div></div>
+              </div>
+            </div>
+          </figure>
+          <figure class="spanel" aria-hidden="true">
+            <div class="viz vcard">
+              <div class="vrow"><span class="kick">3 pillars · HAT-I weights</span><span class="pill" id="planDay">Day –</span></div>
+              <div class="pillars">
+                <div class="pillar" style="--c:#6366F1;--h:75%;--d:0ms"><div class="ptrack"><i></i></div><b>30%</b><span>Verbal</span></div>
+                <div class="pillar" style="--c:#D9922E;--h:75%;--d:120ms"><div class="ptrack"><i></i></div><b>30%</b><span>Analytical</span></div>
+                <div class="pillar" style="--c:#3E7A68;--h:100%;--d:240ms"><div class="ptrack"><i></i></div><b>40%</b><span>Quantitative</span></div>
+              </div>
+              <div class="vrow"><span class="kick">16-day tracker</span>
+                <span class="legend"><span><i style="--c:#6366F1"></i>V</span><span><i style="--c:#D9922E"></i>A</span><span><i style="--c:#3E7A68"></i>Q</span><span><i style="--c:#1B264F"></i>Mock</span></span></div>
+              <ol class="cells" id="cells"></ol>
+            </div>
+          </figure>
+          <figure class="spanel" aria-hidden="true">
+            <div class="viz vcard">
+              <div class="q-meta"><span class="tag">Quantitative</span><span>Q 12 / 40</span></div>
+              <p class="q-text">If <em>3x + 7 = 22</em>, what is the value of <em>2x − 1</em>?</p>
+              <ol class="opts">
+                <li class="opt"><span class="key">A</span>7</li>
+                <li class="opt pick"><span class="key">B</span>9<svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-label="Correct"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></li>
+                <li class="opt"><span class="key">C</span>10</li>
+                <li class="opt"><span class="key">D</span>11</li>
+              </ol>
+              <div class="sol"><div class="sol-box">
+                <div class="sol-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg>Step-by-Step Solution</div>
+                <div class="sol-step"><b>1</b><span>Subtract 7 from both sides: <code>3x = 15</code></span></div>
+                <div class="sol-step"><b>2</b><span>Divide by 3: <code>x = 5</code></span></div>
+                <div class="sol-step"><b>3</b><span>Substitute: <code>2(5) − 1 = 9</code>, so <strong>B</strong></span></div>
+              </div></div>
+            </div>
+          </figure>
+          <figure class="spanel" aria-hidden="true">
+            <div class="viz vcard">
+              <div class="mk-head">
+                <div><span class="kick">Mock test 1</span><b class="mk-title">40 Questions • Timed</b></div>
+                <div class="clock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span id="mkTime">48:00</span></div>
+              </div>
+              <div class="mk-bar"><span id="mkBar"></span></div>
+              <div class="mk-sub">48 minutes for 40 questions: the real HAT pace</div>
+              <ol class="qgrid" id="qgrid" aria-hidden="true"></ol>
+              <div class="scores">
+                <div class="vrow"><span class="kick">Score tracker</span><span class="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="m9 10 2 2 4-4"/></svg>Saved in this browser</span></div>
+                <div class="srow"><span>Mock 1</span><div class="sbar"><i style="--w:77.5%"></i></div><b>31/40</b></div>
+                <div class="srow"><span>Mock 2</span><div class="sbar"><i style="--w:0%"></i></div><b class="dim">—</b></div>
+                <p class="note">Sample scores shown · no sign-up, no account</p>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Plan -->
+<section class="sec" id="plan" style="padding-top:24px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Your plan</p>
+        <h2>Three habits that carry you to test day</h2>
+      </div>
+    </div>
+    <div class="steps3">
+      <div class="st reveal"><span class="n">Step 1</span><h3>Pick your test and category</h3><p>Choose HAT, USAT or Law-GAT, then your category. The questions, weights and mock mix adjust to match your paper.</p></div>
+      <div class="st reveal"><span class="n">Step 2</span><h3>Do one session a day</h3><p>Each session is short and focused. Read the explanation for every miss, not just the ones you guessed, then retake for fresh numbers.</p></div>
+      <div class="st reveal"><span class="n">Step 3</span><h3>Sit the mocks, fix the gaps</h3><p>Take the timed mocks under real conditions. The section and topic accuracy panels show exactly what to revise before the exam.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Exam dates -->
+<section class="sec" id="dates" style="padding-top:24px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Exam calendar</p>
+        <h2>December 2026 test dates</h2>
+      </div>
+    </div>
+    <div class="cal reveal">
+      <div class="cal-row">
+        <div class="cal-date"><span>Sun · Dec</span><b>13</b></div>
+        <div class="cal-name"><h3>HAT</h3><p>HAT-I, HAT-II, HAT-III, HAT-IV and HAT General</p></div>
+        <div class="cal-left"><b data-days="2026-12-13">–</b>days left</div>
+        <a class="btn btn-primary" href="hat.html">Practise HAT</a>
+      </div>
+      <div class="cal-row">
+        <div class="cal-date"><span>Sun · Dec</span><b>13</b></div>
+        <div class="cal-name"><h3>USAT</h3><p>USAT-E, M, CS, GS, COM and A · Part I MCQs and Part II essays</p></div>
+        <div class="cal-left"><b data-days="2026-12-13">–</b>days left</div>
+        <a class="btn btn-primary" href="usat.html">Practise USAT</a>
+      </div>
+      <div class="cal-row">
+        <div class="cal-date"><span>Sun · Dec</span><b>20</b></div>
+        <div class="cal-name"><h3>Law-GAT</h3><p>100 MCQs across six law subjects · 50% pass mark</p></div>
+        <div class="cal-left"><b data-days="2026-12-20">–</b>days left</div>
+        <a class="btn btn-primary" href="lawgat.html">Practise Law-GAT</a>
+      </div>
+    </div>
+    <p class="cal-note">Days are counted in Pakistan time. Check your roll number slip and the official HEC and ETC announcements for centres and reporting times.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" style="padding-top:24px">
+  <div class="wrap faq-grid">
+    <div class="reveal">
+      <p class="eyebrow">Questions</p>
+      <h2 style="font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1.12">Before you start</h2>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary>Is it really free?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>Yes. There is no sign-up, no account and no payment. Open a test page and start the first session.</p>
+      </details>
+      <details>
+        <summary>Where are my scores saved?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>In your own browser on the device you practise on. Nothing is sent to a server. If you clear your browsing data or switch to another phone or laptop, your progress starts fresh there.</p>
+      </details>
+      <details>
+        <summary>Which HAT category should I choose?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>Pick the category that HEC lists for the MS, MPhil or PhD discipline you are applying to. The HAT page's category menu shows the subject groups for each one, and the mocks follow that category's section weights.</p>
+      </details>
+      <details>
+        <summary>Do the questions repeat?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>Quantitative questions are generated fresh on every attempt, so retakes give new numbers. Answer options are shuffled every time too.</p>
+      </details>
+      <details>
+        <summary>Is this an official HEC website?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>No. HEC Prep 2026 is an independent practice resource. Registration, admit cards and results come only from HEC and the Education Testing Council.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <svg class="lines" viewBox="0 0 520 300" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.2">
+        <path d="M0 260 C 120 180, 220 300, 340 200 S 480 120, 560 160"/><path d="M0 230 C 120 150, 230 270, 350 170 S 480 90, 560 130"/>
+        <path d="M0 200 C 120 120, 240 240, 360 140 S 480 60, 560 100"/><path d="M0 170 C 120 90, 250 210, 370 110 S 480 30, 560 70"/>
+      </g></svg>
+      <div style="position:relative">
+        <h2>Today's session is ready.</h2>
+        <p>Pick your test and answer your first set of questions in the next few minutes. Your progress saves as you go.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-light" href="hat.html">Start HAT</a>
+        <a class="btn btn-outline-light" href="usat.html">USAT</a>
+        <a class="btn btn-outline-light" href="lawgat.html">Law-GAT</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#2A386B"/><circle cx="13" cy="14" r="4" fill="none" stroke="#A9B1CC" stroke-width="1.6"/><circle cx="27" cy="14" r="4" fill="none" stroke="#A9B1CC" stroke-width="1.6"/><circle cx="13" cy="27" r="4" fill="none" stroke="#A9B1CC" stroke-width="1.6"/><circle cx="27" cy="27" r="5.2" fill="#34A77F"/><path d="m24.6 27 1.7 1.7 3.2-3.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span><b>HEC Prep</b><small>2026 · Free practice</small></span>
+        </a>
+        <p>Free daily practice for HAT, USAT and Law-GAT, with a worked explanation for every answer.</p>
+      </div>
+      <div><h4>Practice</h4><ul><li><a href="hat.html">HAT prep</a></li><li><a href="usat.html">USAT prep</a></li><li><a href="lawgat.html">Law-GAT prep</a></li></ul></div>
+      <div><h4>This site</h4><ul><li><a href="#how">How it works</a></li><li><a href="#plan">Your plan</a></li><li><a href="#dates">Exam dates</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Official sources</h4><ul><li><a href="https://www.hec.gov.pk" target="_blank" rel="noopener">HEC Pakistan ↗</a></li><li><a href="https://etc.hec.gov.pk" target="_blank" rel="noopener">Education Testing Council ↗</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 HEC Prep. Independent practice resource, not affiliated with HEC or ETC.</span>
+      <span>Scores stay in your browser.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var DAY = 864e5;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function pkMidnight(y, m, d) { return Date.UTC(y, m - 1, d) - 5 * 36e5; } // 00:00 PKT
+  function pkToday() { var p = new Date(Date.now() + 5 * 36e5); return Date.UTC(p.getUTCFullYear(), p.getUTCMonth(), p.getUTCDate()); }
+  function daysTo(iso) { var a = iso.split('-').map(Number); return Math.max(0, Math.round((Date.UTC(a[0], a[1] - 1, a[2]) - pkToday()) / DAY)); }
+
+  /* Ticker pause */
+  var ticker = document.getElementById('ticker'), tickBtn = document.getElementById('tickBtn');
+  tickBtn.addEventListener('click', function () {
+    var p = ticker.classList.toggle('paused');
+    tickBtn.textContent = p ? 'Play' : 'Pause';
+    tickBtn.setAttribute('aria-pressed', p ? 'true' : 'false');
+  });
+
+  /* Mobile menu */
+  var nav = document.getElementById('nav'), menuBtn = document.getElementById('menuBtn');
+  menuBtn.addEventListener('click', function () {
+    var o = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', o ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); } });
+
+  /* Calendar + hero day counts (calendar days, PKT) */
+  document.querySelectorAll('[data-days]').forEach(function (el) { el.textContent = daysTo(el.getAttribute('data-days')); });
+  document.getElementById('heroDays').textContent = daysTo('2026-12-13');
+
+  /* Reveal on scroll */
+  var rv = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduce.matches) {
+    var rio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    rv.forEach(function (el) { rio.observe(el); });
+  } else { rv.forEach(function (el) { el.classList.add('in'); }); }
+
+  /* ---------- Scrollytelling ---------- */
+  var steps = [].slice.call(document.querySelectorAll('.sstep'));
+  var panels = [].slice.call(document.querySelectorAll('.spanel'));
+  var dots = [].slice.call(document.querySelectorAll('.sdots button'));
+  var stage = document.getElementById('storyStage');
+  var LABELS = ['Exam target', '16-day plan', 'Worked explanations', 'Mock tests'];
+  var mobile = window.matchMedia('(max-width: 900px)');
+  var active = -1;
+
+  var TARGET = pkMidnight(2026, 12, 13), CIRC = 389.56, ring = document.getElementById('ringFg');
+  function tick() {
+    var diff = TARGET - Date.now(), d = 0, h = 0, m = 0, s = 0;
+    if (diff > 0) { d = Math.floor(diff / DAY); h = Math.floor(diff % DAY / 36e5); m = Math.floor(diff % 36e5 / 6e4); s = Math.floor(diff % 6e4 / 1e3); }
+    document.getElementById('cdDays').textContent = d;
+    document.getElementById('cdLbl').textContent = diff > 0 ? (d === 1 ? 'day to go' : 'days to go') : 'exam day';
+    document.getElementById('cdH').textContent = pad(h);
+    document.getElementById('cdM').textContent = pad(m);
+    document.getElementById('cdS').textContent = pad(s);
+    ring.style.setProperty('--off', (CIRC * (1 - Math.max(0, Math.min(1, diff / (30 * DAY))))).toFixed(2));
+  }
+  tick(); setInterval(tick, 1000);
+
+  var FOCUS = ['V','A','Q','V','A','Q','M','V','A','Q','V','A','Q','M','V','Q'];
+  var COLOR = { V: '#6366F1', A: '#D9922E', Q: '#3E7A68', M: '#1B264F' };
+  var NAME = { V: 'Verbal', A: 'Analytical', Q: 'Quantitative', M: 'Mock test' };
+  var planDay = Math.floor((pkToday() - Date.UTC(2026, 10, 27)) / DAY) + 1;
+  var cells = document.getElementById('cells');
+  FOCUS.forEach(function (f, i) {
+    var li = document.createElement('li');
+    li.style.setProperty('--c', COLOR[f]); li.style.setProperty('--i', i);
+    li.title = 'Day ' + (i + 1) + ': ' + NAME[f];
+    li.textContent = f === 'M' ? 'M' : i + 1;
+    if (i + 1 === planDay) li.className = 'today';
+    cells.appendChild(li);
+  });
+  document.getElementById('planDay').textContent = planDay < 1 ? 'Starts Fri 27 Nov' : planDay > 16 ? 'Plan complete' : 'Day ' + planDay + ' of 16';
+
+  var qg = document.getElementById('qgrid');
+  for (var q = 0; q < 40; q++) {
+    var li = document.createElement('li'); li.style.setProperty('--i', q);
+    li.className = (q === 9 || q === 17) ? 'flag' : q < 23 ? 'done' : q === 23 ? 'now' : '';
+    qg.appendChild(li);
+  }
+  var TOTAL = 2880, left = TOTAL, tid = null, tEl = document.getElementById('mkTime'), bEl = document.getElementById('mkBar');
+  function paintT() { tEl.textContent = pad(Math.floor(left / 60)) + ':' + pad(left % 60); bEl.style.transform = 'scaleX(' + (left / TOTAL).toFixed(4) + ')'; }
+  function startT() { stopT(); left = TOTAL; paintT(); tid = setInterval(function () { left = Math.max(0, left - 1); paintT(); }, 1000); }
+  function stopT() { if (tid) { clearInterval(tid); tid = null; } }
+  paintT();
+
+  function setActive(i) {
+    if (i === active || i < 0) return;
+    active = i;
+    steps.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
+    panels.forEach(function (p, k) { p.classList.toggle('is-active', k === i); p.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+    dots.forEach(function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    document.getElementById('scount').textContent = '0' + (i + 1) + ' / 04';
+    document.getElementById('slabel').textContent = LABELS[i];
+    if (i === 3) startT(); else stopT();
+  }
+
+  function lineY() {
+    var vh = window.innerHeight;
+    if (!mobile.matches) return vh / 2;
+    // stage is pinned under the 69px header and is 290px tall
+    return (69 + 290 + vh) / 2;
+  }
+  var sio = null;
+  function observe() {
+    if (sio) sio.disconnect();
+    var vh = window.innerHeight, y = Math.round(lineY());
+    sio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) setActive(steps.indexOf(e.target)); });
+    }, { root: null, rootMargin: (-y) + 'px 0px ' + (-(vh - y - 2)) + 'px 0px', threshold: 0 });
+    steps.forEach(function (s) { sio.observe(s); });
+  }
+
+  var sprog = document.getElementById('sprog'), storyEl = document.querySelector('.story-steps'), ticking = false;
+  function paintProg() {
+    var r = storyEl.getBoundingClientRect(), y = lineY();
+    var p = (y - r.top) / Math.max(1, r.height);
+    sprog.style.transform = 'scaleX(' + Math.max(0, Math.min(1, p)).toFixed(4) + ')';
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(paintProg); } }, { passive: true });
+
+  dots.forEach(function (d, k) {
+    d.addEventListener('click', function () {
+      var s = steps[k], r = s.getBoundingClientRect();
+      var top = window.scrollY + r.top + r.height / 2 - lineY();
+      window.scrollTo({ top: top, behavior: reduce.matches ? 'auto' : 'smooth' });
+    });
+  });
+
+  function fit() {
+    panels.forEach(function (p) {
+      var v = p.querySelector('.viz');
+      var s = Math.min(1.12, (p.clientWidth - 28) / v.offsetWidth, (p.clientHeight - 20) / v.offsetHeight);
+      v.style.setProperty('--s', Math.max(0.45, s).toFixed(3));
+    });
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(stage); else window.addEventListener('resize', fit);
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { observe(); paintProg(); }, 150); });
+
+  setActive(0); observe(); fit(); paintProg();
+})();
+</script>
+
+</body>
+</html>
