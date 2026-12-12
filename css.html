@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS 2027 General Ability Practice | HEC Prep</title>
+<meta name="description" content="Free timed CSS General Ability practice: 10 quant questions with worked solutions. No sign-up.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+--bg:#F4F4F1; --rule:#E6E6E0; --surface:#FFFFFF; --fg:#1B1D22; --muted:#5E626B; --line:#DCDCD5;
+--accent:#2F4BA8; --accent-soft:#E4E9F8;
+--verbal:#8A3FA0; --analytical:#B5650D; --quant:#137266; --subj:#2D6FA3;
+--ok:#1C7C4A; --ok-soft:#E0F2E7; --mid:#A86A00; --mid-soft:#FBEFD6; --bad:#B53343; --bad-soft:#FAE4E7;
+--display:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+--bg:#121318; --rule:#1A1C22; --surface:#1A1C23; --fg:#E7E8EC; --muted:#9A9EA8; --line:#2C2F38;
+--accent:#8EA6F2; --accent-soft:#232C49; --verbal:#D08BE3; --analytical:#EBA352; --quant:#4FC6B4; --subj:#6FB1E6;
+--ok:#5CCB8C; --ok-soft:#173326; --mid:#EDB04F; --mid-soft:#382B14; --bad:#F07C8A; --bad-soft:#3A1C22; color-scheme:dark}}
+:root[data-theme="dark"]{
+--bg:#121318; --rule:#1A1C22; --surface:#1A1C23; --fg:#E7E8EC; --muted:#9A9EA8; --line:#2C2F38;
+--accent:#8EA6F2; --accent-soft:#232C49; --verbal:#D08BE3; --analytical:#EBA352; --quant:#4FC6B4; --subj:#6FB1E6;
+--ok:#5CCB8C; --ok-soft:#173326; --mid:#EDB04F; --mid-soft:#382B14; --bad:#F07C8A; --bad-soft:#3A1C22; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);
+background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 28px}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 80px;
+padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.08;letter-spacing:-.01em;margin-top:6px}
+.eyebrow{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.lead{max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 6px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stat b{display:block;font:600 26px var(--mono);color:var(--accent)}
+.stat span{font-size:12.5px;color:var(--muted)}
+.sec{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:28px 0 10px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px}
+.bar-row{display:grid;grid-template-columns:minmax(0,170px) 1fr 52px;gap:10px;align-items:center;font-size:13.5px}
+.bar{height:9px;border-radius:99px;background:var(--rule);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.tag{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.v{--c:var(--verbal)} .a{--c:var(--analytical)} .q{--c:var(--quant)} .m{--c:var(--accent)}
+.session{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:14px 16px;margin-bottom:10px;display:grid;gap:10px}
+.session.today{box-shadow:0 0 0 2px var(--accent)}
+.s-top{display:flex;gap:12px;align-items:flex-start}
+.s-date{flex:none;width:56px;text-align:center}
+.s-date small{display:block;font:600 10.5px var(--mono);letter-spacing:.08em;color:var(--muted)}
+.s-date b{font:700 22px var(--display);color:var(--c)}
+.s-main{flex:1;min-width:0}
+.s-kind{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.s-main h3{font-size:17px;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font:500 11.5px var(--mono);padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.chip.ok{color:var(--ok);background:var(--ok-soft);border-color:transparent}
+.chip.mid{color:var(--mid);background:var(--mid-soft);border-color:transparent}
+.chip.bad{color:var(--bad);background:var(--bad-soft);border-color:transparent}
+.chip.now{color:var(--accent);background:var(--accent-soft);border-color:transparent}
+details summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.tips{margin:8px 0 0;padding:10px 14px 10px 30px;background:var(--bg);border:1px dashed var(--line);border-radius:8px;font-size:13.5px;display:grid;gap:3px}
+.s-actions{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 14px var(--body);border-radius:9px;padding:10px 16px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button:focus-visible,.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rules{font-size:13.5px;display:grid;gap:4px;margin:0;padding-left:20px}
+.tbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0}
+.tbar .title{font-weight:600;font-size:14px;min-width:0}
+.timer{font:600 17px var(--mono)}
+.timer.low{color:var(--bad)}
+.passage{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c,var(--accent));border-radius:10px;padding:14px 16px;margin:18px 0 12px;font-size:14.5px}
+.passage b{font-family:var(--display)}
+.qc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.q-head{display:flex;justify-content:space-between;gap:8px;font:500 12px var(--mono);color:var(--muted);margin-bottom:6px}
+.q-text{font-weight:500;margin-bottom:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:9px;margin-top:8px;cursor:pointer}
+.opt .k{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:600 11px var(--mono);color:var(--muted)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .k{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .k{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:var(--bg)}
+.exp{margin-top:10px;font-size:13.5px;color:var(--muted);border-left:3px solid var(--accent);padding:6px 10px;background:var(--bg);border-radius:0 6px 6px 0}
+.result{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin:14px 0;display:grid;gap:10px;text-align:center}
+.result .big{font:700 44px var(--mono)}
+.result .panel{text-align:left}
+@media (max-width:520px){.stat b{font-size:20px}.bar-row{grid-template-columns:110px 1fr 46px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.s{--c:var(--subj)}
+.catrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:16px 0 4px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.catrow label{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.catrow select{font:500 14px var(--body);padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);max-width:100%;min-width:0;flex:1}
+.essay-box{width:100%;min-height:320px;font:15px/1.6 var(--body);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:12px;resize:vertical}
+.essay-box:focus-visible,.catrow select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body style="margin:0">
+<a href="index.html" style="display:flex;align-items:center;gap:8px;padding:10px max(16px,env(safe-area-inset-left,0px));background:#1B264F;color:#E8EBF5;font:600 14px/1.2 Inter,system-ui,sans-serif;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.12)"><span aria-hidden="true">&larr;</span> HEC Prep home</a>
+
+<div class="wrap" id="app"></div>
+
+<script>
+const KEY="css-prep-ga-v1", MINS=8, L="ABCD";
+// Ten General Ability questions, one per quantitative topic in FPSC's CSS syllabus (Part II, 40 marks).
+// Every answer below was worked by hand. a = index of the correct option before shuffling.
+const BANK=[
+{t:"Averages",q:"The average of 5 numbers is 24. One number is removed and the average of the other 4 is 22. Which number was removed?",o:["32","30","22","2"],a:0,exp:"Compare totals, not averages. 5 × 24 = 120 and 4 × 22 = 88, so the removed number is 120 − 88 = 32."},
+{t:"Ratios",q:"If A:B = 3:5 and B:C = 2:3, what is A:C?",o:["2:5","3:5","1:1","5:9"],a:0,exp:"Make B equal first. The LCM of 5 and 2 is 10, so A:B = 6:10 and B:C = 10:15. That gives A:C = 6:15 = 2:5."},
+{t:"Percentages",q:"A price rises by 20% and then falls by 20%. What is the net change?",o:["4% decrease","No change","4% increase","2% decrease"],a:0,exp:"Start at 100. Up 20% gives 120. Down 20% of 120 (which is 24) gives 96. The net change is a 4% decrease. The second 20% is taken from 120, not 100."},
+{t:"Percentages",q:"30% of a number is 45. What is 50% of the same number?",o:["75","90","67.5","60"],a:0,exp:"The number is 45 ÷ 0.3 = 150, and half of 150 is 75."},
+{t:"Angles",q:"The angles of a triangle are in the ratio 2:3:4. What is the largest angle?",o:["80°","90°","60°","100°"],a:0,exp:"The angles add to 180°. There are 2 + 3 + 4 = 9 parts, so one part is 20°. The largest angle is 4 × 20° = 80°."},
+{t:"Angles",q:"What is the angle between the hour and minute hands of a clock at 3:30?",o:["75°","90°","60°","105°"],a:0,exp:"The minute hand is at 180°. The hour hand is at 3 × 30° = 90°, plus 0.5° for each of the 30 minutes (15°), so 105°. The angle between them is 180° − 105° = 75°."},
+{t:"Sets",q:"In a class of 40, 25 students study English, 20 study Urdu and 8 study both. How many study neither?",o:["3","13","7","0"],a:0,exp:"At least one subject: 25 + 20 − 8 = 37. Subtract 'both' once, or those 8 students are counted twice. Neither: 40 − 37 = 3."},
+{t:"Remainders",q:"What is the remainder when 2¹⁰ is divided by 7?",o:["2","1","4","3"],a:0,exp:"2³ = 8 = 7 + 1, so 2³ leaves remainder 1. Then 2⁹ = (2³)³ also leaves 1, and 2¹⁰ = 2⁹ × 2 leaves 2. Check: 1024 = 7 × 146 + 2."},
+{t:"Rounding",q:"Round 0.0456789 to 3 significant figures.",o:["0.0457","0.046","0.0456","0.04568"],a:0,exp:"Leading zeros don't count. The first three significant figures are 4, 5, 6, and the next digit is 7, so round up: 0.0457."},
+{t:"Random sampling",q:"A bag holds 4 red and 6 blue balls. Two are drawn at random without replacement. What is the probability that both are red?",o:["2/15","4/25","1/5","3/10"],a:0,exp:"First red: 4/10. Second red, with one red gone: 3/9. Multiply: 4/10 × 3/9 = 12/90 = 2/15."}
+];
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let P={};try{P=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){P={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+let cur=null,timer=null;
+const grade=p=>p>=80?"ok":p>=60?"mid":"bad";
+
+function home(){
+clearInterval(timer);
+const best=P.best!=null?P.best+"%":"—", tries=P.tries||0;
+let h=`<div class="eyebrow">CSS 2027 · General Science &amp; Ability</div>
+<h1>General Ability: 10 quant questions</h1>
+<p class="muted lead">General Ability is 40 of the 100 marks in the CSS General Science &amp; Ability paper. FPSC's syllabus lists averages, ratios, percentages, angles, sets, remainders, rounding and random sampling. This set has one or two questions on each, with a worked solution for every answer. The same skills come up in the HAT and in FPSC and PPSC tests.</p>
+<div class="stats"><div class="stat"><b>${BANK.length}</b><span>questions</span></div><div class="stat"><b>${MINS} min</b><span>timed, auto-submits</span></div><div class="stat"><b>${best}</b><span>your best score${tries?` · ${tries} attempt${tries>1?"s":""}`:""}</span></div></div>
+<div class="session today" style="--c:var(--quant)"><div class="s-main"><div class="s-kind">Practice set</div><h3>Quant in 10 questions</h3>
+<div class="chips"><span class="chip">${BANK.length} questions</span><span class="chip">${MINS} min</span>${P.best!=null?`<span class="chip ${grade(P.best)}">best ${P.best}%</span>`:'<span class="chip">not started</span>'}</div></div>
+<details><summary>Read before you start</summary><ul class="tips"><li>About 45 seconds a question. Skip and come back if one takes too long.</li><li>No calculator: every question has a shortcut.</li><li>Options are shuffled each attempt, so you can retake the set.</li></ul></details>
+<div class="s-actions"><button class="primary" id="go">${tries?"Retake":"Start"}</button>${P.last?'<button id="rev">Review last attempt</button>':""}</div></div>
+<div class="sec">About the CSS 2027 written exam</div><div class="panel"><ul class="rules">
+<li>FPSC's schedule has the written exam starting on 27 January 2027 and calls that date tentative. Check fpsc.gov.pk for the final date sheet.</li>
+<li>There are six compulsory papers of 100 marks each. Every paper is three hours, and every compulsory paper except the Essay has 20 MCQs.</li>
+<li>This is an independent practice resource, not affiliated with FPSC.</li></ul></div>
+<p class="muted" style="font-size:12.5px;margin-top:20px">Scores are saved in this browser only.</p>`;
+app.innerHTML=h;window.scrollTo(0,0);
+document.getElementById("go").onclick=start;
+const r=document.getElementById("rev");if(r)r.onclick=()=>review(P.last.qs,P.last.ans);
+}
+
+function qHTML(qs,i,reviewAns){
+const q=qs[i];
+let h=`<div class="qc"><div class="q-head"><span>Q${i+1} of ${qs.length}</span><span>General Ability · ${esc(q.t)}</span></div><div class="q-text">${esc(q.q)}</div>`;
+q.o.forEach((o,j)=>{let c="";if(reviewAns!==undefined){c=j===q.a?"right":j===reviewAns?"wrong":""}else if(cur&&cur.ans[i]===j)c="sel";
+h+=`<div class="opt ${c}" ${reviewAns===undefined?`tabindex="0" data-q="${i}" data-o="${j}"`:'style="cursor:default"'}><span class="k">${L[j]}</span><span>${esc(o)}</span></div>`});
+if(reviewAns!==undefined)h+=`<div class="exp"><b>Answer ${L[q.a]}.</b> ${esc(q.exp)}</div>`;
+return h+`</div>`;
+}
+
+function start(){
+const qs=shuffle(BANK).map(q=>{const idx=shuffle([0,1,2,3]);return {t:q.t,q:q.q,exp:q.exp,o:idx.map(k=>q.o[k]),a:idx.indexOf(q.a)}});
+cur={qs,ans:qs.map(()=>null),end:Date.now()+MINS*60000};
+let h=`<button id="back">← Back</button><div class="tbar"><div class="title">General Ability: 10 quant questions<div class="muted mono" id="cnt" style="font-size:12px"></div></div>
+<div style="display:flex;gap:10px;align-items:center"><span class="timer" id="tm"></span><button class="primary" id="sub">Submit</button></div></div>`;
+qs.forEach((_,i)=>h+=qHTML(qs,i));
+app.innerHTML=h;window.scrollTo(0,0);
+document.getElementById("back").onclick=()=>{if(confirmLeave())home()};
+document.getElementById("sub").onclick=submit;
+app.querySelectorAll(".opt[data-q]").forEach(el=>{const pickIt=()=>{const i=+el.dataset.q,j=+el.dataset.o;cur.ans[i]=j;
+app.querySelectorAll(`.opt[data-q="${i}"]`).forEach(x=>x.classList.toggle("sel",+x.dataset.o===j));count()};
+el.onclick=pickIt;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pickIt()}}});
+count();tick();timer=setInterval(tick,1000);
+}
+function confirmLeave(){return cur.ans.every(a=>a===null)||window.confirm("Leave this attempt? Your answers won't be saved.")}
+function count(){const n=cur.ans.filter(a=>a!==null).length;document.getElementById("cnt").textContent=n+" / "+cur.ans.length+" answered"}
+function tick(){const left=Math.max(0,Math.round((cur.end-Date.now())/1000)),el=document.getElementById("tm");if(!el)return;
+el.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");el.classList.toggle("low",left<=60);if(left<=0)submit()}
+function submit(){
+clearInterval(timer);
+const right=cur.qs.filter((q,i)=>cur.ans[i]===q.a).length,pct=Math.round(right/cur.qs.length*100);
+P.tries=(P.tries||0)+1;P.best=Math.max(P.best??0,pct);P.last={qs:cur.qs,ans:cur.ans,pct};save();
+review(cur.qs,cur.ans,right);
+}
+function review(qs,ans,right){
+clearInterval(timer);
+if(right===undefined)right=qs.filter((q,i)=>ans[i]===q.a).length;
+const pct=Math.round(right/qs.length*100);
+let h=`<button id="back">← Back</button><h1 style="margin-top:14px">${right} / ${qs.length} · ${pct}%</h1>
+<p class="muted lead">${pct>=80?"Strong. Move on to full timed papers.":pct>=60?"Close. Retake the set and look at the topics you missed.":"Start with percentages and ratios. They come back in half the other topics."}</p>`;
+qs.forEach((_,i)=>h+=qHTML(qs,i,ans[i]===null?-1:ans[i]));
+h+=`<div class="s-actions" style="margin-top:18px"><button class="primary" id="again">Retake</button></div>`;
+app.innerHTML=h;window.scrollTo(0,0);
+document.getElementById("back").onclick=home;document.getElementById("again").onclick=start;
+}
+home();
+</script>
+</body>
+</html>
