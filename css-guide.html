@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS 2027 Guide: Eligibility, MPT, Papers and Dates | A&amp;S Arc Prep</title>
+<meta name="description" content="CSS 2027 explained: who can apply, the MPT pattern, the 1,200-mark written exam, pass marks, the 12 occupational groups and key dates, checked against FPSC sources.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+--bg:#F4F4F1; --rule:#E6E6E0; --surface:#FFFFFF; --fg:#1B1D22; --muted:#5E626B; --line:#DCDCD5;
+--accent:#2F4BA8; --accent-soft:#E4E9F8;
+--verbal:#8A3FA0; --analytical:#B5650D; --quant:#137266; --subj:#2D6FA3;
+--ok:#1C7C4A; --ok-soft:#E0F2E7; --mid:#A86A00; --mid-soft:#FBEFD6; --bad:#B53343; --bad-soft:#FAE4E7;
+--display:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+--bg:#121318; --rule:#1A1C22; --surface:#1A1C23; --fg:#E7E8EC; --muted:#9A9EA8; --line:#2C2F38;
+--accent:#8EA6F2; --accent-soft:#232C49; --verbal:#D08BE3; --analytical:#EBA352; --quant:#4FC6B4; --subj:#6FB1E6;
+--ok:#5CCB8C; --ok-soft:#173326; --mid:#EDB04F; --mid-soft:#382B14; --bad:#F07C8A; --bad-soft:#3A1C22; color-scheme:dark}}
+:root[data-theme="dark"]{
+--bg:#121318; --rule:#1A1C22; --surface:#1A1C23; --fg:#E7E8EC; --muted:#9A9EA8; --line:#2C2F38;
+--accent:#8EA6F2; --accent-soft:#232C49; --verbal:#D08BE3; --analytical:#EBA352; --quant:#4FC6B4; --subj:#6FB1E6;
+--ok:#5CCB8C; --ok-soft:#173326; --mid:#EDB04F; --mid-soft:#382B14; --bad:#F07C8A; --bad-soft:#3A1C22; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);
+background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 28px}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 80px;
+padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.08;letter-spacing:-.01em;margin-top:6px}
+.eyebrow{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.lead{max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 6px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stat b{display:block;font:600 26px var(--mono);color:var(--accent)}
+.stat span{font-size:12.5px;color:var(--muted)}
+.sec{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:28px 0 10px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px}
+.bar-row{display:grid;grid-template-columns:minmax(0,170px) 1fr 52px;gap:10px;align-items:center;font-size:13.5px}
+.bar{height:9px;border-radius:99px;background:var(--rule);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.tag{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.v{--c:var(--verbal)} .a{--c:var(--analytical)} .q{--c:var(--quant)} .m{--c:var(--accent)}
+.session{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:14px 16px;margin-bottom:10px;display:grid;gap:10px}
+.session.today{box-shadow:0 0 0 2px var(--accent)}
+.s-top{display:flex;gap:12px;align-items:flex-start}
+.s-date{flex:none;width:56px;text-align:center}
+.s-date small{display:block;font:600 10.5px var(--mono);letter-spacing:.08em;color:var(--muted)}
+.s-date b{font:700 22px var(--display);color:var(--c)}
+.s-main{flex:1;min-width:0}
+.s-kind{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.s-main h3{font-size:17px;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font:500 11.5px var(--mono);padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.chip.ok{color:var(--ok);background:var(--ok-soft);border-color:transparent}
+.chip.mid{color:var(--mid);background:var(--mid-soft);border-color:transparent}
+.chip.bad{color:var(--bad);background:var(--bad-soft);border-color:transparent}
+.chip.now{color:var(--accent);background:var(--accent-soft);border-color:transparent}
+details summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.tips{margin:8px 0 0;padding:10px 14px 10px 30px;background:var(--bg);border:1px dashed var(--line);border-radius:8px;font-size:13.5px;display:grid;gap:3px}
+.s-actions{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 14px var(--body);border-radius:9px;padding:10px 16px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button:focus-visible,.opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rules{font-size:13.5px;display:grid;gap:4px;margin:0;padding-left:20px}
+.tbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0}
+.tbar .title{font-weight:600;font-size:14px;min-width:0}
+.timer{font:600 17px var(--mono)}
+.timer.low{color:var(--bad)}
+.passage{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c,var(--accent));border-radius:10px;padding:14px 16px;margin:18px 0 12px;font-size:14.5px}
+.passage b{font-family:var(--display)}
+.qc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.q-head{display:flex;justify-content:space-between;gap:8px;font:500 12px var(--mono);color:var(--muted);margin-bottom:6px}
+.q-text{font-weight:500;margin-bottom:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:9px;margin-top:8px;cursor:pointer}
+.opt .k{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:600 11px var(--mono);color:var(--muted)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .k{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .k{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:var(--bg)}
+.exp{margin-top:10px;font-size:13.5px;color:var(--muted);border-left:3px solid var(--accent);padding:6px 10px;background:var(--bg);border-radius:0 6px 6px 0}
+.result{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin:14px 0;display:grid;gap:10px;text-align:center}
+.result .big{font:700 44px var(--mono)}
+.result .panel{text-align:left}
+@media (max-width:520px){.stat b{font-size:20px}.bar-row{grid-template-columns:110px 1fr 46px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.s{--c:var(--subj)}
+.catrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:16px 0 4px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.catrow label{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.catrow select{font:500 14px var(--body);padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);max-width:100%;min-width:0;flex:1}
+.essay-box{width:100%;min-height:320px;font:15px/1.6 var(--body);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:12px;resize:vertical}
+.essay-box:focus-visible,.catrow select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<style>
+.gt{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0}
+.gt th,.gt td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.gt th{font:600 12px var(--mono);letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+.gt td.n{font-family:var(--mono);white-space:nowrap}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;position:relative;padding-left:40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--bg);font:700 13px/26px var(--mono);text-align:center}
+.cols{columns:2;column-gap:28px;padding-left:18px;margin:0}
+@media (max-width:560px){.cols{columns:1}}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.cta a{font:600 14px var(--body);border-radius:9px;padding:10px 16px;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.cta a.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.wrap a{color:var(--accent)}
+</style>
+</head>
+<body style="margin:0">
+<a href="index.html" style="display:flex;align-items:center;gap:8px;padding:10px max(16px,env(safe-area-inset-left,0px));background:#1B264F;color:#E8EBF5;font:600 14px/1.2 Inter,system-ui,sans-serif;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.12)"><span aria-hidden="true">&larr;</span> A&amp;S Arc Prep home</a>
+
+<main class="wrap">
+<div class="eyebrow">CSS 2027 · Guide</div>
+<h1>The CSS exam, explained in one page</h1>
+<p class="muted lead">CSS (Central Superior Services) is the competitive exam that the Federal Public Service Commission (FPSC) holds every year to recruit officers into 12 federal services. This page sums up how it works, who can apply and what each stage tests. Facts were checked against FPSC's own documents on 12 December 2026. Always confirm details on fpsc.gov.pk before you apply.</p>
+<div class="cta"><a class="primary" href="css.html">Practise General Ability (free)</a><a href="#dates">CSS 2027 dates</a><a href="#sources">Sources</a></div>
+
+<div class="sec" id="dates">CSS 2027 at a glance</div>
+<div class="panel">
+<table class="gt">
+<tr><th>Step</th><th>Date</th></tr>
+<tr><td>MCQ-based Preliminary Test (MPT)</td><td class="n">10 Oct 2026 (held)</td></tr>
+<tr><td>Online applications for the written exam</td><td class="n">10–25 Nov 2026 (closed)</td></tr>
+<tr><td>Hard copy and documents due at FPSC</td><td class="n">4 Dec 2026 (passed)</td></tr>
+<tr><td>Admission certificates online</td><td class="n">by 8 Jan 2027 (reported)</td></tr>
+<tr><td>Written exam begins</td><td class="n">27 Jan 2027 (tentative)</td></tr>
+</table>
+<p class="note">The MPT was moved from 27 September to 10 October 2026 by FPSC public notice. FPSC calls the written-exam start date tentative. The paper-by-paper date sheet will appear on fpsc.gov.pk.</p>
+</div>
+
+<div class="sec">Who can apply</div>
+<div class="panel"><ul class="rules">
+<li><b>Education:</b> at least a Bachelor's degree in second division.</li>
+<li><b>Age:</b> 21 to 30 years on 31 December of the year before the exam. For CSS 2027, that date is 31 December 2026.</li>
+<li><b>Age relaxation:</b> two extra years for some groups, including residents of Azad Kashmir and Gilgit-Baltistan, candidates with disabilities, listed tribal areas, and government or armed-forces employees with at least two years of continuous service. Only one relaxation can be used.</li>
+<li><b>Attempts:</b> three at most, within the age limit.</li>
+</ul></div>
+
+<div class="sec">The five stages</div>
+<div class="panel"><ol class="steps">
+<li><b>MPT (screening test).</b> A 200-question MCQ test. You must pass it to apply for the written exam. Its marks don't count in your final merit.</li>
+<li><b>Written exam (1,200 marks).</b> Twelve papers in total: six compulsory and six optional.</li>
+<li><b>Medical examination.</b> For candidates who pass the written exam.</li>
+<li><b>Psychological assessment.</b> A day of written tests and group exercises before the interview.</li>
+<li><b>Viva voce (300 marks).</b> An interview board. Your final merit is based on written plus viva marks.</li>
+</ol></div>
+
+<div class="sec">MPT pattern</div>
+<div class="panel">
+<table class="gt">
+<tr><th>Section</th><th>Marks</th></tr>
+<tr><td>Islamic Studies (or Civics &amp; Ethics for non-Muslims)</td><td class="n">20</td></tr>
+<tr><td>Urdu: grammar and translation</td><td class="n">20</td></tr>
+<tr><td>English: vocabulary, grammar and comprehension</td><td class="n">50</td></tr>
+<tr><td>General Ability: arithmetic, algebra, geometry and reasoning</td><td class="n">60</td></tr>
+<tr><td>General Knowledge: everyday science, current affairs and Pakistan affairs</td><td class="n">50</td></tr>
+<tr><td><b>Total</b></td><td class="n"><b>200</b></td></tr>
+</table>
+<p class="note">One mark per question, 200 minutes, no negative marking. You qualify with 33% (66 of 200). The MPT fee for CSS 2027 was Rs 250. Pattern as set out in FPSC's MPT notice; check the current year's notice for changes.</p>
+</div>
+
+<div class="sec">Written exam: 1,200 marks</div>
+<div class="panel">
+<p style="margin:0 0 8px"><b>Compulsory papers (600 marks, 100 each):</b></p>
+<ul class="cols"><li>English Essay</li><li>English (Précis &amp; Composition)</li><li>General Science &amp; Ability</li><li>Current Affairs</li><li>Pakistan Affairs</li><li>Islamic Studies, or Comparative Study of Major Religions for non-Muslims</li></ul>
+<p style="margin:12px 0 0"><b>Optional papers (600 marks):</b> chosen from FPSC's subject groups, following the group rules in the syllabus.</p>
+<p style="margin:12px 0 0"><b>Each paper</b> is three hours long, and every compulsory paper except the Essay includes 20 MCQs.</p>
+</div>
+
+<div class="sec">Pass marks</div>
+<div class="panel"><ul class="rules">
+<li>40% in each compulsory paper.</li>
+<li>33% in each optional paper.</li>
+<li>50% in the written exam as a whole.</li>
+<li>100 out of 300 in the viva voce.</li>
+</ul></div>
+
+<div class="sec">The 12 occupational groups</div>
+<div class="panel">
+<ul class="cols">
+<li>Pakistan Administrative Service (PAS)</li><li>Police Service of Pakistan (PSP)</li><li>Foreign Service of Pakistan (FSP)</li><li>Inland Revenue Service (IRS)</li><li>Pakistan Customs Service</li><li>Pakistan Audit &amp; Accounts Service</li><li>Commerce &amp; Trade Group</li><li>Information Group</li><li>Office Management Group</li><li>Military Lands &amp; Cantonments Group</li><li>Postal Group</li><li>Railways (Commercial &amp; Transportation) Group</li>
+</ul>
+<p class="note">Groups are allocated by final merit, your stated preferences and the quota rules set by the federal government.</p>
+</div>
+
+<div class="sec">Exam centres</div>
+<div class="panel">
+<p style="margin:0 0 6px"><b>Written exam (19 cities):</b> Abbottabad, Bahawalpur, Dera Ghazi Khan, Dera Ismail Khan, Faisalabad, Gilgit, Gujranwala, Hyderabad, Islamabad, Karachi, Lahore, Larkana, Multan, Muzaffarabad, Peshawar, Quetta, Rawalpindi, Sargodha and Sukkur.</p>
+<p style="margin:0"><b>Viva voce:</b> Islamabad, Karachi, Lahore, Multan, Peshawar and Quetta.</p>
+</div>
+
+<div class="sec">Start practising</div>
+<div class="panel">
+<p style="margin:0">General Ability is 40 marks of the General Science &amp; Ability paper and 60 marks of the MPT. Our free timed set covers the topics FPSC lists, with a worked solution for every answer.</p>
+<div class="cta"><a class="primary" href="css.html">Start the General Ability set</a></div>
+</div>
+
+<div class="sec" id="sources">Sources</div>
+<div class="panel"><ul class="rules">
+<li><a href="https://fpsc.gov.pk/assets/media/2024-08-23-11-18-12-Final_Approved_Rules_CE-2019_and_onwards.pdf" target="_blank" rel="noopener">FPSC: Competitive Examination Rules (CE-2019 and onwards)</a>, for groups, stages, eligibility, attempts, pass marks and centres.</li>
+<li><a href="https://www.fpsc.gov.pk/uploads/content/1785753970885_MPT_CE-2027.pdf" target="_blank" rel="noopener">FPSC: MPT notice for CSS CE-2027</a>, for eligibility, fee and application steps.</li>
+<li><a href="https://www.fpsc.gov.pk/uploads/content/1787222788872_Public_Notice_-_Re-Scheduling_of_MPT-2027.pdf" target="_blank" rel="noopener">FPSC: MPT-2027 rescheduling notice</a>.</li>
+<li><a href="https://fpsc.gov.pk/sites/default/files/Advance-Public-Notice-CSS-2023.pdf" target="_blank" rel="noopener">FPSC: MPT pattern (advance notice)</a>.</li>
+<li><a href="https://fpsc.gov.pk/assets/media/2024-10-22-01-45-26-Syllabus_for_CE-2016_and_onwards.pdf" target="_blank" rel="noopener">FPSC: CSS syllabus</a>, for compulsory papers and MCQs per paper.</li>
+<li>Written-exam dates as reported from FPSC's advance notice by <a href="https://www.techjuice.pk/?p=242199" target="_blank" rel="noopener">TechJuice</a> and <a href="https://www.ilmkidunya.com/edunews/css-2027-online-applications-open--how-to" target="_blank" rel="noopener">ilmkidunya</a>.</li>
+</ul>
+<p class="note">A&amp;S Arc Prep is an independent practice resource, not affiliated with FPSC. This page is a summary in our own words; the official rules always take precedence.</p>
+</div>
+</main>
+</body>
+</html>
